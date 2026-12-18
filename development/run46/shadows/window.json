@@ -1,0 +1,126 @@
+{
+  "lat": -89.4399,
+  "lon": 222.8524,
+  "groundM": 1958.6042843316782,
+  "assumptions": {
+    "criteria": {
+      "minSunFrac": 0.5,
+      "earthMaskDeg": 0
+    },
+    "observerM": 2
+  },
+  "stepSeconds": 1200,
+  "tiles": [
+    "connecting-ridge"
+  ],
+  "windows": [
+    {
+      "startUTC": "2026-12-14T13:00:00Z",
+      "endUTC": "2027-02-12T13:00:00.000Z",
+      "inclusiveCount": 4321,
+      "currentUi": [
+        {
+          "minSunFrac": 0.001,
+          "litPct": 100,
+          "belowThresholdPct": 0,
+          "longestBelowThresholdH": 0,
+          "longestAboveThresholdH": 1440.3333333333333
+        },
+        {
+          "minSunFrac": 0.5,
+          "litPct": 100,
+          "belowThresholdPct": 0,
+          "longestBelowThresholdH": 0,
+          "longestAboveThresholdH": 1440.3333333333333
+        },
+        {
+          "minSunFrac": 0.999,
+          "litPct": 100,
+          "belowThresholdPct": 0,
+          "longestBelowThresholdH": 0,
+          "longestAboveThresholdH": 1440.3333333333333
+        }
+      ],
+      "halfOpen": [
+        {
+          "minSunFrac": 0.001,
+          "litPct": 100,
+          "belowThresholdPct": 0,
+          "longestBelowThresholdH": 0,
+          "longestAboveThresholdH": 1440
+        },
+        {
+          "minSunFrac": 0.5,
+          "litPct": 100,
+          "belowThresholdPct": 0,
+          "longestBelowThresholdH": 0,
+          "longestAboveThresholdH": 1440
+        },
+        {
+          "minSunFrac": 0.999,
+          "litPct": 100,
+          "belowThresholdPct": 0,
+          "longestBelowThresholdH": 0,
+          "longestAboveThresholdH": 1440
+        }
+      ],
+      "halfOpenMeanDiscPct": 100,
+      "halfOpenFullDarkPct": 0,
+      "halfOpenPartialDiscPct": 0
+    },
+    {
+      "startUTC": "2026-06-01T00:00:00Z",
+      "endUTC": "2026-07-31T00:00:00.000Z",
+      "inclusiveCount": 4321,
+      "currentUi": [
+        {
+          "minSunFrac": 0.001,
+          "litPct": 82.5503355704698,
+          "belowThresholdPct": 17.4496644295302,
+          "longestBelowThresholdH": 100.66666666666666,
+          "longestAboveThresholdH": 499
+        },
+        {
+          "minSunFrac": 0.5,
+          "litPct": 73.66350381856051,
+          "belowThresholdPct": 26.336496181439482,
+          "longestBelowThresholdH": 114.33333333333333,
+          "longestAboveThresholdH": 415.66666666666663
+        },
+        {
+          "minSunFrac": 0.999,
+          "litPct": 59.939828743346446,
+          "belowThresholdPct": 40.060171256653554,
+          "longestBelowThresholdH": 285.3333333333333,
+          "longestAboveThresholdH": 387.3333333333333
+        }
+      ],
+      "halfOpen": [
+        {
+          "minSunFrac": 0.001,
+          "litPct": 82.54629629629629,
+          "belowThresholdPct": 17.453703703703706,
+          "longestBelowThresholdH": 100.66666666666666,
+          "longestAboveThresholdH": 499
+        },
+        {
+          "minSunFrac": 0.5,
+          "litPct": 73.6574074074074,
+          "belowThresholdPct": 26.342592592592595,
+          "longestBelowThresholdH": 114.33333333333333,
+          "longestAboveThresholdH": 415.66666666666663
+        },
+        {
+          "minSunFrac": 0.999,
+          "litPct": 59.93055555555556,
+          "belowThresholdPct": 40.06944444444444,
+          "longestBelowThresholdH": 285.3333333333333,
+          "longestAboveThresholdH": 387.3333333333333
+        }
+      ],
+      "halfOpenMeanDiscPct": 71.97194131621589,
+      "halfOpenFullDarkPct": 17.38425925925926,
+      "halfOpenPartialDiscPct": 22.824074074074073
+    }
+  ]
+}

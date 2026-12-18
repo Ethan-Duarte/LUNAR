@@ -1,4 +1,4 @@
-LUNAR v1.10.0 primary-data cleanup checkpoint.
-Extract into a fresh folder; do not overlay an older release with retired files.
-For an existing GitHub checkout preserve its .git directory.
-Read PROVENANCE_PROGRESS.md for completed work and remaining dependencies.
+Field Atlas 2.0 RC1 · 18 December 2026
+This is a complete Git source tree. Start with START_HERE.md.
+See GITHUB_DESKTOP_START.md for branches, Pages and the four retired files.
+Historical development receipts and the host cache are kept separately.

@@ -17,6 +17,9 @@ from .visibility import disk_fraction, horizon_at
 
 SUN_RADIUS_KM=695700.
 EARTH_RADIUS_KM=6371.
+SPICE_FRAME='MOON_ME'
+SPICE_CORRECTION='LT+S'
+SPICE_LOCUS='OBSERVER'
 
 @dataclass(frozen=True)
 class Request:
@@ -173,6 +176,14 @@ def calculate_series(request:Request,horizon,elevation_m,body_vectors,progress=N
         states[body]=new
         combined.append((t,states['sun'] and states['earth']))
     both=time_windows(start,end,flags[0][0] and flags[0][1],combined)
+    # Preserve the existing left-endpoint estimate, but weight by the actual
+    # interval length: the final output interval can be shorter than step_hours.
+    # Event scanning refines binary availability, not this coarse disc mean.
+    span_seconds=(end-start).total_seconds()
+    mean_sun_disc=math.fsum(
+        row['sun_fraction']*(right-left).total_seconds()
+        for row,left,right in zip(samples[:-1],times[:-1],times[1:])
+    )/span_seconds
     return {
       'samples':samples,'events':sorted(events,key=lambda x:x['time_utc']),
       'metrics':{
@@ -181,7 +192,8 @@ def calculate_series(request:Request,horizon,elevation_m,body_vectors,progress=N
         'sun_blackout_h':s['longest_outage_hours'],
         'earth_blackout_h':e['longest_outage_hours'],
         'both_blackout_h':both['longest_outage_hours'],
-        'step_h':request.step_hours,'sun_mean_visible_disk_fraction':sum(q['sun_fraction'] for q in samples[:-1])/max(1,len(samples)-1),
+        'step_h':request.step_hours,'sun_mean_visible_disk_fraction':mean_sun_disc,
+        'sun_mean_visible_disk_method':'duration-weighted left-endpoint output samples; not event-refined or an electrical-power estimate',
         'temporal_bracket_minutes':request.refine_minutes,
         'event_scan_minutes':request.event_scan_minutes,
         'caveat':'Events scanned between output epochs and bracket-refined. Opposite crossings within one event scan step may still be missed. Not continuous certification.'},
@@ -208,14 +220,17 @@ def analyze(request:Request, root:Path, progress=None, vectors=None, sampler=Non
         def vectors(dt):
             et=spice.str2et(stamp(dt))
             if site_observer is None:raise RuntimeError('Surface observer not initialized')
-            positions={name.lower():np.asarray(spice.spkcpo(name,et,'MOON_ME','OBSERVER','LT+S',site_observer,'MOON','MOON_ME')[0][:3],dtype=float)+site_observer for name in ['SUN','EARTH']}
+            positions={name.lower():np.asarray(spice.spkcpo(name,et,SPICE_FRAME,SPICE_LOCUS,SPICE_CORRECTION,site_observer,'MOON',SPICE_FRAME)[0][:3],dtype=float)+site_observer for name in ['SUN','EARTH']}
             # Static Blue Marble geography follows SPICE's IAU_EARTH axes.
             # Rotation uses emission time; cloud imagery is not time-resolved.
             light_time=np.linalg.norm(positions['earth']-site_observer)/299792.458
-            frame=spice.pxform('IAU_EARTH','MOON_ME',et-light_time)
+            frame=spice.pxform('IAU_EARTH',SPICE_FRAME,et-light_time)
             positions.update(earth_prime=frame[:,0],earth_north=frame[:,2])
             return positions
     try:
+        from .model_assumptions import ephemeris_assumptions
+        assumptions=ephemeris_assumptions(root/'data'/'kernels' if spice is not None else None,
+                      frame=SPICE_FRAME,correction=SPICE_CORRECTION,locus=SPICE_LOCUS)
         if request.dem:
             dem=validate_dem(Path(request.dem))
         else:
@@ -227,24 +242,24 @@ def analyze(request:Request, root:Path, progress=None, vectors=None, sampler=Non
             if spice is not None:
                 surface_z=float(np.asarray(sampler(np.asarray([request.lon]),np.asarray([request.lat])))[0])
                 site_observer=observer_position(request.lat,request.lon,surface_z,request.observer_height_m)
-            return _run_with_sampler(request,dem,sampler,vectors,progress)
+            return _run_with_sampler(request,dem,sampler,vectors,progress,assumptions)
         if request.precision_sampling:
             from .precision import load_local_stack
             sampling=load_local_stack(root,request.lat,request.lon,request.terrain_radius_km,request.auto_download,request.dem)
             if spice is not None:
                 surface_z=float(sampling(np.asarray([request.lon]),np.asarray([request.lat]))[0])
                 site_observer=observer_position(request.lat,request.lon,surface_z,request.observer_height_m)
-            return _run_with_sampler(request,dem,sampling,vectors,progress)
+            return _run_with_sampler(request,dem,sampling,vectors,progress,assumptions)
         with load_dem_sampler(dem) as sampling:
             if spice is not None:
                 surface_z=float(np.asarray(sampling(np.asarray([request.lon]),np.asarray([request.lat])))[0])
                 site_observer=observer_position(request.lat,request.lon,surface_z,request.observer_height_m)
-            return _run_with_sampler(request,dem,sampling,vectors,progress)
+            return _run_with_sampler(request,dem,sampling,vectors,progress,assumptions)
     finally:
         if spice is not None:spice.kclear()
 
 
-def _run_with_sampler(request,dem,sampling,vectors,progress):
+def _run_with_sampler(request,dem,sampling,vectors,progress,assumptions=None):
     z=float(np.asarray(sampling(np.asarray([request.lon]),np.asarray([request.lat])),dtype=float)[0])
     if not math.isfinite(z):raise ValueError('LOLA elevation missing at this site')
     from .precision import adaptive_distances
@@ -267,7 +282,8 @@ def _run_with_sampler(request,dem,sampling,vectors,progress):
                 'alt_deg':[round(x,5) for x in horizon.alt_deg],
                 'distance_km':horizon.distance_km,
                 'radius_km':request.terrain_radius_km,
-                'coverage_fraction':horizon.coverage_fraction,'source':provenance},
+                'coverage_fraction':horizon.coverage_fraction,'source':provenance,
+                'sampling_coverage':horizon.sampling_coverage},
      'survey_note':'On-demand finite-radius LOLA screening; transition crossings bracketed, unobserved short events possible. Earth visibility is line of sight only. Not validated against NASA illumination atlas.',
      'study':{'start_utc':series['start_utc'],'end_utc':series['end_utc'],
               'sample_count':series['sample_count'],'sun_rule':request.sun_rule,
@@ -280,6 +296,12 @@ def _run_with_sampler(request,dem,sampling,vectors,progress):
               'independent_validation':'NOT PERFORMED','component_validation':'Benchmarks documented in reports/validation_v091; site-specific validation remains separate','dem_provenance':provenance}
     }
     payload={'site':site,'science_version':'1.0.0','classification':'TERRAIN-MODELED / CONFIGURATION-SPECIFIC VALIDATION REQUIRED'}
+    from .model_assumptions import model_assumptions,ephemeris_assumptions
+    site['study']['modelAssumptions']=model_assumptions(request,series,
+        assumptions if assumptions is not None else ephemeris_assumptions(),
+        sun_radius_km=SUN_RADIUS_KM,earth_radius_km=EARTH_RADIUS_KM)
+    from .terrain_identity import terrain_input_identity
+    site['study']['terrainInputIdentity']=terrain_input_identity(sampling)
     site['study']['eclipse_model']='analytic small-angle circle overlap; product approximation with terrain visibility; no refracted sunlight'
     site['study']['precision_sampling']=request.precision_sampling
     site['study']['azimuth_step_deg']=request.az_step_deg

@@ -1,1 +1,19 @@
-html,body,#root{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* The viewer owns the entire viewport. Each data pane scrolls independently. */
+html {
+  color-scheme: dark;
+  background-color: #0d0f12;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow: clip;
+  overscroll-behavior: none;
+}
+#root {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  height: 100dvh;
+  isolation: isolate;
+}

@@ -4,11 +4,13 @@
 import {localFrame,type Vec3} from './geo'
 import {sourceHeight,type HeightSource,type Terrain} from './terrain'
 export interface Horizon {lat:number;lon:number;observerHeightM:number;azStepDeg:number;elevDeg:Float32Array;distKm:Float32Array}
-export interface HorizonOptions {observerHeightM?:number;azStepDeg?:number;maxRangeKm?:number}
+export interface HorizonOptions {observerHeightM?:number;azStepDeg?:number;maxRangeKm?:number;refineNear?:boolean}
 const degrees=180/Math.PI
-function distanceGrid(radius:number,maximum:number){
+function distanceGrid(radius:number,maximum:number,refineNear=false){
  const distances:number[]=[],cosines:number[]=[],sines:number[]=[]
- for(let metres=20;metres<=maximum;metres+=Math.max(20,metres*.002)){
+ // Optional sensitivity study. Retain every original sample, including the
+ // first 20 m and the normal range grid beyond 2 km. No change in DEM pitch.
+ for(let metres=refineNear?2:20;metres<=maximum;metres+=refineNear&&metres<2000?2:Math.max(20,metres*.002)){
   distances.push(metres);cosines.push(Math.cos(metres/radius));sines.push(Math.sin(metres/radius))
  }
  return {distances,cosines,sines}
@@ -20,7 +22,7 @@ export function computeHorizon(input:Terrain|HeightSource,latitude:number,longit
  const basis=localFrame(latitude,longitude),radius=source.terrains[0]?.radiusM??1737400
  const terrainHeight=sourceHeight(source,...basis.u),eyeRadius=radius+(Number.isFinite(terrainHeight)?terrainHeight:0)+height
  const profile:Horizon={lat:latitude,lon:longitude,observerHeightM:height,azStepDeg:step,elevDeg:new Float32Array(Math.round(360/step)),distKm:new Float32Array(Math.round(360/step))}
- const path=distanceGrid(radius,(options.maxRangeKm??300)*1000)
+ const path=distanceGrid(radius,(options.maxRangeKm??300)*1000,options.refineNear)
  for(let bearing=0;bearing<profile.elevDeg.length;bearing++){
   const angle=bearing*step/degrees,across=Math.sin(angle),along=Math.cos(angle)
   const tangent:Vec3=[0,1,2].map(axis=>basis.e[axis]*across+basis.n[axis]*along) as Vec3

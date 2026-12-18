@@ -1,4 +1,4 @@
-"""LUNAR Field Atlas localhost launcher. Browser frontend adapts Apache-2.0 Lunar Navigator;
+"""LUNAR Field Atlas localhost launcher. Browser and asset provenance is recorded in NOTICE.
 The Python backend lives under engine/; new V1 single-site studies include Earth occultation. Archived studies remain unchanged.
 No internet, npm, CDN or third-party UI runtime is required for the bundled viewer.
 """
@@ -13,7 +13,11 @@ import os, sys, subprocess, webbrowser, time, threading, socket, re
 ROOT=Path(__file__).resolve().parent
 API='http://127.0.0.1:8766'
 ENGINE=ROOT/'engine'
-FRONT=ROOT/'app'
+def viewer_root(root):
+    source_build = root / 'frontend' / 'dist'
+    return source_build if source_build.is_dir() else root / 'app'
+
+FRONT=viewer_root(ROOT)
 ROUTES={'/api/health','/api/analyze','/api/surface','/api/sensitivity','/api/visual-terrain','/api/terrain-screen'}
 
 class Server(SimpleHTTPRequestHandler):
@@ -84,16 +88,26 @@ def main():
     p.add_argument('--open-browser',action='store_true')
     args=p.parse_args()
     required=['index.html','lunar/data/manifest.json','lunar/data/sites/ridge-2m.json','data/missions.json','data/ephem/ephem.json','data/globe/globe.json']
-    if (FRONT/'index.html').is_file() and 'LUNAR V1.' not in (FRONT/'index.html').read_text():
-        print('WRONG VIEWER BUILD in '+str(FRONT.resolve()),flush=True)
-        print('Extract the complete release ZIP into a fresh folder; an older app/index.html is present.',flush=True)
-        return 2
     if (FRONT/'index.html').is_file():
-        required += [a.removeprefix('./') for a in re.findall(r'(?:src|href)="([^" ]+\.(?:js|css))"', (FRONT/'index.html').read_text())]
+        html = (FRONT/'index.html').read_text(encoding='utf-8')
+        marker = re.search(r'<meta name="lunar-viewer" content="([^"]+)"', html)
+        title = re.search(r'<title>([^<]+)</title>', html)
+        legacy_title = title is not None and (
+            title.group(1) == 'LUNAR · Field Atlas' or 'LUNAR V1.' in title.group(1)
+        )
+        compatible = marker.group(1) == 'field-atlas-1' if marker else legacy_title
+        if not compatible:
+            print(f'Incompatible viewer in {FRONT}. Rebuild frontend/dist or extract a complete release.')
+            return 2
+        assets = [path.removeprefix('./').lstrip('/') for path in re.findall(r'(?:src|href)="([^" ]+\.(?:js|css))"', html)]
+        if not any(path.startswith('assets/') and path.endswith('.js') for path in assets):
+            print(f'Missing compiled viewer entry in {FRONT}. Run npm run build --prefix frontend.')
+            return 2
+        required.extend(assets)
     absent=[name for name in required if not (FRONT/name).is_file()]
     if absent:
         print('INCOMPLETE ATLAS INSTALLATION: missing '+', '.join(absent),flush=True)
-        print('Extract the ENTIRE ZIP into a new directory before running the launcher.',flush=True)
+        print('Build the checkout with npm run build --prefix frontend, or extract a complete release.',flush=True)
         return 2
     if args.self_test:
         with ThreadingHTTPServer(('127.0.0.1',0),Server) as probe:
@@ -155,8 +169,8 @@ def main():
             except OSError as error:
                 if getattr(error,'errno',None) not in (48,98,10048):raise
         if host is None:raise OSError('All Atlas ports are in use. Close older Atlas launchers.')
-        url=f'http://127.0.0.1:{host.server_port}/?build=lunar-v1.0'
-        print('\nLUNAR FIELD ATLAS V1.0 · '+url,flush=True)
+        url=f'http://127.0.0.1:{host.server_port}/'
+        print('\nLUNAR FIELD ATLAS · '+url,flush=True)
         print('ES module MIME types explicitly set to text/javascript (Windows-safe).',flush=True)
         print('IMPORTANT: open this http:// URL, never app/index.html as a file:// page.',flush=True)
         print('Serving build from: '+str(FRONT.resolve()),flush=True)

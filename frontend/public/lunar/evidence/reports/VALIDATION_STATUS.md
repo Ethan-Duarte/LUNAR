@@ -1,3 +1,5 @@
+# Historical report · see SCIENCE_STATUS.md one directory above for RC1
+
 # LUNAR: current landscape and completed numerical validation
 
 **Outcome:** LUNAR v0.9.1 reaches numerical parity with the Singapore project on its published 185-point NASA-map benchmark and four literature ridge cases. A separate fixed random sample reveals a remaining Earth-visibility failure. This supports parity on the specified tests, not superiority over every project or a blanket accuracy claim.

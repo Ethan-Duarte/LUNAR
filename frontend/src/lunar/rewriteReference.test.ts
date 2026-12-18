@@ -1,22 +1,62 @@
 /** Newly written checks against retained scientific reference data. Fixture agreement
  * is regression evidence; it is not independent validation of the fixture producer. */
 import {it,expect} from 'vitest'
-import {readEphem,readPolarTerrain,readGlobalDem,readPatchIndex,readPatch,readVectors,readJson} from '../lib/testData'
+import {readEphem,readPolarTerrain,readCurrentGlobalDem,readPatchIndex,readPatch,readHorizonControls,readJson} from '../lib/testData'
 import {computeHorizon,discVisibleFraction,horizonAt,type Horizon} from '../lib/horizon'
 import {skyAt} from '../lib/ephem'
 import {localFrame,dot,spProject,spUnproject,upVector} from '../lib/geo'
+import {sourceHeight} from '../lib/terrain'
 import {eclipseFactor} from '../lib/windows'
 import {runFinder,type FinderGrid,type FinderCriteria} from '../lib/finder'
-const ephemeris=readEphem(),polar=readPolarTerrain(),global=readGlobalDem(),index=readPatchIndex()!
-for(const file of ['terrain/horizon_testvectors.json','patches/patch_testvectors.json']){
- for(const reference of readVectors(file)??[]){
-  it('reproduces retained skyline fixture '+reference.name,()=>{
-   const terrains=reference.patch?[readPatch(index,reference.patch),polar]:[polar]
-   const result=computeHorizon({terrains,global},reference.lat,reference.lon,{observerHeightM:reference.observer_height_m,azStepDeg:reference.az_step_deg})
-   const differences=reference.elev_deg.map((value,i)=>Math.abs(value-result.elevDeg[i]))
-   expect(Math.max(...differences)).toBeLessThan(.001)
+const ephemeris=readEphem(),polar=readPolarTerrain(),global=readCurrentGlobalDem(),index=readPatchIndex()!
+// Independently computed controls from the same encoded rasters and SPICE
+// table. Compare the blocking range as well as the angular skyline.
+const controls = readHorizonControls()
+it('keeps the full set of skyline and illumination regression cases', () => {
+  expect(new Set(controls.map(row => row.name)).size).toBe(22)
+  expect(controls.filter(row => row.sun).map(row => row.name)).toEqual(['crest-detail', 'crest-regional'])
+})
+
+for (const control of controls) {
+  it('checks the skyline at ' + control.name, () => {
+    const {lat, lon, patch, sun} = control
+    const terrains = patch ? [readPatch(index, patch), polar] : [polar]
+    const source = {terrains, global}
+    const surface = sourceHeight(source, ...upVector(lat, lon))
+    expect(surface).toBeCloseTo(control.surface_m, 4)
+    const horizon = computeHorizon(source, lat, lon, {
+      observerHeightM: control.observer_height_m, azStepDeg: control.az_step_deg,
+    })
+    expect(control.elev_deg).toHaveLength(720)
+    expect(control.range_m).toHaveLength(720)
+    const angleError = control.elev_deg.map((angle, i) => Math.abs(angle - horizon.elevDeg[i]))
+    const rangeError = control.range_m.map((range, i) => Math.abs(range - horizon.distKm[i] * 1000))
+    expect(Math.max(...angleError)).toBeLessThan(.001)
+    expect(Math.max(...rangeError)).toBeLessThan(.03)
+    if (!sun) return
+
+    // Historical terrain-only convention: any visible part, 24 strips, no
+    // eclipses. Each of 105,192 samples represents the following hour.
+    expect(ephemeris.count).toBe(105193)
+    expect(ephemeris.stepS).toBe(3600)
+    expect(ephemeris.t0Ms).toBe(Date.UTC(2024, 0, 1))
+    let lit = 0
+    let dark = 0
+    let longest = 0
+    for (let i = 0; i < ephemeris.count - 1; i++) {
+      const time = ephemeris.t0Ms + i * 3600000
+      const sky = skyAt(ephemeris, time, lat, lon, surface + control.observer_height_m)
+      if (discVisibleFraction(horizon, sky.sun.az, sky.sun.el, sky.sun.radius, 24) > 0) {
+        lit++
+        dark = 0
+      } else {
+        dark++
+        longest = Math.max(longest, dark)
+      }
+    }
+    expect(lit).toBe(sun.lit_hours)
+    expect(longest).toBe(sun.longest_dark_hours)
   })
- }
 }
 it('checks every retained Horizons direction with the regenerated NASA ephemeris table',()=>{
  const references=readJson<{lat:number;lon:number;h_m:number;utc:string;sun_az:number;sun_el:number;earth_az:number;earth_el:number}[]>('ephem/validation_vectors.json')!

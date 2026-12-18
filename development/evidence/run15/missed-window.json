@@ -1,0 +1,36 @@
+{
+  "scope": "Detected finer-grid any-terrain-Sun interval; not independent truth or electrical adequacy",
+  "riseBracket": {
+    "leftMs": 1811167972265.625,
+    "rightMs": 1811167972851.5625,
+    "before": false,
+    "after": true
+  },
+  "setBracket": {
+    "leftMs": 1811168919726.5625,
+    "rightMs": 1811168920312.5,
+    "before": true,
+    "after": false
+  },
+  "durationLowerSeconds": 946.875,
+  "durationUpperSeconds": 948.046875,
+  "priorRun14FiveMinuteSamplesInside": [
+    {
+      "timeUtc": "2027-05-24T14:15:00+00:00",
+      "terrainSunFraction": 3.530238245730288e-05
+    },
+    {
+      "timeUtc": "2027-05-24T14:20:00+00:00",
+      "terrainSunFraction": 0.0004292250669095665
+    },
+    {
+      "timeUtc": "2027-05-24T14:25:00+00:00",
+      "terrainSunFraction": 0.0002508810139261186
+    }
+  ],
+  "hourlyDetectedEventCounts": [
+    11,
+    11
+  ],
+  "fineEventCount": 13
+}

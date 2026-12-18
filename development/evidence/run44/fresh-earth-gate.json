@@ -1,0 +1,83 @@
+{
+  "schema": "lunar-earth-holdout-check-1",
+  "status": "FAIL",
+  "execution": "complete comparison report checked; skies not recalculated by this command",
+  "limits": {
+    "rms": 0.03,
+    "absolute_bias": 0.01
+  },
+  "results": [
+    {
+      "engine": "supplied-reference-browser",
+      "points": 185,
+      "rms": 0.031343741684984903,
+      "bias": 0.010338116523471098,
+      "status": "FAIL",
+      "largest_errors": [
+        {
+          "index": 10,
+          "error_pp": 22.965928659045186,
+          "squared_error_share": 0.29019813391544824
+        },
+        {
+          "index": 147,
+          "error_pp": 22.390705853490996,
+          "squared_error_share": 0.27584312353875656
+        },
+        {
+          "index": 126,
+          "error_pp": 11.871212599970562,
+          "squared_error_share": 0.07753838626145075
+        },
+        {
+          "index": 115,
+          "error_pp": 9.7412452774643,
+          "squared_error_share": 0.05221022322276401
+        },
+        {
+          "index": 57,
+          "error_pp": 9.369916294588098,
+          "squared_error_share": 0.048305659411455246
+        }
+      ]
+    },
+    {
+      "engine": "LUNAR-V1-native-global",
+      "points": 185,
+      "rms": 0.031343741684984903,
+      "bias": 0.010338116523471098,
+      "status": "FAIL",
+      "largest_errors": [
+        {
+          "index": 10,
+          "error_pp": 22.965928659045186,
+          "squared_error_share": 0.29019813391544824
+        },
+        {
+          "index": 147,
+          "error_pp": 22.390705853490996,
+          "squared_error_share": 0.27584312353875656
+        },
+        {
+          "index": 126,
+          "error_pp": 11.871212599970562,
+          "squared_error_share": 0.07753838626145075
+        },
+        {
+          "index": 115,
+          "error_pp": 9.7412452774643,
+          "squared_error_share": 0.05221022322276401
+        },
+        {
+          "index": 57,
+          "error_pp": 9.369916294588098,
+          "squared_error_share": 0.048305659411455246
+        }
+      ]
+    }
+  ],
+  "fixed_points_sha256": "ba1cf14bb23ceef91efd558ee563526fdd80cb9248419929cb610768e4b32593",
+  "ephemeris_sha256": "912daf0dca875cd0859209aeb897fa2f1b07a2af5886bc1480d8778c839839e0",
+  "scientific_limit": "Reference simulation epoch and observer height remain unresolved. Agreement check, not mission validation.",
+  "input_report_sha256": "0588e662e51242bbb2991711ccb7cdc55dc7d4495fb862d0c57904af80b0559f"
+}

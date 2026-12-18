@@ -13,6 +13,20 @@ export interface Facility {
   loadKW?: number;
   fixed?: boolean;
 }
+
+// A graph node is keyed by ID, even when two facilities share a location.
+// Compare trimmed, canonically equivalent IDs without rewriting stored keys.
+export function validateFacilityIds(facilities: readonly Facility[]) {
+  if (!Array.isArray(facilities)) throw Error("Invalid facilities");
+  const seen = new Set<string>();
+  for (const f of facilities) {
+    const key = typeof f?.id === "string" ? f.id.trim().normalize("NFC") : "";
+    if (!key) throw Error("Each facility needs a non-empty text ID.");
+    if (seen.has(key)) throw Error("Duplicate facility ID. Give each facility a unique ID.");
+    seen.add(key);
+  }
+}
+
 export function distanceKm(
   a: Pick<Facility, "lat" | "lon">,
   b: Pick<Facility, "lat" | "lon">,
@@ -36,6 +50,7 @@ export function layoutGeometry(
   maxLinkKm: number,
   exclusionKm: number,
 ) {
+  validateFacilityIds(f);
   const edges = f
     .flatMap((a, i) =>
       f.slice(i + 1).map((b) => ({ a: a.id, b: b.id, km: distanceKm(a, b) })),
@@ -82,15 +97,23 @@ export function lineOfSight(
   const terrainAt = (lat: number, lon: number) =>
     typeof source === "function" ? source(lat, lon) : source;
   const pos = (f: Facility) => {
+    if (!Number.isFinite(f.mast) || f.mast < 0) return null;
     const u = upVector(f.lat, f.lon),
       h = sourceHeight(terrainAt(f.lat, f.lon), ...u);
-    return Number.isFinite(h) ? sitePosKm(f.lat, f.lon, h + f.mast) : null;
+    if (!Number.isFinite(h)) return null;
+    const point = sitePosKm(f.lat, f.lon, h + f.mast);
+    return point.every(Number.isFinite) ? point : null;
   };
   const p = pos(a),
     q = pos(b);
   if (!p || !q)
     return { status: "unknown" as const, minClearanceM: null, samples: 0 };
   const length = Math.hypot(...p.map((v, i) => q[i] - v));
+  // Exact coincidence has no open segment on which to sample terrain. Treat it
+  // as local geometry after validating both endpoints. This is not an RF model
+  // or a tolerance for negative clearance on any nonzero segment.
+  if (length === 0)
+    return { status: "clear" as const, pathKind: "coincident" as const, minClearanceM: null, samples: 0 };
   const steps = Math.min(10000, Math.max(2, Math.ceil(length / 0.02)));
   let min = Infinity;
   for (let i = 1; i < steps; i++) {

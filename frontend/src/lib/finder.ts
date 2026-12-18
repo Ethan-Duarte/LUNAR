@@ -1,3 +1,4 @@
+import {readAsset} from '../lib/assets'
 /** LUNAR regional suitability search. Screen hard limits, rank eligible
  * neighbourhoods, then suppress nearby repeats. NASA long-term maps are not date-specific forecasts. */
 import {spUnproject} from './geo'
@@ -162,7 +163,7 @@ export function buildGrid(radiusM:number,outer:LevelMeta,inner:LevelMeta,coarseS
  return {size:outer.size,pixelM:outer.pixel_m,xMin:outer.x_min_m,yMax:outer.y_max_m,radiusM,slope,sun:channel(sunBytes,count,fraction),earth:channel(earthBytes,count,fraction),psr,psrKm:distance}
 }
 export async function loadFinderGrid(root:string):Promise<FinderGrid>{
- const manifest=await (await fetch(root+'terrain/sp_meta.json')).json(),files=['terrain/sp_slope_L0.png','terrain/sp_slope_L1.png','layers/sun_avg.png','layers/earth_avg.png','layers/psr.png']
+ const manifest=await (await readAsset(root+'terrain/sp_meta.json')).json(),files=['terrain/sp_slope_L0.png','terrain/sp_slope_L1.png','layers/sun_avg.png','layers/earth_avg.png','layers/psr.png']
  const images=await Promise.all(files.map(file=>decodePng(root+file)))
  return buildGrid(manifest.radius_m,manifest.levels[0],manifest.levels[1],images[0].data,images[1].data,images[2].data,images[3].data,images[4].data)
 }

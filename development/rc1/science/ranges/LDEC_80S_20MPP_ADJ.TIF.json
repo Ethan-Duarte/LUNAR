@@ -1,0 +1,45 @@
+{
+  "url": "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEC_80S_20MPP_ADJ.TIF",
+  "objectBytes": 1289746965,
+  "nativeWindow": [
+    13600,
+    15000,
+    1700,
+    1500
+  ],
+  "affine": [
+    20.0,
+    0.0,
+    -32000.0,
+    0.0,
+    -20.0,
+    4000.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "crs": "PROJCS[\"Moon (2015) - Sphere / Ocentric / South Polar\",GEOGCS[\"Moon (2015) - Sphere / Ocentric\",DATUM[\"Moon (2015) - Sphere\",SPHEROID[\"Moon (2015) - Sphere\",1737400,0,AUTHORITY[\"IAU\",\"30100\"]],AUTHORITY[\"IAU\",\"30100\"]],PRIMEM[\"Reference Meridian\",0,AUTHORITY[\"IAU\",\"30100\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"IAU\",\"30100\"]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",-90],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",NORTH],AXIS[\"Northing\",NORTH],AUTHORITY[\"IAU\",\"30135\"]]",
+  "dtype": "float32",
+  "nativeWindowDataSha256": "6d037590846dc19686ba1a5cd77abe0a8dd2d95c56f97a213f41cd2e410b5616",
+  "rangeBlockBytes": 262144,
+  "blockSha256": {
+    "0": "a5184c40db2b88314b9611c304a8bbc1a28bb759309b448d9f0e6682f0ac03db",
+    "4134": "aef587075470c5bbf9bae2f754335cb25a8abbed5a19986c1a69237b3a18e3b7",
+    "4135": "a79c883177c6d37d50188e79d02fa416a8f47b639eba0aa5becfb62ffc89bb42",
+    "4136": "c83874a5bdd73ddfea7b1b1b12432943a499ba868539a7aeb86f4281c69bf07a",
+    "4137": "11612e76003ac55d15b6aa984a65fcab6d7c85f2e403079312326319b5bfedfe",
+    "4138": "304a2aa0c0d336da444a29d8699f27bfac6f235ac9f3d19642db31393ad86ff6",
+    "4168": "51112ec9caf4b05e432d3a656a577bb2d2ecd59f86b346925337d83acd303a08",
+    "4169": "047299a5ccc75ac1fe4fbf89d07082536e166af5c4b43eef2c1eeaaba4c8cecb",
+    "4170": "401c77204fba2446b5739e112006e703556dcfc45a18677eaca7a5709ea85069",
+    "4171": "8fae0b951e21c1b93c6dbc7cdd80c41fb1e1f31583b05077654cc12eea1297dd",
+    "4197": "3e5be9897b2dd1f1e4088507b4fafdedfeb75372c4ca251721b5e035564b9164",
+    "4198": "6813cf7ab2f26b44ee392a31cd92083a352dffd3583c45b4e1a5f2655abba818",
+    "4199": "9e33e3c2a50846cf298afeafc2fc711110aba0953c5f2693aa76a07775491ff5",
+    "4200": "763eda02018d9933113b1e1b1ab6fd461e020145fff46ba24fc53e1bc2cb1e62",
+    "4226": "acb5315ca23d7ad7208320b0029c12f29bc09d12b38c183284b2dd6536e55c4d",
+    "4227": "15b31e03f21d9e0627dcbe700b239287cdf9d79e2866f3aca16c17d17b13e2c4",
+    "4228": "bdfe3b7e874aca2fab0e972a0c2673d6c711e11233d94a8d9aa6edcaeaf5d8b5",
+    "4229": "8283f5a38834f838f1c58eb2bf76232702c13650d5f77195fe5fbe918d5720b5"
+  }
+}

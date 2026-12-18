@@ -102,7 +102,7 @@ it("keeps Sites open when a historical location is selected", async () => {
       .getByRole("button", { name: "Sites", exact: true })
       .getAttribute("aria-pressed"),
   ).toBe("true");
-  expect(screen.getByText("Explore the Moon’s history.")).toBeTruthy();
+  expect(screen.getByText("Mission catalogue")).toBeTruthy();
   const studyStart=useStore.getState().windowStart;
   fireEvent.change(screen.getByLabelText("Simulation UTC"),{target:{value:new Date(studyStart+100*86400000).toISOString().slice(0,16)}});
   expect(useStore.getState().windowStart).toBe(studyStart);

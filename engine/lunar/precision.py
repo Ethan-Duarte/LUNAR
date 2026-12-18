@@ -110,7 +110,9 @@ class RasterWindow:
             w=Window(math.floor(w.col_off),math.floor(w.row_off),math.ceil(w.width)+2,math.ceil(w.height)+2)
             w=w.intersection(Window(0,0,ds.width,ds.height))
             a=ds.read(1,window=w,masked=True).astype(np.float64)
-            self.values=np.asarray(a.filled(np.nan))*ds.scales[0]+ds.offsets[0]
+            with np.errstate(over='ignore',invalid='ignore'):
+                self.values=np.asarray(a.filled(np.nan))*ds.scales[0]+ds.offsets[0]
+            self.values[~np.isfinite(self.values)]=np.nan
             self.inverse=~ds.window_transform(w)
             self.metadata={'path':self.path,'crs':ds.crs.to_wkt(),'pixel_m':list(ds.res),
                            'scale':ds.scales[0],'offset':ds.offsets[0],'interpolation':'bilinear native pixels',

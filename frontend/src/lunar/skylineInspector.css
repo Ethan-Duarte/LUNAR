@@ -1,0 +1,5 @@
+.skyline-inspector { margin-top: 1rem; border-top: 1px solid var(--trim); padding-top: .6rem; }
+.skyline-inspector svg { display:block; width:100%; height:auto; }
+.skyline-inspector input[type=range] { width:100%; display:block; }
+.skyline-inspector p, .skyline-inspector time { overflow-wrap:anywhere; }
+.skyline-inspector button { white-space:normal; max-width:100%; }

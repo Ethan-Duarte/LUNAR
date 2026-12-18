@@ -1,9 +1,36 @@
+// Run 45 spatial demos nested the criteria inside the full assumptions object.
+// Accept that one legacy shape, but never choose between competing thresholds.
+export function baseProjectCriteria(value: unknown) {
+  const invalid = () => Error("Invalid project time or criteria");
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw invalid();
+  const outer = value as Record<string, unknown>;
+  const observerM = outer.observerM;
+  let fields = outer;
+  if ("criteria" in outer) {
+    const inner = outer.criteria;
+    if ("earthMaskDeg" in outer || "minSunFrac" in outer ||
+        !inner || typeof inner !== "object" || Array.isArray(inner) ||
+        "criteria" in inner || "observerM" in inner) throw invalid();
+    fields = inner as Record<string, unknown>;
+  }
+  const { minSunFrac, earthMaskDeg } = fields;
+  if (
+    typeof minSunFrac !== "number" || !Number.isFinite(minSunFrac) || minSunFrac < 0 || minSunFrac > 1 ||
+    typeof earthMaskDeg !== "number" || !Number.isFinite(earthMaskDeg) || earthMaskDeg < 0 || earthMaskDeg > 15 ||
+    (observerM !== undefined &&
+      (typeof observerM !== "number" || !Number.isFinite(observerM) || observerM < 0 || observerM > 100))
+  ) throw invalid();
+  return { minSunFrac, earthMaskDeg, observerM };
+}
+
 // Original LUNAR portable observation-project validation. Validate before mutating live state.
 export function observationProject(value: unknown) {
   const j = value as {
     schema?: string;
     pins?: { lat: number; lon: number; label?: string }[];
     time?: number;
+    windowStart?: number;
+    activeIndex?: number;
     observer?: number;
     criteria?: { minSunFrac: number; earthMaskDeg: number };
     quality?: string;
@@ -14,7 +41,9 @@ export function observationProject(value: unknown) {
     !Array.isArray(j.pins) ||
     j.pins.length > 3 ||
     !Number.isFinite(j.time) ||
-    j.pins.some((p) => !Number.isFinite(p.lat + p.lon) || Math.abs(p.lat) > 90)
+    (j.windowStart !== undefined && !Number.isFinite(j.windowStart)) ||
+    (j.activeIndex !== undefined && (!Number.isInteger(j.activeIndex) || j.activeIndex < 0 || j.activeIndex >= j.pins.length)) ||
+    j.pins.some((p) => !p || !Number.isFinite(p.lat + p.lon) || Math.abs(p.lat) > 90)
   )
     throw Error("Not a valid LUNAR observation project");
   if (

@@ -2,28 +2,34 @@
   {
     "id": "luna-9",
     "name": "Luna 9",
-    "agency": "Lavochkin / Soviet space programme",
+    "agency": "Soviet lunar program",
     "country": "USSR",
     "date_utc": "1966-02-03",
     "lat": 7.13,
     "lon": -64.37,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Luna 9 reached the Ocean of Storms in February 1966. The historic position is a poor match to the ground seen in the lander’s photographs.",
+    "question": "How different are the horizons 10 km apart in this region?",
+    "location_note": "Nominal pin only. NASA flags a likely offset of at least 10 km in an unknown direction.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.lpi.usra.edu/lunar/missions/luna/"
   },
   {
     "id": "luna-13",
     "name": "Luna 13",
-    "agency": "Lavochkin / Soviet space programme",
+    "agency": "Soviet lunar program",
     "country": "USSR",
     "date_utc": "1966-12-24",
     "lat": 18.87,
     "lon": -62.05,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Later in 1966 Luna 13 landed farther north in the same vast plain as Luna 9, Oceanus Procellarum.",
+    "question": "At the same UTC, how do solar elevations at the two Luna sites compare?",
+    "location_note": "Approximate landing location based on historical reports.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.lpi.usra.edu/lunar/missions/luna/"
   },
   {
     "id": "surveyor-1",
@@ -35,8 +41,11 @@
     "lon": -43.3398,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Surveyor 1 photographed the Ocean of Storms from the surface. Its panoramas recorded individual rocks around the spacecraft.",
+    "question": "What size rock could go unnoticed between the terrain samples here?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://science.nasa.gov/mission/surveyor-1/"
   },
   {
     "id": "surveyor-3",
@@ -48,8 +57,11 @@
     "lon": -23.418,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Surveyor 3 dug shallow trenches with a soil sampler. Apollo 12 astronauts later visited the robot and brought parts home.",
+    "question": "Does moving to the nearby Apollo 12 marker put the observer in a different terrain cell?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://science.nasa.gov/mission/surveyor-3/"
   },
   {
     "id": "surveyor-5",
@@ -61,8 +73,11 @@
     "lon": 23.1943,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Surveyor 5 used an alpha particle instrument to investigate the chemical makeup of soil beneath the lander.",
+    "question": "Which measurements would you need beyond elevation to choose a sampling location?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://science.nasa.gov/mission/surveyor-5/"
   },
   {
     "id": "surveyor-6",
@@ -74,8 +89,11 @@
     "lon": -1.4275,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Surveyor 6 fired its engines and landed again a few metres away. The shift gave its camera a second viewpoint for stereo images.",
+    "question": "Would a hop of a few metres move the lander by an entire terrain pixel here?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://science.nasa.gov/mission/surveyor-6/"
   },
   {
     "id": "surveyor-7",
@@ -87,12 +105,15 @@
     "lon": -11.5127,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Surveyor 7 carried soil experiments into the highlands near Tycho crater, south of the earlier Surveyor sites.",
+    "question": "How does the southern highland skyline compare with the one at Surveyor 6?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://science.nasa.gov/mission/surveyor-7/"
   },
   {
     "id": "apollo-11",
-    "name": "Apollo 11 (Eagle)",
+    "name": "Apollo 11 · Eagle",
     "agency": "NASA",
     "country": "USA",
     "date_utc": "1969-07-20",
@@ -100,12 +121,15 @@
     "lon": 23.47314,
     "status": "landed",
     "kind": "crewed",
-    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
-    "summary": ""
+    "summary": "Armstrong and Aldrin made the first crewed landing in the Sea of Tranquility. The site lies within one degree of the lunar equator.",
+    "question": "Here and at Connecting Ridge, which site has the longer continuous darkness over the same dates?",
+    "location_note": "Lunar module descent stage.",
+    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
+    "story_url": "https://science.nasa.gov/solar-system/moon/history-of-lunar-exploration/"
   },
   {
     "id": "apollo-12",
-    "name": "Apollo 12 (Intrepid)",
+    "name": "Apollo 12 · Intrepid",
     "agency": "NASA",
     "country": "USA",
     "date_utc": "1969-11-19",
@@ -113,12 +137,15 @@
     "lon": -23.4219,
     "status": "landed",
     "kind": "crewed",
-    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
-    "summary": ""
+    "summary": "Intrepid landed within walking distance of Surveyor 3. The crew retrieved hardware that had spent over two years on the Moon.",
+    "question": "Could the terrain grid alone tell you whether the path to Surveyor 3 was walkable?",
+    "location_note": "Lunar module descent stage.",
+    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
+    "story_url": "https://science.nasa.gov/solar-system/moon/history-of-lunar-exploration/"
   },
   {
     "id": "apollo-14",
-    "name": "Apollo 14 (Antares)",
+    "name": "Apollo 14 · Antares",
     "agency": "NASA",
     "country": "USA",
     "date_utc": "1971-02-05",
@@ -126,12 +153,15 @@
     "lon": -17.47194,
     "status": "landed",
     "kind": "crewed",
-    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
-    "summary": ""
+    "summary": "The Apollo 14 crew sampled material in the Fra Mauro highlands to study the impact that excavated the Imbrium basin.",
+    "question": "Which direction would put an observer behind the nearest rise at sunrise?",
+    "location_note": "Lunar module descent stage.",
+    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
+    "story_url": "https://science.nasa.gov/solar-system/moon/history-of-lunar-exploration/"
   },
   {
     "id": "apollo-15",
-    "name": "Apollo 15 (Falcon)",
+    "name": "Apollo 15 · Falcon",
     "agency": "NASA",
     "country": "USA",
     "date_utc": "1971-07-30",
@@ -139,12 +169,15 @@
     "lon": 3.6333,
     "status": "landed",
     "kind": "crewed",
-    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
-    "summary": ""
+    "summary": "Apollo 15 took a rover to the edge of the Apennines. Hadley Rille and the mountain front gave the crew different terrains to explore.",
+    "question": "How does moving from the plain toward the mountain front change the horizon?",
+    "location_note": "Lunar module descent stage.",
+    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
+    "story_url": "https://science.nasa.gov/solar-system/moon/history-of-lunar-exploration/"
   },
   {
     "id": "apollo-16",
-    "name": "Apollo 16 (Orion)",
+    "name": "Apollo 16 · Orion",
     "agency": "NASA",
     "country": "USA",
     "date_utc": "1972-04-21",
@@ -152,12 +185,15 @@
     "lon": 15.5011,
     "status": "landed",
     "kind": "crewed",
-    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
-    "summary": ""
+    "summary": "Apollo 16 brought a rover and an astronomical telescope to the Descartes highlands.",
+    "question": "How much open sky can you see here compared with the plain at Apollo 11?",
+    "location_note": "Lunar module descent stage.",
+    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
+    "story_url": "https://science.nasa.gov/solar-system/moon/history-of-lunar-exploration/"
   },
   {
     "id": "apollo-17",
-    "name": "Apollo 17 (Challenger)",
+    "name": "Apollo 17 · Challenger",
     "agency": "NASA",
     "country": "USA",
     "date_utc": "1972-12-11",
@@ -165,116 +201,143 @@
     "lon": 30.7723,
     "status": "landed",
     "kind": "crewed",
-    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html",
-    "summary": ""
+    "summary": "The last Apollo surface crew explored the Taurus–Littrow valley in December 1972.",
+    "question": "At sunrise, does the Sun clear the valley wall as soon as it crosses a level horizon?",
+    "location_note": "Lunar module descent stage.",
+    "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
+    "story_url": "https://science.nasa.gov/solar-system/moon/history-of-lunar-exploration/"
   },
   {
     "id": "luna-16",
     "name": "Luna 16",
-    "agency": "Lavochkin / Soviet space programme",
+    "agency": "Soviet lunar program",
     "country": "USSR",
     "date_utc": "1970-09-20",
     "lat": -0.5137,
     "lon": 56.3638,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Luna 16 collected material from Mare Fecunditatis and delivered the sample to Earth.",
+    "question": "How long could a solar-powered drill operate here before its first interruption in sunlight?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://lroc.im-ldi.com/images/9"
   },
   {
     "id": "luna-17",
     "name": "Luna 17",
-    "agency": "Lavochkin / Soviet space programme",
+    "agency": "Soviet lunar program",
     "country": "USSR",
     "date_utc": "1970-11-17",
     "lat": 38.23764,
     "lon": -35.00163,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Luna 17 carried Lunokhod 1 to Mare Imbrium. This marker stays at the lander, where the rover began its journey.",
+    "question": "Compare the skyline at this starting point with the rover’s final position.",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.lpi.usra.edu/lunar/missions/luna/"
   },
   {
     "id": "lunokhod-1",
-    "name": "Lunokhod 1 (final position)",
-    "agency": "Lavochkin / Soviet space programme",
+    "name": "Lunokhod 1 · rover",
+    "agency": "Soviet lunar program",
     "country": "USSR",
     "date_utc": "1970-11-17",
     "lat": 38.315,
     "lon": -35.0081,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Lunokhod 1 drove north of its Luna 17 landing platform. The two markers let you inspect both ends of the traverse.",
+    "question": "Can the straight line between the two markers tell you how far the rover actually drove?",
+    "location_note": "Rover endpoint. The listed date marks arrival of the lander.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.lroc.asu.edu/data/support/downloads/2016_LROC_Coordinates_of_Robotic_Spacecraft.pdf"
   },
   {
     "id": "luna-20",
     "name": "Luna 20",
-    "agency": "Lavochkin / Soviet space programme",
+    "agency": "Soviet lunar program",
     "country": "USSR",
     "date_utc": "1972-02-21",
     "lat": 3.7863,
     "lon": 56.6242,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Luna 20 returned a highland sample from between Mare Fecunditatis and Mare Crisium.",
+    "question": "Which directions show the largest terrain differences compared with Luna 16?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://lroc.im-ldi.com/images/9"
   },
   {
     "id": "luna-21",
     "name": "Luna 21",
-    "agency": "Lavochkin / Soviet space programme",
+    "agency": "Soviet lunar program",
     "country": "USSR",
     "date_utc": "1973-01-15",
     "lat": 25.9994,
     "lon": 30.4076,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Luna 21 delivered Lunokhod 2 to the Mare Serenitatis region. The rover continued beyond this landing platform.",
+    "question": "At the same instant, can both the platform site and rover endpoint see Earth?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.lpi.usra.edu/lunar/missions/luna/"
   },
   {
     "id": "lunokhod-2",
-    "name": "Lunokhod 2 (final position)",
-    "agency": "Lavochkin / Soviet space programme",
+    "name": "Lunokhod 2 · rover",
+    "agency": "Soviet lunar program",
     "country": "USSR",
     "date_utc": "1973-01-15",
     "lat": 25.8323,
     "lon": 30.9222,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Lunokhod 2 ended its drive southeast of the Luna 21 lander. This marker picks out the rover in orbital imagery.",
+    "question": "How much does raising the antenna change the Earth clearance at this end of the traverse?",
+    "location_note": "Rover endpoint. The listed date marks arrival of the lander.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.lroc.asu.edu/data/support/downloads/2016_LROC_Coordinates_of_Robotic_Spacecraft.pdf"
   },
   {
     "id": "luna-23",
     "name": "Luna 23",
-    "agency": "Lavochkin / Soviet space programme",
+    "agency": "Soviet lunar program",
     "country": "USSR",
     "date_utc": "1974-11-06",
     "lat": 12.6667,
     "lon": 62.1511,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Luna 23 reached Mare Crisium but returned no sample. Orbital images suggest the lander came to rest on its side.",
+    "question": "What small hazards would a landing team still need to check at this map scale?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.lroc.im-ldi.com/images/461"
   },
   {
     "id": "luna-24",
     "name": "Luna 24",
-    "agency": "Lavochkin / Soviet space programme",
+    "agency": "Soviet lunar program",
     "country": "USSR",
     "date_utc": "1976-08-18",
     "lat": 12.7142,
     "lon": 62.2129,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Luna 24 completed a sample return in Mare Crisium near the earlier Luna 23 site.",
+    "question": "Can you distinguish the two nearby landing sites by their local horizons alone?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.lroc.im-ldi.com/images/461"
   },
   {
     "id": "change-3",
-    "name": "Chang'e 3 (with Yutu)",
+    "name": "Chang’e 3",
     "agency": "CNSA",
     "country": "China",
     "date_utc": "2013-12-14",
@@ -282,12 +345,15 @@
     "lon": -19.5117,
     "status": "landed",
     "kind": "robotic",
+    "summary": "The Yutu rover left the Chang’e 3 lander. Each vehicle then photographed the other on the lunar surface.",
+    "question": "How would you test whether an instrument close to the ground could see its partner?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6479578/content.html"
   },
   {
     "id": "change-4",
-    "name": "Chang'e 4 (with Yutu-2)",
+    "name": "Chang’e 4",
     "agency": "CNSA",
     "country": "China",
     "date_utc": "2019-01-03",
@@ -295,12 +361,15 @@
     "lon": 177.5885,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Chang’e 4 delivered Yutu 2 to Von Kármán crater on the far side of the Moon.",
+    "question": "Can raising a mast here create a direct path to Earth through the body of the Moon?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6810557/content.html"
   },
   {
     "id": "change-5",
-    "name": "Chang'e 5",
+    "name": "Chang’e 5",
     "agency": "CNSA",
     "country": "China",
     "date_utc": "2020-12-01",
@@ -308,12 +377,15 @@
     "lon": -51.9161,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Chang’e 5 returned about 1,731 grams of lunar material to Earth in December 2020.",
+    "question": "How do the available sunlight windows here compare with those at the Luna 16 sample site?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c6810963/content.html"
   },
   {
     "id": "chandrayaan-3",
-    "name": "Chandrayaan-3 (Vikram and Pragyan)",
+    "name": "Chandrayaan-3",
     "agency": "ISRO",
     "country": "India",
     "date_utc": "2023-08-23",
@@ -321,8 +393,11 @@
     "lon": 32.32,
     "status": "landed",
     "kind": "robotic",
+    "summary": "The Vikram lander deployed Pragyan, a rover that explored the ground nearby in the southern high latitudes.",
+    "question": "How does changing observer height affect the apparent time of sunrise?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.isro.gov.in/Chandrayaan3.html"
   },
   {
     "id": "slim",
@@ -334,25 +409,31 @@
     "lon": 25.251,
     "status": "landed",
     "kind": "robotic",
+    "summary": "JAXA assessed SLIM’s navigation before obstacle avoidance separately from its final landing offset of about 55 metres.",
+    "question": "Is a 55-metre offset larger or smaller than one local elevation sample interval?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://global.jaxa.jp/press/2024/01/file/jaxa_doc01_20240125_e.pdf#page=23"
   },
   {
     "id": "im-1-odysseus",
-    "name": "IM-1 Odysseus",
-    "agency": "Intuitive Machines / NASA CLPS",
+    "name": "IM-1 · Odysseus",
+    "agency": "Intuitive Machines",
     "country": "USA",
     "date_utc": "2024-02-22",
     "lat": -80.13,
     "lon": 1.44,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Lunar Reconnaissance Orbiter spotted Odysseus near Malapert A after its landing in the southern high latitudes.",
+    "question": "Compare Earth clearance here with the IM-2 location farther south.",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.nasa.gov/missions/lro/nasas-lro-images-intuitive-machines-odysseus-lander/"
   },
   {
     "id": "change-6",
-    "name": "Chang'e 6",
+    "name": "Chang’e 6",
     "agency": "CNSA",
     "country": "China",
     "date_utc": "2024-06-01",
@@ -360,51 +441,63 @@
     "lon": -153.9852,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Chang’e 6 brought back the first samples from the lunar far side. The mission used the Queqiao 2 communications relay.",
+    "question": "What would you need to model beyond Earth visibility to predict relay contacts?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c10573102/content.html"
   },
   {
     "id": "blue-ghost-m1",
-    "name": "Blue Ghost Mission 1",
-    "agency": "Firefly Aerospace / NASA CLPS",
+    "name": "Blue Ghost 1",
+    "agency": "Firefly Aerospace",
     "country": "USA",
     "date_utc": "2025-03-02",
     "lat": 18.562,
     "lon": 61.81,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Firefly’s first Blue Ghost delivered NASA experiments near Mons Latreille in Mare Crisium.",
+    "question": "Does the nearby mountain block sunlight at the time you selected?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.nasa.gov/news-release/touchdown-carrying-nasa-science-fireflys-blue-ghost-lands-on-moon/"
   },
   {
     "id": "im-2-athena",
-    "name": "IM-2 Athena",
-    "agency": "Intuitive Machines / NASA CLPS",
+    "name": "IM-2 · Athena",
+    "agency": "Intuitive Machines",
     "country": "USA",
     "date_utc": "2025-03-06",
     "lat": -84.7906,
     "lon": 29.1957,
     "status": "landed",
     "kind": "robotic",
+    "summary": "Athena landed on its side in a crater near Mons Mouton. Its short surface mission still returned data.",
+    "question": "What must you know about a panel’s orientation before converting visibility to power?",
+    "location_note": "Lander location from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.nasa.gov/news-release/nasa-receives-some-data-before-intuitive-machines-ends-lunar-mission/"
   },
   {
     "id": "beresheet",
     "name": "Beresheet",
-    "agency": "SpaceIL / IAI",
+    "agency": "SpaceIL",
     "country": "Israel",
     "date_utc": "2019-04-11",
     "lat": 32.5956,
     "lon": 19.3496,
     "status": "crashed",
     "kind": "robotic",
+    "summary": "Lunar Reconnaissance Orbiter images taken before and after the Beresheet impact revealed a change in the surface.",
+    "question": "Why might the impact stand out in photographs even if the elevation grid shows no change?",
+    "location_note": "Probable impact site from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://science.nasa.gov/resource/beresheet-moon-impact-site/"
   },
   {
     "id": "vikram-chandrayaan-2",
-    "name": "Vikram (Chandrayaan-2)",
+    "name": "Chandrayaan-2 · Vikram",
     "agency": "ISRO",
     "country": "India",
     "date_utc": "2019-09-06",
@@ -412,12 +505,15 @@
     "lon": 22.784,
     "status": "crashed",
     "kind": "robotic",
+    "summary": "Poor lighting complicated the initial search for Vikram. Later orbital images revealed debris and the impact site.",
+    "question": "Which Sun angles would give small objects the longest visible shadows?",
+    "location_note": "Probable impact site from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.nasa.gov/image-article/vikram-lander-found/"
   },
   {
     "id": "hakuto-r-m1",
-    "name": "Hakuto-R Mission 1",
+    "name": "HAKUTO-R Mission 1",
     "agency": "ispace",
     "country": "Japan",
     "date_utc": "2023-04-25",
@@ -425,8 +521,11 @@
     "lon": 44.094,
     "status": "crashed",
     "kind": "robotic",
+    "summary": "After the landing attempt, the Lunar Reconnaissance Orbiter team identified debris near the intended destination.",
+    "question": "Would this terrain grid resolve separate pieces of the lander?",
+    "location_note": "Probable impact site from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.nasa.gov/missions/lro/nasas-lro-views-impact-site-of-hakuto-r-mission-1-moon-lander/"
   },
   {
     "id": "luna-25",
@@ -438,12 +537,15 @@
     "lon": 61.36,
     "status": "crashed",
     "kind": "robotic",
+    "summary": "Orbital images show a new crater roughly ten metres across near the predicted impact point. NASA considers Luna 25 its likely cause.",
+    "question": "Compare ten metres with the spacing of the terrain data at this point.",
+    "location_note": "Probable impact site from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.nasa.gov/humans-in-space/nasas-lro-observes-crater-likely-from-luna-25-impact/"
   },
   {
     "id": "hakuto-r-m2",
-    "name": "Hakuto-R Mission 2 (Resilience)",
+    "name": "HAKUTO-R Mission 2 · RESILIENCE",
     "agency": "ispace",
     "country": "Japan",
     "date_utc": "2025-06-05",
@@ -451,12 +553,15 @@
     "lon": -4.588,
     "status": "crashed",
     "kind": "robotic",
+    "summary": "At the likely RESILIENCE impact site, orbital images show a dark mark surrounded by brighter disturbed material.",
+    "question": "What measurements would distinguish a change in brightness from a change in elevation?",
+    "location_note": "Probable impact site from orbital imagery.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://www.nasa.gov/missions/lro/nasas-lro-views-ispace-hakuto-r-mission-2-moon-lander-impact-site/"
   },
   {
     "id": "lcross-centaur",
-    "name": "LCROSS Centaur impact",
+    "name": "LCROSS · Centaur impact",
     "agency": "NASA",
     "country": "USA",
     "date_utc": "2009-10-09",
@@ -464,72 +569,90 @@
     "lon": -48.7093,
     "status": "crashed",
     "kind": "robotic",
+    "summary": "NASA deliberately sent the Centaur stage into shadowed Cabeus crater. The following LCROSS spacecraft examined the plume for water.",
+    "question": "Would a single simulation date be enough to establish permanent shadow?",
+    "location_note": "Intentional impact of the upper stage. The observing spacecraft struck separately.",
     "source_url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_artifact_impacts.html",
-    "summary": ""
+    "story_url": "https://science.nasa.gov/mission/lcross/"
   },
   {
     "id": "im-3",
-    "name": "IM-3 (Reiner Gamma)",
-    "agency": "Intuitive Machines / NASA CLPS",
+    "name": "IM-3 · Reiner Gamma",
+    "agency": "Intuitive Machines",
     "country": "USA",
-    "date_utc": "NET 2027 (planned)",
+    "date_utc": "",
     "lat": 7.39,
     "lon": -58.96,
     "status": "planned",
     "kind": "robotic",
+    "summary": "The IM-3 plan includes measurements of the magnetic environment around the bright Reiner Gamma swirl.",
+    "question": "Could terrain elevation alone reveal where the magnetic anomaly is strongest?",
+    "location_note": "Map pin at the center of Reiner Gamma. The exact landing point is unspecified.",
     "source_url": "https://planetarynames.wr.usgs.gov/Feature/4987",
-    "summary": ""
+    "story_url": "https://www.nasa.gov/missions/artemis/clps/intuitive-machines/"
   },
   {
     "id": "griffin-1",
-    "name": "Griffin Mission 1 (FLIP rover)",
-    "agency": "Astrobotic / NASA CLPS",
+    "name": "Griffin-1 · Nobile",
+    "agency": "Voyager / Astrobotic",
     "country": "USA",
-    "date_utc": "NET late 2026 (planned)",
+    "date_utc": "",
     "lat": -85.28,
     "lon": 53.27,
     "status": "planned",
     "kind": "robotic",
+    "summary": "The Griffin-1 plan calls for the FLIP rover to test surface mobility in the Nobile region near the south pole.",
+    "question": "How different are the sunlight windows at the crater center and rim?",
+    "location_note": "Map pin at the center of Nobile. The exact landing point is unspecified.",
     "source_url": "https://planetarynames.wr.usgs.gov/Feature/4321",
-    "summary": ""
+    "story_url": "https://www.nasa.gov/event/clps-flight-astrobotics-griffin-mission-one/"
   },
   {
     "id": "blue-ghost-m2",
-    "name": "Blue Ghost Mission 2",
-    "agency": "Firefly Aerospace / NASA CLPS",
+    "name": "Blue Ghost 2 · Nassau",
+    "agency": "Firefly Aerospace",
     "country": "USA",
-    "date_utc": "NET 2027 (planned)",
+    "date_utc": "",
     "lat": -24.91,
     "lon": 177.34,
     "status": "planned",
     "kind": "robotic",
+    "summary": "Firefly plans to place radio science instruments near Nassau on the far side and use Elytra to relay communications.",
+    "question": "What relay information would you still need to schedule a radio observation here?",
+    "location_note": "Map pin at the center of Nassau. The exact landing point is unspecified.",
     "source_url": "https://planetarynames.wr.usgs.gov/Feature/4159",
-    "summary": ""
+    "story_url": "https://fireflyspace.com/missions/blue-ghost-mission-2/"
   },
   {
     "id": "apex-cp-12",
-    "name": "Draper / ispace-U.S. APEX 1.0 (CP-12)",
-    "agency": "Draper / ispace-U.S. / NASA CLPS",
+    "name": "CP-12 · former target",
+    "agency": "Draper / ispace-U.S.",
     "country": "USA",
-    "date_utc": "2027 (planned, unconfirmed)",
+    "date_utc": "",
     "lat": -74.73,
     "lon": 132.93,
-    "status": "planned",
+    "status": "retired",
     "kind": "robotic",
+    "summary": "Draper and NASA agreed to end task order CP-12 in July 2026. Its former target in the Schrödinger basin remains available for terrain study.",
+    "question": "How would a far-side site here differ from a near-side polar site for communications?",
+    "location_note": "Map pin at the center of Schrödinger. The exact landing point is unspecified.",
     "source_url": "https://planetarynames.wr.usgs.gov/Feature/5381",
-    "summary": ""
+    "story_url": "https://www.ispace-inc.com/2026/07/15/ispace-u-s-update-on-contract-with-draper/"
   },
   {
     "id": "blue-ghost-m3",
-    "name": "Blue Ghost Mission 3",
-    "agency": "Firefly Aerospace / NASA CLPS",
+    "name": "Blue Ghost 3 · Gruithuisen",
+    "agency": "Firefly Aerospace",
     "country": "USA",
-    "date_utc": "2028 (planned)",
+    "date_utc": "",
     "lat": 36.56,
     "lon": -40.72,
     "status": "planned",
     "kind": "robotic",
+    "summary": "Firefly’s third Blue Ghost plan includes a rover to investigate the composition of the Gruithuisen domes.",
+    "question": "How does the horizon near the dome differ from that on the surrounding plain?",
+    "location_note": "Map pin at the center of Mons Gruithuisen Gamma. The exact landing point is unspecified.",
     "source_url": "https://planetarynames.wr.usgs.gov/Feature/3982",
-    "summary": ""
+    "story_url": "https://fireflyspace.com/missions/blue-ghost-elytra-gruithuisen-domes/"
   }
 ]

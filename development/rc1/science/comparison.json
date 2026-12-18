@@ -1,0 +1,2005 @@
+{
+  "scope": "Fixed-coordinate terrain sensitivity and a matched site-ephemeris check. No coverage certification.",
+  "hours": 175320,
+  "stepDeg": 0.5,
+  "nearLimitM": 11000.0,
+  "heightM": 2.0,
+  "inputSha256": {
+    "LDEM_75S_60M.IMG": "d6d65d69c81af3936cc667ced1c0bb1dcd2486f8bbb6215ede0645177dac6ce2",
+    "LDEM_75S_60M.LBL": "012070ba153284dbbe106df602c6f7c3e005438f044644d36662b62630658dac",
+    "LDEM_875S_20M.IMG": "dc16bba853b22fa29e26dc26b411acc180de70478578b2c75c8e6f253f56a9d9",
+    "LDEM_875S_20M.LBL": "b9973d9566090555a566537e0f86ee9e959138cc42504228bab7515b7d3e6b0f",
+    "LDEM_80S_20MPP_ADJ.TIF (window)": "e9b049a86cb982d0206e4fbf1328fd0151d3cb560e1fe7364ba1050d134b8f62",
+    "LDEM_80S_20MPP_ADJ_ERR.TIF (window)": "fec7665906a79b7f8beb92572ab6ac6aca25c3afe1eb8dd02a7e7e1cbfd18282",
+    "LDEC_80S_20MPP_ADJ.TIF (window)": "6d037590846dc19686ba1a5cd77abe0a8dd2d95c56f97a213f41cd2e410b5616",
+    "LDEM_80S_80MPP_ADJ.TIF": "82030dcbdd7c4bb0c7d858e9b4b293b9f2cda5a543ba31ec0f42784bd6beee5a"
+  },
+  "tableSha256": "234df1ce379b7be243ebfce83a61e13f4b81982aec1a5a578fd19da1953fdc04",
+  "skylineFileSha256": "f74f53c3813aa963721dac6ad0bbab424c80f23db6fcce4b7b70f45b422c3c45",
+  "sites": [
+    {
+      "name": "Connecting Ridge C1",
+      "lat": -89.4398,
+      "lon": 222.83,
+      "published": [
+        88,
+        92.1,
+        112
+      ],
+      "browser": {
+        "groundM": 1958.6091909815354,
+        "meanDiscPct": 87.6297189226856,
+        "anySunPct": 91.95300022815424,
+        "longestEvents": [
+          {
+            "firstDark": "2019-10-07T16:00:00Z",
+            "firstLight": "2019-10-12T09:00:00Z",
+            "hours": 113
+          },
+          {
+            "firstDark": "2025-06-05T01:00:00Z",
+            "firstLight": "2025-06-09T17:00:00Z",
+            "hours": 112
+          },
+          {
+            "firstDark": "2026-05-25T11:00:00Z",
+            "firstLight": "2026-05-30T03:00:00Z",
+            "hours": 112
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 209.5,
+            "elevDeg": -1.7179217338562012,
+            "rangeKm": 0.41999998688697815
+          },
+          {
+            "azDeg": 210,
+            "elevDeg": -1.7497997283935547,
+            "rangeKm": 0.41999998688697815
+          },
+          {
+            "azDeg": 210.5,
+            "elevDeg": -1.781575083732605,
+            "rangeKm": 0.4399999976158142
+          },
+          {
+            "azDeg": 152.5,
+            "elevDeg": -1.86687171459198,
+            "rangeKm": 0.3799999952316284
+          },
+          {
+            "azDeg": 153,
+            "elevDeg": -1.8406803607940674,
+            "rangeKm": 0.3799999952316284
+          },
+          {
+            "azDeg": 153.5,
+            "elevDeg": -1.8126894235610962,
+            "rangeKm": 0.3799999952316284
+          }
+        ],
+        "siteCheck": {
+          "stepMinutes": 5,
+          "numberOfEpochs": 1453,
+          "maxSeparationArcsec": 0.05472330252313584,
+          "interpolated15": {
+            "midpointGap": {
+              "firstDark": "2019-10-07T15:30:00Z",
+              "firstLight": "2019-10-12T08:05:00Z",
+              "sampledHours": 112.583333
+            },
+            "allDarkRunsInWindow": 1,
+            "darkIntervals": [
+              [
+                "2019-10-07T15:30:00Z",
+                "2019-10-12T08:05:00Z"
+              ]
+            ]
+          },
+          "interpolated101": {
+            "midpointGap": {
+              "firstDark": "2019-10-07T15:30:00Z",
+              "firstLight": "2019-10-12T08:05:00Z",
+              "sampledHours": 112.583333
+            },
+            "allDarkRunsInWindow": 1,
+            "darkIntervals": [
+              [
+                "2019-10-07T15:30:00Z",
+                "2019-10-12T08:05:00Z"
+              ]
+            ]
+          },
+          "spkcpo15": {
+            "midpointGap": {
+              "firstDark": "2019-10-07T15:30:00Z",
+              "firstLight": "2019-10-12T08:05:00Z",
+              "sampledHours": 112.583333
+            },
+            "allDarkRunsInWindow": 1,
+            "darkIntervals": [
+              [
+                "2019-10-07T15:30:00Z",
+                "2019-10-12T08:05:00Z"
+              ]
+            ]
+          },
+          "spkcpo101": {
+            "midpointGap": {
+              "firstDark": "2019-10-07T15:30:00Z",
+              "firstLight": "2019-10-12T08:05:00Z",
+              "sampledHours": 112.583333
+            },
+            "allDarkRunsInWindow": 1,
+            "darkIntervals": [
+              [
+                "2019-10-07T15:30:00Z",
+                "2019-10-12T08:05:00Z"
+              ]
+            ]
+          }
+        },
+        "localPatches": [
+          "connecting-ridge"
+        ]
+      },
+      "browserNativePatch": {
+        "groundM": 1958.7183291655656,
+        "meanDiscPct": 87.72624809804847,
+        "anySunPct": 91.94444444444444,
+        "longestEvents": [
+          {
+            "firstDark": "2019-10-07T16:00:00Z",
+            "firstLight": "2019-10-12T09:00:00Z",
+            "hours": 113
+          },
+          {
+            "firstDark": "2018-10-18T08:00:00Z",
+            "firstLight": "2018-10-23T00:00:00Z",
+            "hours": 112
+          },
+          {
+            "firstDark": "2025-06-05T02:00:00Z",
+            "firstLight": "2025-06-09T18:00:00Z",
+            "hours": 112
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 209.5,
+            "elevDeg": -1.72635817527771,
+            "rangeKm": 0.41999998688697815
+          },
+          {
+            "azDeg": 210,
+            "elevDeg": -1.761696696281433,
+            "rangeKm": 0.41999998688697815
+          },
+          {
+            "azDeg": 210.5,
+            "elevDeg": -1.7933036088943481,
+            "rangeKm": 0.4399999976158142
+          },
+          {
+            "azDeg": 152.5,
+            "elevDeg": -1.8643841743469238,
+            "rangeKm": 0.3799999952316284
+          },
+          {
+            "azDeg": 153,
+            "elevDeg": -1.8299179077148438,
+            "rangeKm": 0.3799999952316284
+          },
+          {
+            "azDeg": 153.5,
+            "elevDeg": -1.7963461875915527,
+            "rangeKm": 0.3799999952316284
+          }
+        ],
+        "siteCheck": {
+          "stepMinutes": 5,
+          "numberOfEpochs": 1453,
+          "maxSeparationArcsec": 0.05472330252324977,
+          "interpolated15": {
+            "midpointGap": {
+              "firstDark": "2019-10-07T15:50:00Z",
+              "firstLight": "2019-10-12T08:30:00Z",
+              "sampledHours": 112.666667
+            },
+            "allDarkRunsInWindow": 1,
+            "darkIntervals": [
+              [
+                "2019-10-07T15:50:00Z",
+                "2019-10-12T08:30:00Z"
+              ]
+            ]
+          },
+          "interpolated101": {
+            "midpointGap": {
+              "firstDark": "2019-10-07T15:50:00Z",
+              "firstLight": "2019-10-12T08:30:00Z",
+              "sampledHours": 112.666667
+            },
+            "allDarkRunsInWindow": 1,
+            "darkIntervals": [
+              [
+                "2019-10-07T15:50:00Z",
+                "2019-10-12T08:30:00Z"
+              ]
+            ]
+          },
+          "spkcpo15": {
+            "midpointGap": {
+              "firstDark": "2019-10-07T15:50:00Z",
+              "firstLight": "2019-10-12T08:30:00Z",
+              "sampledHours": 112.666667
+            },
+            "allDarkRunsInWindow": 1,
+            "darkIntervals": [
+              [
+                "2019-10-07T15:50:00Z",
+                "2019-10-12T08:30:00Z"
+              ]
+            ]
+          },
+          "spkcpo101": {
+            "midpointGap": {
+              "firstDark": "2019-10-07T15:50:00Z",
+              "firstLight": "2019-10-12T08:30:00Z",
+              "sampledHours": 112.666667
+            },
+            "allDarkRunsInWindow": 1,
+            "darkIntervals": [
+              [
+                "2019-10-07T15:50:00Z",
+                "2019-10-12T08:30:00Z"
+              ]
+            ]
+          }
+        },
+        "level": {
+          "pixel": 20,
+          "size": 512,
+          "xMin": -16660,
+          "xMax": -6420,
+          "yMax": -7340,
+          "yMin": -17580
+        }
+      },
+      "browserNativePatchNeighbours": [
+        {
+          "dx": -20,
+          "dy": 0,
+          "lat": -89.43935141798471,
+          "lon": -137.12056815523627,
+          "groundM": 1958.9171862070618,
+          "stats": [
+            87.31802336304602,
+            91.78131416837782,
+            110
+          ]
+        },
+        {
+          "dx": 20,
+          "dy": 0,
+          "lat": -89.44024816439455,
+          "lon": -137.21951103797826,
+          "groundM": 1958.035932312877,
+          "stats": [
+            85.78792888234395,
+            91.03867214236824,
+            146
+          ]
+        },
+        {
+          "dx": 0,
+          "dy": -20,
+          "lat": -89.4393161297945,
+          "lon": -137.21581960518148,
+          "groundM": 1958.1708177695123,
+          "stats": [
+            86.07286430743339,
+            90.53616244581337,
+            205
+          ]
+        },
+        {
+          "dx": 0,
+          "dy": 20,
+          "lat": -89.44028351135006,
+          "lon": -137.1241012015874,
+          "groundM": 1958.5860687686336,
+          "stats": [
+            86.57509971101715,
+            91.72484599589322,
+            114
+          ]
+        }
+      ],
+      "adjusted20Stencils": {
+        "observer": {
+          "xyM": [
+            -11548.381710975767,
+            -12458.026879291754
+          ],
+          "windowRowColumn": [
+            822,
+            1022
+          ],
+          "offsetM": 0.0,
+          "azDeg": 0.0,
+          "spots": [
+            1.0,
+            1.0,
+            1.0,
+            0.0
+          ],
+          "heightErrorM": [
+            0.23016969859600067,
+            0.26958853006362915,
+            0.3000795841217041,
+            0.2550748586654663
+          ],
+          "heightsM": [
+            1958.863525390625,
+            1958.2205810546875,
+            1958.6407470703125,
+            1957.8819580078125
+          ]
+        }
+      },
+      "PDS60": {
+        "groundM": 1957.4883183985005,
+        "meanDiscPct": 86.14003696018214,
+        "anySunPct": 90.78599133013917,
+        "longestEvents": [
+          {
+            "firstDark": "2023-07-22T23:00:00Z",
+            "firstLight": "2023-07-31T12:00:00Z",
+            "hours": 205
+          },
+          {
+            "firstDark": "2030-03-09T17:00:00Z",
+            "firstLight": "2030-03-18T06:00:00Z",
+            "hours": 205
+          },
+          {
+            "firstDark": "2019-10-04T01:00:00Z",
+            "firstLight": "2019-10-12T13:00:00Z",
+            "hours": 204
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 209.5,
+            "elevDeg": -1.597947597503662,
+            "rangeKm": 0.19
+          },
+          {
+            "azDeg": 210,
+            "elevDeg": -1.5897784233093262,
+            "rangeKm": 0.19
+          },
+          {
+            "azDeg": 210.5,
+            "elevDeg": -1.5814729928970337,
+            "rangeKm": 0.19
+          },
+          {
+            "azDeg": 152.5,
+            "elevDeg": -1.715865969657898,
+            "rangeKm": 0.38
+          },
+          {
+            "azDeg": 153,
+            "elevDeg": -1.6894270181655884,
+            "rangeKm": 0.38
+          },
+          {
+            "azDeg": 153.5,
+            "elevDeg": -1.6630886793136597,
+            "rangeKm": 0.38
+          }
+        ]
+      },
+      "PDS60Refined": {
+        "groundM": 1957.4883183985005,
+        "meanDiscPct": 86.1141454088138,
+        "anySunPct": 90.76089436459046,
+        "longestEvents": [
+          {
+            "firstDark": "2023-07-22T23:00:00Z",
+            "firstLight": "2023-07-31T12:00:00Z",
+            "hours": 205
+          },
+          {
+            "firstDark": "2030-03-09T17:00:00Z",
+            "firstLight": "2030-03-18T06:00:00Z",
+            "hours": 205
+          },
+          {
+            "firstDark": "2019-10-04T01:00:00Z",
+            "firstLight": "2019-10-12T13:00:00Z",
+            "hours": 204
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 209.5,
+            "elevDeg": -1.5956193208694458,
+            "rangeKm": 0.185
+          },
+          {
+            "azDeg": 210,
+            "elevDeg": -1.5870329141616821,
+            "rangeKm": 0.185
+          },
+          {
+            "azDeg": 210.5,
+            "elevDeg": -1.5781450271606445,
+            "rangeKm": 0.185
+          },
+          {
+            "azDeg": 152.5,
+            "elevDeg": -1.715865969657898,
+            "rangeKm": 0.38
+          },
+          {
+            "azDeg": 153,
+            "elevDeg": -1.6894270181655884,
+            "rangeKm": 0.38
+          },
+          {
+            "azDeg": 153.5,
+            "elevDeg": -1.6573506593704224,
+            "rangeKm": 0.385
+          }
+        ]
+      },
+      "PDS20": {
+        "groundM": 1957.9595427743943,
+        "meanDiscPct": 84.93143393268417,
+        "anySunPct": 89.5590919461556,
+        "longestEvents": [
+          {
+            "firstDark": "2023-07-20T06:00:00Z",
+            "firstLight": "2023-07-31T10:00:00Z",
+            "hours": 268
+          },
+          {
+            "firstDark": "2030-03-07T01:00:00Z",
+            "firstLight": "2030-03-18T04:00:00Z",
+            "hours": 267
+          },
+          {
+            "firstDark": "2034-12-13T03:00:00Z",
+            "firstLight": "2034-12-24T05:00:00Z",
+            "hours": 266
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 209.5,
+            "elevDeg": -1.5855902433395386,
+            "rangeKm": 0.42
+          },
+          {
+            "azDeg": 210,
+            "elevDeg": -1.6020742654800415,
+            "rangeKm": 0.25
+          },
+          {
+            "azDeg": 210.5,
+            "elevDeg": -1.606851577758789,
+            "rangeKm": 0.25
+          },
+          {
+            "azDeg": 152.5,
+            "elevDeg": -1.7854169607162476,
+            "rangeKm": 0.38
+          },
+          {
+            "azDeg": 153,
+            "elevDeg": -1.7580344676971436,
+            "rangeKm": 0.38
+          },
+          {
+            "azDeg": 153.5,
+            "elevDeg": -1.7306058406829834,
+            "rangeKm": 0.38
+          }
+        ]
+      },
+      "PDS20Refined": {
+        "groundM": 1957.9595427743943,
+        "meanDiscPct": 84.86336452459523,
+        "anySunPct": 89.44729637234771,
+        "longestEvents": [
+          {
+            "firstDark": "2023-07-20T06:00:00Z",
+            "firstLight": "2023-07-31T10:00:00Z",
+            "hours": 268
+          },
+          {
+            "firstDark": "2030-03-07T01:00:00Z",
+            "firstLight": "2030-03-18T04:00:00Z",
+            "hours": 267
+          },
+          {
+            "firstDark": "2034-12-13T03:00:00Z",
+            "firstLight": "2034-12-24T05:00:00Z",
+            "hours": 266
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 209.5,
+            "elevDeg": -1.5855902433395386,
+            "rangeKm": 0.42
+          },
+          {
+            "azDeg": 210,
+            "elevDeg": -1.6020742654800415,
+            "rangeKm": 0.25
+          },
+          {
+            "azDeg": 210.5,
+            "elevDeg": -1.606851577758789,
+            "rangeKm": 0.25
+          },
+          {
+            "azDeg": 152.5,
+            "elevDeg": -1.7854169607162476,
+            "rangeKm": 0.38
+          },
+          {
+            "azDeg": 153,
+            "elevDeg": -1.7580344676971436,
+            "rangeKm": 0.38
+          },
+          {
+            "azDeg": 153.5,
+            "elevDeg": -1.7306058406829834,
+            "rangeKm": 0.38
+          }
+        ]
+      },
+      "PGDA20": {
+        "groundM": 1958.7183291655656,
+        "meanDiscPct": 87.65132086232008,
+        "anySunPct": 91.91535477983118,
+        "longestEvents": [
+          {
+            "firstDark": "2019-10-07T16:00:00Z",
+            "firstLight": "2019-10-12T09:00:00Z",
+            "hours": 113
+          },
+          {
+            "firstDark": "2025-06-05T01:00:00Z",
+            "firstLight": "2025-06-09T18:00:00Z",
+            "hours": 113
+          },
+          {
+            "firstDark": "2018-10-18T08:00:00Z",
+            "firstLight": "2018-10-23T00:00:00Z",
+            "hours": 112
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 209.5,
+            "elevDeg": -1.726143717765808,
+            "rangeKm": 0.43
+          },
+          {
+            "azDeg": 210,
+            "elevDeg": -1.7533650398254395,
+            "rangeKm": 0.43
+          },
+          {
+            "azDeg": 210.5,
+            "elevDeg": -1.781662940979004,
+            "rangeKm": 0.43
+          },
+          {
+            "azDeg": 152.5,
+            "elevDeg": -1.8643841743469238,
+            "rangeKm": 0.38
+          },
+          {
+            "azDeg": 153,
+            "elevDeg": -1.8299179077148438,
+            "rangeKm": 0.38
+          },
+          {
+            "azDeg": 153.5,
+            "elevDeg": -1.7963461875915527,
+            "rangeKm": 0.38
+          }
+        ]
+      },
+      "PGDA20Refined": {
+        "groundM": 1958.7183291655656,
+        "meanDiscPct": 87.58444795816187,
+        "anySunPct": 91.89767282683093,
+        "longestEvents": [
+          {
+            "firstDark": "2019-10-07T16:00:00Z",
+            "firstLight": "2019-10-12T09:00:00Z",
+            "hours": 113
+          },
+          {
+            "firstDark": "2025-06-05T01:00:00Z",
+            "firstLight": "2025-06-09T18:00:00Z",
+            "hours": 113
+          },
+          {
+            "firstDark": "2018-10-18T08:00:00Z",
+            "firstLight": "2018-10-23T00:00:00Z",
+            "hours": 112
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 209.5,
+            "elevDeg": -1.7252132892608643,
+            "rangeKm": 0.425
+          },
+          {
+            "azDeg": 210,
+            "elevDeg": -1.7532156705856323,
+            "rangeKm": 0.435
+          },
+          {
+            "azDeg": 210.5,
+            "elevDeg": -1.7785948514938354,
+            "rangeKm": 0.435
+          },
+          {
+            "azDeg": 152.5,
+            "elevDeg": -1.8643841743469238,
+            "rangeKm": 0.38
+          },
+          {
+            "azDeg": 153,
+            "elevDeg": -1.8299179077148438,
+            "rangeKm": 0.38
+          },
+          {
+            "azDeg": 153.5,
+            "elevDeg": -1.7888336181640625,
+            "rangeKm": 0.385
+          }
+        ]
+      },
+      "PGDA80": {
+        "groundM": 1957.5894210640915,
+        "meanDiscPct": 86.77783681268754,
+        "anySunPct": 91.44649783253479,
+        "longestEvents": [
+          {
+            "firstDark": "2023-07-22T16:00:00Z",
+            "firstLight": "2023-07-31T10:00:00Z",
+            "hours": 210
+          },
+          {
+            "firstDark": "2030-03-09T10:00:00Z",
+            "firstLight": "2030-03-18T03:00:00Z",
+            "hours": 209
+          },
+          {
+            "firstDark": "2024-07-11T03:00:00Z",
+            "firstLight": "2024-07-19T18:00:00Z",
+            "hours": 207
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 209.5,
+            "elevDeg": -1.5932544469833374,
+            "rangeKm": 0.23
+          },
+          {
+            "azDeg": 210,
+            "elevDeg": -1.591487169265747,
+            "rangeKm": 0.23
+          },
+          {
+            "azDeg": 210.5,
+            "elevDeg": -1.5895042419433594,
+            "rangeKm": 0.23
+          },
+          {
+            "azDeg": 152.5,
+            "elevDeg": -1.80239999294281,
+            "rangeKm": 0.35
+          },
+          {
+            "azDeg": 153,
+            "elevDeg": -1.7682758569717407,
+            "rangeKm": 0.43
+          },
+          {
+            "azDeg": 153.5,
+            "elevDeg": -1.7324073314666748,
+            "rangeKm": 0.43
+          }
+        ]
+      },
+      "PGDA80Refined": {
+        "groundM": 1957.5894210640915,
+        "meanDiscPct": 86.72374749743406,
+        "anySunPct": 91.4065708418891,
+        "longestEvents": [
+          {
+            "firstDark": "2023-07-22T12:00:00Z",
+            "firstLight": "2023-07-31T10:00:00Z",
+            "hours": 214
+          },
+          {
+            "firstDark": "2030-03-09T08:00:00Z",
+            "firstLight": "2030-03-18T03:00:00Z",
+            "hours": 211
+          },
+          {
+            "firstDark": "2024-07-11T02:00:00Z",
+            "firstLight": "2024-07-19T19:00:00Z",
+            "hours": 209
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 209.5,
+            "elevDeg": -1.593012809753418,
+            "rangeKm": 0.225
+          },
+          {
+            "azDeg": 210,
+            "elevDeg": -1.591487169265747,
+            "rangeKm": 0.23
+          },
+          {
+            "azDeg": 210.5,
+            "elevDeg": -1.5895042419433594,
+            "rangeKm": 0.23
+          },
+          {
+            "azDeg": 152.5,
+            "elevDeg": -1.80239999294281,
+            "rangeKm": 0.35
+          },
+          {
+            "azDeg": 153,
+            "elevDeg": -1.7663605213165283,
+            "rangeKm": 0.435
+          },
+          {
+            "azDeg": 153.5,
+            "elevDeg": -1.7282971143722534,
+            "rangeKm": 0.435
+          }
+        ]
+      }
+    },
+    {
+      "name": "Connecting Ridge C2",
+      "lat": -89.313,
+      "lon": 245.98,
+      "published": [
+        78.1,
+        82,
+        165
+      ],
+      "browser": {
+        "groundM": 1689.0243869454382,
+        "meanDiscPct": 76.63215980804824,
+        "anySunPct": 80.58521560574948,
+        "longestEvents": [
+          {
+            "firstDark": "2018-10-12T14:00:00Z",
+            "firstLight": "2018-10-22T04:00:00Z",
+            "hours": 230
+          },
+          {
+            "firstDark": "2019-10-01T23:00:00Z",
+            "firstLight": "2019-10-11T13:00:00Z",
+            "hours": 230
+          },
+          {
+            "firstDark": "2033-01-04T03:00:00Z",
+            "firstLight": "2033-01-13T17:00:00Z",
+            "hours": 230
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 256.5,
+            "elevDeg": -1.261532187461853,
+            "rangeKm": 9.84000015258789
+          },
+          {
+            "azDeg": 257,
+            "elevDeg": -1.3830454349517822,
+            "rangeKm": 9.779999732971191
+          },
+          {
+            "azDeg": 257.5,
+            "elevDeg": -1.5125479698181152,
+            "rangeKm": 9.739999771118164
+          },
+          {
+            "azDeg": 139.5,
+            "elevDeg": -1.8851161003112793,
+            "rangeKm": 173.0767059326172
+          },
+          {
+            "azDeg": 140,
+            "elevDeg": -1.8700647354125977,
+            "rangeKm": 173.0767059326172
+          },
+          {
+            "azDeg": 140.5,
+            "elevDeg": -1.822900652885437,
+            "rangeKm": 172.04238891601562
+          }
+        ],
+        "oct19Probe": {
+          "time": "2018-10-19T14:00:00Z",
+          "sunAzDeg": 171.4770424529013,
+          "sunElDeg": -2.2406561538579797,
+          "solarRadiusDeg": 0.267156921389935,
+          "visibleDiscPct": 0.0,
+          "knots": [
+            {
+              "azDeg": 171.0,
+              "elevDeg": -1.0136685371398926,
+              "rangeKm": 0.05999999865889549
+            },
+            {
+              "azDeg": 171.5,
+              "elevDeg": -1.0163136720657349,
+              "rangeKm": 0.05999999865889549
+            },
+            {
+              "azDeg": 172.0,
+              "elevDeg": -1.0190200805664062,
+              "rangeKm": 0.05999999865889549
+            }
+          ]
+        },
+        "siteCheck": {
+          "stepMinutes": 5,
+          "numberOfEpochs": 2857,
+          "maxSeparationArcsec": 0.05461368620703228,
+          "interpolated15": {
+            "midpointGap": {
+              "firstDark": "2018-10-12T13:40:00Z",
+              "firstLight": "2018-10-22T03:15:00Z",
+              "sampledHours": 229.583333
+            },
+            "allDarkRunsInWindow": 1,
+            "darkIntervals": [
+              [
+                "2018-10-12T13:40:00Z",
+                "2018-10-22T03:15:00Z"
+              ]
+            ]
+          },
+          "interpolated101": {
+            "midpointGap": {
+              "firstDark": "2018-10-12T13:40:00Z",
+              "firstLight": "2018-10-22T03:15:00Z",
+              "sampledHours": 229.583333
+            },
+            "allDarkRunsInWindow": 1,
+            "darkIntervals": [
+              [
+                "2018-10-12T13:40:00Z",
+                "2018-10-22T03:15:00Z"
+              ]
+            ]
+          },
+          "spkcpo15": {
+            "midpointGap": {
+              "firstDark": "2018-10-12T13:40:00Z",
+              "firstLight": "2018-10-22T03:15:00Z",
+              "sampledHours": 229.583333
+            },
+            "allDarkRunsInWindow": 1,
+            "darkIntervals": [
+              [
+                "2018-10-12T13:40:00Z",
+                "2018-10-22T03:15:00Z"
+              ]
+            ]
+          },
+          "spkcpo101": {
+            "midpointGap": {
+              "firstDark": "2018-10-12T13:40:00Z",
+              "firstLight": "2018-10-22T03:15:00Z",
+              "sampledHours": 229.583333
+            },
+            "allDarkRunsInWindow": 1,
+            "darkIntervals": [
+              [
+                "2018-10-12T13:40:00Z",
+                "2018-10-22T03:15:00Z"
+              ]
+            ]
+          }
+        },
+        "localPatches": []
+      },
+      "browserNativePatch": {
+        "groundM": 1692.6941160708006,
+        "meanDiscPct": 78.09789968166668,
+        "anySunPct": 82.05966233173625,
+        "longestEvents": [
+          {
+            "firstDark": "2017-11-21T19:00:00Z",
+            "firstLight": "2017-11-28T15:00:00Z",
+            "hours": 164
+          },
+          {
+            "firstDark": "2018-10-12T14:00:00Z",
+            "firstLight": "2018-10-19T10:00:00Z",
+            "hours": 164
+          },
+          {
+            "firstDark": "2019-10-01T23:00:00Z",
+            "firstLight": "2019-10-08T19:00:00Z",
+            "hours": 164
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 8,
+          "firstLit": "2018-10-19T10:00:00Z",
+          "lastLit": "2018-10-19T17:00:00Z",
+          "maxLitDiscPct": 47.976401165391955,
+          "litDiscIntegralHours": 1.9118584597590262
+        },
+        "contactKnots": [
+          {
+            "azDeg": 256.5,
+            "elevDeg": -1.282871127128601,
+            "rangeKm": 9.84000015258789
+          },
+          {
+            "azDeg": 257,
+            "elevDeg": -1.4045134782791138,
+            "rangeKm": 9.779999732971191
+          },
+          {
+            "azDeg": 257.5,
+            "elevDeg": -1.534101963043213,
+            "rangeKm": 9.739999771118164
+          },
+          {
+            "azDeg": 139.5,
+            "elevDeg": -1.8863283395767212,
+            "rangeKm": 173.0767059326172
+          },
+          {
+            "azDeg": 140,
+            "elevDeg": -1.8712769746780396,
+            "rangeKm": 173.0767059326172
+          },
+          {
+            "azDeg": 140.5,
+            "elevDeg": -1.8241201639175415,
+            "rangeKm": 172.04238891601562
+          }
+        ],
+        "oct19Probe": {
+          "time": "2018-10-19T14:00:00Z",
+          "sunAzDeg": 171.4770424529013,
+          "sunElDeg": -2.2406561552661155,
+          "solarRadiusDeg": 0.26715692138967817,
+          "visibleDiscPct": 28.745384617940488,
+          "knots": [
+            {
+              "azDeg": 171.0,
+              "elevDeg": -2.1044182777404785,
+              "rangeKm": 121.76420593261719
+            },
+            {
+              "azDeg": 171.5,
+              "elevDeg": -2.1451992988586426,
+              "rangeKm": 119.11726379394531
+            },
+            {
+              "azDeg": 172.0,
+              "elevDeg": -2.241607904434204,
+              "rangeKm": 119.59420776367188
+            }
+          ]
+        },
+        "siteCheck": {
+          "stepMinutes": 5,
+          "numberOfEpochs": 2857,
+          "maxSeparationArcsec": 0.05461368621906958,
+          "interpolated15": {
+            "midpointGap": {
+              "firstDark": "2018-10-12T13:50:00Z",
+              "firstLight": "2018-10-19T09:45:00Z",
+              "sampledHours": 163.916667
+            },
+            "allDarkRunsInWindow": 2,
+            "darkIntervals": [
+              [
+                "2018-10-12T13:50:00Z",
+                "2018-10-19T09:45:00Z"
+              ],
+              [
+                "2018-10-19T17:10:00Z",
+                "2018-10-22T03:15:00Z"
+              ]
+            ]
+          },
+          "interpolated101": {
+            "midpointGap": {
+              "firstDark": "2018-10-12T13:50:00Z",
+              "firstLight": "2018-10-19T09:45:00Z",
+              "sampledHours": 163.916667
+            },
+            "allDarkRunsInWindow": 2,
+            "darkIntervals": [
+              [
+                "2018-10-12T13:50:00Z",
+                "2018-10-19T09:45:00Z"
+              ],
+              [
+                "2018-10-19T17:10:00Z",
+                "2018-10-22T03:15:00Z"
+              ]
+            ]
+          },
+          "spkcpo15": {
+            "midpointGap": {
+              "firstDark": "2018-10-12T13:50:00Z",
+              "firstLight": "2018-10-19T09:45:00Z",
+              "sampledHours": 163.916667
+            },
+            "allDarkRunsInWindow": 2,
+            "darkIntervals": [
+              [
+                "2018-10-12T13:50:00Z",
+                "2018-10-19T09:45:00Z"
+              ],
+              [
+                "2018-10-19T17:10:00Z",
+                "2018-10-22T03:15:00Z"
+              ]
+            ]
+          },
+          "spkcpo101": {
+            "midpointGap": {
+              "firstDark": "2018-10-12T13:50:00Z",
+              "firstLight": "2018-10-19T09:45:00Z",
+              "sampledHours": 163.916667
+            },
+            "allDarkRunsInWindow": 2,
+            "darkIntervals": [
+              [
+                "2018-10-12T13:50:00Z",
+                "2018-10-19T09:45:00Z"
+              ],
+              [
+                "2018-10-19T17:10:00Z",
+                "2018-10-22T03:15:00Z"
+              ]
+            ]
+          }
+        },
+        "level": {
+          "pixel": 20,
+          "size": 512,
+          "xMin": -24140,
+          "xMax": -13900,
+          "yMax": -3360,
+          "yMin": -13600
+        }
+      },
+      "browserNativePatchNeighbours": [
+        {
+          "dx": -20,
+          "dy": 0,
+          "lat": -89.31239752697694,
+          "lon": -113.99762894604133,
+          "groundM": 1692.3631303972552,
+          "stats": [
+            78.09989405528206,
+            82.07049965776865,
+            164
+          ]
+        },
+        {
+          "dx": 20,
+          "dy": 0,
+          "lat": -89.3136023681465,
+          "lon": -114.04241032305485,
+          "groundM": 1692.6720430343428,
+          "stats": [
+            77.93927005916011,
+            81.90908053844399,
+            170
+          ]
+        },
+        {
+          "dx": 0,
+          "dy": -20,
+          "lat": -89.3127312690201,
+          "lon": -114.07022342681287,
+          "groundM": 1691.9054300397127,
+          "stats": [
+            76.72928683193012,
+            80.564681724846,
+            230
+          ]
+        },
+        {
+          "dx": 0,
+          "dy": 20,
+          "lat": -89.31326820272062,
+          "lon": -113.96973730413936,
+          "groundM": 1691.8714700873966,
+          "stats": [
+            78.03534927467881,
+            81.98323066392882,
+            165
+          ]
+        }
+      ],
+      "adjusted20Stencils": {
+        "observer": {
+          "xyM": [
+            -19028.377574608174,
+            -8479.939590651364
+          ],
+          "windowRowColumn": [
+            623,
+            648
+          ],
+          "offsetM": 0.0,
+          "azDeg": 0.0,
+          "spots": [
+            2.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "heightErrorM": [
+            0.20601913332939148,
+            0.1825188547372818,
+            0.1847541481256485,
+            0.19823335111141205
+          ],
+          "heightsM": [
+            1692.856201171875,
+            1692.96044921875,
+            1692.5340576171875,
+            1692.3792724609375
+          ]
+        },
+        "oct19Near": {
+          "xyM": [
+            -18977.783531476547,
+            -8447.682797584477
+          ],
+          "windowRowColumn": [
+            621,
+            650
+          ],
+          "offsetM": 59.99999865889549,
+          "azDeg": 171.5,
+          "spots": [
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "heightErrorM": [
+            0.2667909562587738,
+            0.21544459462165833,
+            0.29798251390457153,
+            0.36594823002815247
+          ],
+          "heightsM": [
+            1689.75732421875,
+            1690.4114990234375,
+            1692.1739501953125,
+            1692.455322265625
+          ]
+        },
+        "oct12Ingress": {
+          "xyM": [
+            -13139.567497833563,
+            -16288.714500313
+          ],
+          "windowRowColumn": [
+            1013,
+            942
+          ],
+          "offsetM": 9779.999732971191,
+          "azDeg": 257,
+          "spots": [
+            3.0,
+            4.0,
+            2.0,
+            2.0
+          ],
+          "heightErrorM": [
+            0.16008560359477997,
+            0.1771978884935379,
+            0.1685253232717514,
+            0.1776769608259201
+          ],
+          "heightsM": [
+            1483.1630859375,
+            1487.1949462890625,
+            1480.104248046875,
+            1483.9085693359375
+          ]
+        }
+      },
+      "PDS60": {
+        "groundM": 1690.2266933056883,
+        "meanDiscPct": 77.72861687019319,
+        "anySunPct": 81.66267396760209,
+        "longestEvents": [
+          {
+            "firstDark": "2018-10-12T14:00:00Z",
+            "firstLight": "2018-10-22T04:00:00Z",
+            "hours": 230
+          },
+          {
+            "firstDark": "2019-10-01T23:00:00Z",
+            "firstLight": "2019-10-11T13:00:00Z",
+            "hours": 230
+          },
+          {
+            "firstDark": "2033-01-04T03:00:00Z",
+            "firstLight": "2033-01-13T17:00:00Z",
+            "hours": 230
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 256.5,
+            "elevDeg": -1.26481032371521,
+            "rangeKm": 9.85
+          },
+          {
+            "azDeg": 257,
+            "elevDeg": -1.3844473361968994,
+            "rangeKm": 9.78
+          },
+          {
+            "azDeg": 257.5,
+            "elevDeg": -1.5140691995620728,
+            "rangeKm": 9.75
+          },
+          {
+            "azDeg": 139.5,
+            "elevDeg": -1.8839472532272339,
+            "rangeKm": 172.89
+          },
+          {
+            "azDeg": 140,
+            "elevDeg": -1.869831919670105,
+            "rangeKm": 173.16
+          },
+          {
+            "azDeg": 140.5,
+            "elevDeg": -1.8218514919281006,
+            "rangeKm": 171.9
+          }
+        ],
+        "oct19Probe": {
+          "time": "2018-10-19T14:00:00Z",
+          "sunAzDeg": 171.4770424529013,
+          "sunElDeg": -2.2406561543193244,
+          "solarRadiusDeg": 0.26715692138985087,
+          "visibleDiscPct": 0.0,
+          "knots": [
+            {
+              "azDeg": 171.0,
+              "elevDeg": -1.6480976343154907,
+              "rangeKm": 0.09
+            },
+            {
+              "azDeg": 171.5,
+              "elevDeg": -1.634988784790039,
+              "rangeKm": 0.09
+            },
+            {
+              "azDeg": 172.0,
+              "elevDeg": -1.622086524963379,
+              "rangeKm": 0.09
+            }
+          ]
+        }
+      },
+      "PDS60Refined": {
+        "groundM": 1690.2266933056883,
+        "meanDiscPct": 77.71251182805176,
+        "anySunPct": 81.64385124344057,
+        "longestEvents": [
+          {
+            "firstDark": "2018-10-12T14:00:00Z",
+            "firstLight": "2018-10-22T04:00:00Z",
+            "hours": 230
+          },
+          {
+            "firstDark": "2019-10-01T23:00:00Z",
+            "firstLight": "2019-10-11T13:00:00Z",
+            "hours": 230
+          },
+          {
+            "firstDark": "2033-01-04T03:00:00Z",
+            "firstLight": "2033-01-13T17:00:00Z",
+            "hours": 230
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 256.5,
+            "elevDeg": -1.26481032371521,
+            "rangeKm": 9.85
+          },
+          {
+            "azDeg": 257,
+            "elevDeg": -1.3843542337417603,
+            "rangeKm": 9.785
+          },
+          {
+            "azDeg": 257.5,
+            "elevDeg": -1.5140411853790283,
+            "rangeKm": 9.745
+          },
+          {
+            "azDeg": 139.5,
+            "elevDeg": -1.8838770389556885,
+            "rangeKm": 172.905
+          },
+          {
+            "azDeg": 140,
+            "elevDeg": -1.869831919670105,
+            "rangeKm": 173.16
+          },
+          {
+            "azDeg": 140.5,
+            "elevDeg": -1.8218514919281006,
+            "rangeKm": 171.9
+          }
+        ],
+        "oct19Probe": {
+          "time": "2018-10-19T14:00:00Z",
+          "sunAzDeg": 171.4770424529013,
+          "sunElDeg": -2.2406561543193244,
+          "solarRadiusDeg": 0.26715692138985087,
+          "visibleDiscPct": 0.0,
+          "knots": [
+            {
+              "azDeg": 171.0,
+              "elevDeg": -1.6480976343154907,
+              "rangeKm": 0.09
+            },
+            {
+              "azDeg": 171.5,
+              "elevDeg": -1.634988784790039,
+              "rangeKm": 0.09
+            },
+            {
+              "azDeg": 172.0,
+              "elevDeg": -1.5669339895248413,
+              "rangeKm": 0.095
+            }
+          ]
+        }
+      },
+      "PDS20": {
+        "groundM": 1692.4972245567208,
+        "meanDiscPct": 78.04058873930659,
+        "anySunPct": 82.0385580652521,
+        "longestEvents": [
+          {
+            "firstDark": "2030-03-07T16:00:00Z",
+            "firstLight": "2030-03-14T13:00:00Z",
+            "hours": 165
+          },
+          {
+            "firstDark": "2017-11-21T19:00:00Z",
+            "firstLight": "2017-11-28T15:00:00Z",
+            "hours": 164
+          },
+          {
+            "firstDark": "2018-10-12T14:00:00Z",
+            "firstLight": "2018-10-19T10:00:00Z",
+            "hours": 164
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 8,
+          "firstLit": "2018-10-19T10:00:00Z",
+          "lastLit": "2018-10-19T17:00:00Z",
+          "maxLitDiscPct": 25.787581274210762,
+          "litDiscIntegralHours": 1.0875430650604536
+        },
+        "contactKnots": [
+          {
+            "azDeg": 256.5,
+            "elevDeg": -1.273369550704956,
+            "rangeKm": 9.84
+          },
+          {
+            "azDeg": 257,
+            "elevDeg": -1.3942691087722778,
+            "rangeKm": 9.79
+          },
+          {
+            "azDeg": 257.5,
+            "elevDeg": -1.5229108333587646,
+            "rangeKm": 9.89
+          },
+          {
+            "azDeg": 139.5,
+            "elevDeg": -1.8846980333328247,
+            "rangeKm": 172.89
+          },
+          {
+            "azDeg": 140,
+            "elevDeg": -1.8705816268920898,
+            "rangeKm": 173.16
+          },
+          {
+            "azDeg": 140.5,
+            "elevDeg": -1.8226068019866943,
+            "rangeKm": 171.9
+          }
+        ],
+        "oct19Probe": {
+          "time": "2018-10-19T14:00:00Z",
+          "sunAzDeg": 171.4770424529013,
+          "sunElDeg": -2.2406561551905644,
+          "solarRadiusDeg": 0.26715692138969194,
+          "visibleDiscPct": 25.787581274210762,
+          "knots": [
+            {
+              "azDeg": 171.0,
+              "elevDeg": -2.1042191982269287,
+              "rangeKm": 121.8
+            },
+            {
+              "azDeg": 171.5,
+              "elevDeg": -2.1450302600860596,
+              "rangeKm": 119.07
+            },
+            {
+              "azDeg": 172.0,
+              "elevDeg": -2.126213312149048,
+              "rangeKm": 0.09
+            }
+          ]
+        }
+      },
+      "PDS20Refined": {
+        "groundM": 1692.4972245567208,
+        "meanDiscPct": 78.03773729205636,
+        "anySunPct": 82.03456536618754,
+        "longestEvents": [
+          {
+            "firstDark": "2030-03-07T16:00:00Z",
+            "firstLight": "2030-03-14T13:00:00Z",
+            "hours": 165
+          },
+          {
+            "firstDark": "2017-11-21T19:00:00Z",
+            "firstLight": "2017-11-28T15:00:00Z",
+            "hours": 164
+          },
+          {
+            "firstDark": "2018-10-12T14:00:00Z",
+            "firstLight": "2018-10-19T10:00:00Z",
+            "hours": 164
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 8,
+          "firstLit": "2018-10-19T10:00:00Z",
+          "lastLit": "2018-10-19T17:00:00Z",
+          "maxLitDiscPct": 25.78244042045333,
+          "litDiscIntegralHours": 1.0873774036241382
+        },
+        "contactKnots": [
+          {
+            "azDeg": 256.5,
+            "elevDeg": -1.2733333110809326,
+            "rangeKm": 9.845
+          },
+          {
+            "azDeg": 257,
+            "elevDeg": -1.3942521810531616,
+            "rangeKm": 9.785
+          },
+          {
+            "azDeg": 257.5,
+            "elevDeg": -1.5228352546691895,
+            "rangeKm": 9.895
+          },
+          {
+            "azDeg": 139.5,
+            "elevDeg": -1.8846278190612793,
+            "rangeKm": 172.905
+          },
+          {
+            "azDeg": 140,
+            "elevDeg": -1.8705816268920898,
+            "rangeKm": 173.16
+          },
+          {
+            "azDeg": 140.5,
+            "elevDeg": -1.8226068019866943,
+            "rangeKm": 171.9
+          }
+        ],
+        "oct19Probe": {
+          "time": "2018-10-19T14:00:00Z",
+          "sunAzDeg": 171.4770424529013,
+          "sunElDeg": -2.2406561551905644,
+          "solarRadiusDeg": 0.26715692138969194,
+          "visibleDiscPct": 25.78244042045333,
+          "knots": [
+            {
+              "azDeg": 171.0,
+              "elevDeg": -2.1042191982269287,
+              "rangeKm": 121.8
+            },
+            {
+              "azDeg": 171.5,
+              "elevDeg": -2.1449975967407227,
+              "rangeKm": 119.055
+            },
+            {
+              "azDeg": 172.0,
+              "elevDeg": -2.126213312149048,
+              "rangeKm": 0.09
+            }
+          ]
+        }
+      },
+      "PGDA20": {
+        "groundM": 1692.6941160708006,
+        "meanDiscPct": 78.07225013897502,
+        "anySunPct": 82.04312114989733,
+        "longestEvents": [
+          {
+            "firstDark": "2017-11-21T19:00:00Z",
+            "firstLight": "2017-11-28T15:00:00Z",
+            "hours": 164
+          },
+          {
+            "firstDark": "2018-10-12T14:00:00Z",
+            "firstLight": "2018-10-19T10:00:00Z",
+            "hours": 164
+          },
+          {
+            "firstDark": "2019-10-01T23:00:00Z",
+            "firstLight": "2019-10-08T19:00:00Z",
+            "hours": 164
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 8,
+          "firstLit": "2018-10-19T10:00:00Z",
+          "lastLit": "2018-10-19T17:00:00Z",
+          "maxLitDiscPct": 45.02620163675116,
+          "litDiscIntegralHours": 1.6875539382902116
+        },
+        "contactKnots": [
+          {
+            "azDeg": 256.5,
+            "elevDeg": -1.2757816314697266,
+            "rangeKm": 9.85
+          },
+          {
+            "azDeg": 257,
+            "elevDeg": -1.4042717218399048,
+            "rangeKm": 9.78
+          },
+          {
+            "azDeg": 257.5,
+            "elevDeg": -1.526430368423462,
+            "rangeKm": 9.92
+          },
+          {
+            "azDeg": 139.5,
+            "elevDeg": -1.8850324153900146,
+            "rangeKm": 172.86
+          },
+          {
+            "azDeg": 140,
+            "elevDeg": -1.8707592487335205,
+            "rangeKm": 173.16
+          },
+          {
+            "azDeg": 140.5,
+            "elevDeg": -1.8227733373641968,
+            "rangeKm": 171.93
+          }
+        ],
+        "oct19Probe": {
+          "time": "2018-10-19T14:00:00Z",
+          "sunAzDeg": 171.4770424529013,
+          "sunElDeg": -2.2406561552661155,
+          "solarRadiusDeg": 0.26715692138967817,
+          "visibleDiscPct": 28.669343362387984,
+          "knots": [
+            {
+              "azDeg": 171.0,
+              "elevDeg": -2.104177951812744,
+              "rangeKm": 121.89
+            },
+            {
+              "azDeg": 171.5,
+              "elevDeg": -2.144904375076294,
+              "rangeKm": 119.07
+            },
+            {
+              "azDeg": 172.0,
+              "elevDeg": -2.2408459186553955,
+              "rangeKm": 119.52
+            }
+          ]
+        }
+      },
+      "PGDA20Refined": {
+        "groundM": 1692.6941160708006,
+        "meanDiscPct": 78.06513733791422,
+        "anySunPct": 82.03228382386494,
+        "longestEvents": [
+          {
+            "firstDark": "2017-11-21T19:00:00Z",
+            "firstLight": "2017-11-28T15:00:00Z",
+            "hours": 164
+          },
+          {
+            "firstDark": "2018-10-12T14:00:00Z",
+            "firstLight": "2018-10-19T10:00:00Z",
+            "hours": 164
+          },
+          {
+            "firstDark": "2019-10-01T23:00:00Z",
+            "firstLight": "2019-10-08T19:00:00Z",
+            "hours": 164
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 8,
+          "firstLit": "2018-10-19T10:00:00Z",
+          "lastLit": "2018-10-19T17:00:00Z",
+          "maxLitDiscPct": 45.02512645935468,
+          "litDiscIntegralHours": 1.6875080394690598
+        },
+        "contactKnots": [
+          {
+            "azDeg": 256.5,
+            "elevDeg": -1.2754775285720825,
+            "rangeKm": 9.845
+          },
+          {
+            "azDeg": 257,
+            "elevDeg": -1.4042717218399048,
+            "rangeKm": 9.78
+          },
+          {
+            "azDeg": 257.5,
+            "elevDeg": -1.5263086557388306,
+            "rangeKm": 9.915
+          },
+          {
+            "azDeg": 139.5,
+            "elevDeg": -1.8850315809249878,
+            "rangeKm": 172.875
+          },
+          {
+            "azDeg": 140,
+            "elevDeg": -1.8707592487335205,
+            "rangeKm": 173.16
+          },
+          {
+            "azDeg": 140.5,
+            "elevDeg": -1.822614073753357,
+            "rangeKm": 171.915
+          }
+        ],
+        "oct19Probe": {
+          "time": "2018-10-19T14:00:00Z",
+          "sunAzDeg": 171.4770424529013,
+          "sunElDeg": -2.2406561552661155,
+          "solarRadiusDeg": 0.26715692138967817,
+          "visibleDiscPct": 28.669179291557295,
+          "knots": [
+            {
+              "azDeg": 171.0,
+              "elevDeg": -2.104177951812744,
+              "rangeKm": 121.89
+            },
+            {
+              "azDeg": 171.5,
+              "elevDeg": -2.144904375076294,
+              "rangeKm": 119.07
+            },
+            {
+              "azDeg": 172.0,
+              "elevDeg": -2.240839719772339,
+              "rangeKm": 119.535
+            }
+          ]
+        }
+      },
+      "PGDA80": {
+        "groundM": 1689.000073016796,
+        "meanDiscPct": 76.10387492707557,
+        "anySunPct": 80.21104266484144,
+        "longestEvents": [
+          {
+            "firstDark": "2018-10-12T02:00:00Z",
+            "firstLight": "2018-10-22T04:00:00Z",
+            "hours": 242
+          },
+          {
+            "firstDark": "2019-10-01T11:00:00Z",
+            "firstLight": "2019-10-11T13:00:00Z",
+            "hours": 242
+          },
+          {
+            "firstDark": "2026-05-19T05:00:00Z",
+            "firstLight": "2026-05-29T07:00:00Z",
+            "hours": 242
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 256.5,
+            "elevDeg": -1.0828219652175903,
+            "rangeKm": 0.05
+          },
+          {
+            "azDeg": 257,
+            "elevDeg": -1.0750066041946411,
+            "rangeKm": 0.05
+          },
+          {
+            "azDeg": 257.5,
+            "elevDeg": -1.0751621723175049,
+            "rangeKm": 0.05
+          },
+          {
+            "azDeg": 139.5,
+            "elevDeg": -1.8838105201721191,
+            "rangeKm": 172.86
+          },
+          {
+            "azDeg": 140,
+            "elevDeg": -1.869539499282837,
+            "rangeKm": 173.16
+          },
+          {
+            "azDeg": 140.5,
+            "elevDeg": -1.821544885635376,
+            "rangeKm": 171.93
+          }
+        ],
+        "oct19Probe": {
+          "time": "2018-10-19T14:00:00Z",
+          "sunAzDeg": 171.4770424529013,
+          "sunElDeg": -2.2406561538486494,
+          "solarRadiusDeg": 0.26715692138993674,
+          "visibleDiscPct": 0.0,
+          "knots": [
+            {
+              "azDeg": 171.0,
+              "elevDeg": -0.8673614859580994,
+              "rangeKm": 0.07
+            },
+            {
+              "azDeg": 171.5,
+              "elevDeg": -0.868801474571228,
+              "rangeKm": 0.07
+            },
+            {
+              "azDeg": 172.0,
+              "elevDeg": -0.8703345656394958,
+              "rangeKm": 0.07
+            }
+          ]
+        }
+      },
+      "PGDA80Refined": {
+        "groundM": 1689.000073016796,
+        "meanDiscPct": 76.02015543148268,
+        "anySunPct": 80.14145562400182,
+        "longestEvents": [
+          {
+            "firstDark": "2018-10-12T02:00:00Z",
+            "firstLight": "2018-10-22T04:00:00Z",
+            "hours": 242
+          },
+          {
+            "firstDark": "2019-10-01T11:00:00Z",
+            "firstLight": "2019-10-11T13:00:00Z",
+            "hours": 242
+          },
+          {
+            "firstDark": "2026-05-19T05:00:00Z",
+            "firstLight": "2026-05-29T07:00:00Z",
+            "hours": 242
+          }
+        ],
+        "inRun44Gap": {
+          "litSamples": 0,
+          "firstLit": null,
+          "lastLit": null,
+          "maxLitDiscPct": 0.0,
+          "litDiscIntegralHours": 0.0
+        },
+        "contactKnots": [
+          {
+            "azDeg": 256.5,
+            "elevDeg": -1.0828219652175903,
+            "rangeKm": 0.05
+          },
+          {
+            "azDeg": 257,
+            "elevDeg": -1.0750066041946411,
+            "rangeKm": 0.05
+          },
+          {
+            "azDeg": 257.5,
+            "elevDeg": -1.0751621723175049,
+            "rangeKm": 0.05
+          },
+          {
+            "azDeg": 139.5,
+            "elevDeg": -1.8838098049163818,
+            "rangeKm": 172.875
+          },
+          {
+            "azDeg": 140,
+            "elevDeg": -1.869539499282837,
+            "rangeKm": 173.16
+          },
+          {
+            "azDeg": 140.5,
+            "elevDeg": -1.8213855028152466,
+            "rangeKm": 171.915
+          }
+        ],
+        "oct19Probe": {
+          "time": "2018-10-19T14:00:00Z",
+          "sunAzDeg": 171.4770424529013,
+          "sunElDeg": -2.2406561538486494,
+          "solarRadiusDeg": 0.26715692138993674,
+          "visibleDiscPct": 0.0,
+          "knots": [
+            {
+              "azDeg": 171.0,
+              "elevDeg": -0.8673614859580994,
+              "rangeKm": 0.07
+            },
+            {
+              "azDeg": 171.5,
+              "elevDeg": -0.8477829098701477,
+              "rangeKm": 0.075
+            },
+            {
+              "azDeg": 172.0,
+              "elevDeg": -0.7924178242683411,
+              "rangeKm": 0.075
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

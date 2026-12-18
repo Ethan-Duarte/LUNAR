@@ -1,24 +1,101 @@
-import {useState} from 'react'
-import type {Mission} from '../scene/Missions'
-import {MISSION_NOTES} from './missionNotes'
-import {Help} from './Help'
-const photos:Record<string,{caption:string}>={
- 'apollo-11':{caption:'Buzz Aldrin on the lunar surface during Apollo 11.'},
- 'apollo-15':{caption:'The Lunar Roving Vehicle used during Apollo 15.'},
- 'apollo-16':{caption:'Apollo 16’s lunar module and rover in the Descartes region.'}
+import { useState } from 'react'
+import type { Mission } from '../scene/Missions'
+import { guideDate, guideLocation, missionPhotos } from './missionNotes'
+import { Help } from './Help'
+
+interface Props {
+  mission: Mission
+  onStudy: () => void
+  onSurface: () => void
+  onScene?: () => void
+  timeLabel: string
+  terrainLabel?: string
 }
-export function MissionEducation({mission,onStudy,onSurface,onScene,timeLabel,terrainLabel}:{mission:Mission;onStudy:()=>void;onSurface:()=>void;onScene?:()=>void;timeLabel:string;terrainLabel?:string}){
- const [tab,setTab]=useState('story'),note=MISSION_NOTES[mission.id],photo=photos[mission.id]
- return <section className="mission-education" aria-label={'Mission guide: '+mission.name}>
- <p className="v1-eyebrow">LUNAR / FIELD NOTES</p><h2>{mission.name}</h2><p>{mission.agency} · {mission.kind==='crewed'?'Crewed':'Robotic'} · {mission.date_utc}</p>
- <nav className="v1-segment" aria-label="Mission guide tabs">{[['story','Mission'],['hardware','Hardware'],['landscape','Landscape'],['experiment','Try it'],['sources','Sources']].map(([id,name])=><button key={id} aria-pressed={tab===id} onClick={()=>setTab(id)}>{name}</button>)}</nav>
- {tab==='story'&&<>{photo&&<figure><img src={import.meta.env.BASE_URL+'lunar/history/'+mission.id+'.jpg'} alt={photo.caption} loading="lazy"/><figcaption>{photo.caption} Credit: NASA. <a href="https://www.nasa.gov/specials/apollo50th/missions.html" target="_blank" rel="noreferrer">Original source ↗</a></figcaption></figure>}
- <p>{note?.text??(mission.status==='planned'?'This entry marks an announced or proposed destination. Its coordinates are reference context rather than a certified landing point, and plans may have changed.':mission.status==='crashed'?'This catalog records a landing attempt. The listed coordinate locates the event; our terrain grid cannot establish the vehicle’s condition or reconstruct the cause of the outcome.':'This historical landing is a reference point for exploring how latitude and local terrain affect surface operations. Open the linked source for mission-specific history.')}</p><button onClick={onStudy}>Locate in the observatory ↗</button>{onScene&&<button onClick={onScene}>Open expedition scene ↗</button>}</>}
- {tab==='hardware'&&<><h3>Understand the hardware</h3><p>The expedition scene uses an original {mission.kind==='crewed'?'crewed lander with descent platform, ascent cabin, landing legs, ladder and antenna':'robotic lander with an equipment bus, three landing legs, camera and communications antenna'}. These shapes teach subsystem roles; they are not mission-specific engineering drawings.</p><ul><li>Landing legs spread the load and hold the vehicle above the surface.</li><li>Antennas illustrate the need for an unobstructed communication direction.</li><li>Hardware shadows show why a clear regional horizon does not guarantee an unshaded instrument.</li></ul>{['apollo-15','apollo-16','apollo-17'].includes(mission.id)&&<p>An illustrative rover accompanies this scene. Its position is composed for education, not a reconstruction of the mission traverse.</p>}{mission.id==='apollo-11'&&<p>An American flag appears in the expedition scene. Its placement is illustrative, not a survey reconstruction.</p>}<p>Model dimensions, leg articulation and placement are illustrative. Use the linked mission sources for authentic hardware details; use Advanced for terrain/visibility calculations.</p>{onScene&&<button onClick={onScene}>Inspect the hardware scene ↗</button>}</>}
- {tab==='landscape' &&<><h3>Read the landscape</h3><p>Latitude sets the broad path of the Sun; nearby ridges determine the actual skyline. Earth access also depends on lunar libration and terrain. Compare the marked observer’s horizon with the landscape, rather than judging visibility from a moved camera.</p><p>Site: {mission.lat.toFixed(4)}°, {mission.lon.toFixed(4)}° east. {terrainLabel??"Resolution varies by location."} Refining the display mesh does not increase measured resolution. A smooth-looking foreground does not establish metre-scale safety.</p><button onClick={onSurface}>Inspect this surface ↗</button><Help title="What the image cannot prove"><p>The photograph records one historic viewpoint and lighting condition. Our 3D view uses measured elevation at the selected simulation time; it is not a reconstruction of that photograph, spacecraft or touchdown.</p></Help></>}
- {tab==='experiment'&&<><h3>A short field exercise</h3><ol><li>Locate this site and note the current Sun and Earth status.</li><li>Inspect the horizon. Move the camera without moving the observer.</li><li>In Advanced, change mast height and compare the visibility result.</li><li>Compare with a polar site using the same time and assumptions.</li></ol><p>{note?.question??'Which changes come from latitude, and which come from the local skyline? What remains below the resolution of the available terrain?'}</p><button onClick={onStudy}>Begin at this location</button></>}
- {tab==='sources'&&<><p>Mission coordinates and status: <a href={mission.source_url} target="_blank" rel="noreferrer">catalog source ↗</a>.</p>{note&&<p>Historical background: <a href={note.source} target="_blank" rel="noreferrer">NASA history ↗</a>.</p>}<p>Measured terrain: NASA LOLA, with LOLA/Kaguya-derived regional patches where supplied. Ephemerides: JPL DE440. Original LUNAR educational copy; licensed technical foundation credited in the project NOTICE.</p></>}
- <p className="v1-note">Hardware models appear in the expedition scene. Ordinary Surface view displays measured terrain and the observer marker.</p>
- <p className="v1-note">Simulation: {timeLabel} UTC. Historical mission date is context. No historical trajectory replay is implied.</p>
- </section>
+
+const tabs = ['Mission', 'Hardware', 'Landscape', 'Try it', 'Sources'] as const
+
+export function MissionEducation({ mission, onStudy, onSurface, onScene, timeLabel, terrainLabel }: Props) {
+  const [tab, setTab] = useState<typeof tabs[number]>('Mission')
+  const photo = missionPhotos[mission.id]
+  const region = ['planned', 'candidate', 'retired'].includes(mission.status)
+  const crewed = mission.kind === 'crewed'
+  return <section className="mission-education" aria-label={'Mission guide: ' + mission.name}>
+    <p className="v1-eyebrow">LUNAR / FIELD NOTES</p>
+    <h2>{mission.name}</h2>
+    <p>{mission.agency} · {crewed ? 'Crewed' : 'Robotic'} · {guideDate(mission)}</p>
+    <nav className="v1-segment" aria-label="Mission guide tabs">
+      {tabs.map(name => <button key={name} aria-pressed={tab === name} onClick={() => setTab(name)}>{name}</button>)}
+    </nav>
+
+    {tab === 'Mission' && <>
+      <p>{mission.summary}</p>
+      {mission.location_note && <p className="v1-note">{mission.location_note}</p>}
+      {photo && <figure>
+        <img src={import.meta.env.BASE_URL + 'lunar/history/' + mission.id + '.jpg'} alt={photo.caption} loading="lazy" />
+        <figcaption>{photo.caption} <a href={photo.original} target="_blank" rel="noreferrer">NASA photograph ↗</a></figcaption>
+      </figure>}
+      <button onClick={onStudy}>Locate in the observatory ↗</button>
+      {onScene && <button onClick={onScene}>Open expedition scene ↗</button>}
+    </>}
+
+    {tab === 'Hardware' && <>
+      <h3>Understand the hardware</h3>
+      <p>The expedition scene illustrates a {crewed
+        ? 'crewed lander with a descent platform, ascent cabin and ladder'
+        : 'robotic lander with an equipment bus, three legs and a camera'}.
+        These are teaching models, not mission-specific engineering drawings.</p>
+      {(mission.status !== 'landed' || mission.id.startsWith('lunokhod-')) &&
+        <p>Here the virtual lander is a way to inspect the site. Its placement does not represent an actual landing.</p>}
+      <ul>
+        <li>Landing legs spread the weight of the vehicle across the ground.</li>
+        <li>Look along the antenna direction for obstructions.</li>
+        <li>Look for parts of the vehicle that shade one another even when the Sun clears the skyline.</li>
+      </ul>
+      {['apollo-15', 'apollo-16', 'apollo-17'].includes(mission.id) &&
+        <p>The rover illustrates scale. Its position in this scene does not trace the crew’s route.</p>}
+      {mission.id === 'apollo-11' && <p>The flag’s placement is illustrative.</p>}
+      {onScene && <button onClick={onScene}>Inspect the hardware scene ↗</button>}
+    </>}
+
+    {tab === 'Landscape' && <>
+      <h3>Read the landscape</h3>
+      <p>{guideLocation(mission)}. {mission.location_note}</p>
+      <p>{terrainLabel ?? 'Resolution varies by location.'} Adding detail to the display mesh cannot reveal
+        rocks or slopes below the resolution of the elevation data.</p>
+      <p>Watch the skyline from the marked observer. Moving the camera alone leaves the observer in place.</p>
+      <button onClick={onSurface}>Inspect this surface ↗</button>
+      <Help title="What the image cannot prove">
+        <p>The scene uses terrain and the selected simulation time. It cannot establish touchdown safety or reconstruct the vehicle’s descent.</p>
+      </Help>
+    </>}
+
+    {tab === 'Try it' && <>
+      <h3>A short field exercise</h3>
+      <p>{mission.question}</p>
+      <ol>
+        <li>Locate the marker and record the selected UTC, Sun and Earth status.</li>
+        <li>Inspect the skyline from the marker. Check the terrain spacing.</li>
+        <li>For comparisons, change one setting at a time. Try another location or adjust mast height in Advanced.</li>
+      </ol>
+      <button onClick={onStudy}>Begin at this location</button>
+    </>}
+
+    {tab === 'Sources' && <>
+      <p>{guideLocation(mission)}. {mission.location_note}</p>
+      <p><a href={mission.source_url} target="_blank" rel="noreferrer">
+        {region ? 'USGS / IAU feature coordinates' : 'NASA spacecraft and impact table'} ↗
+      </a></p>
+      {mission.story_url && <p><a href={mission.story_url} target="_blank" rel="noreferrer">
+        {mission.status === 'retired' ? 'Task order closure' : 'Mission background'} ↗
+      </a></p>}
+      {photo && <p><a href={photo.original} target="_blank" rel="noreferrer">NASA photograph ↗</a></p>}
+      <p>{region
+        ? 'The map uses a named feature for regional context. Plans can change.'
+        : 'NASA lists event dates in UTC and positions in the DE421 mean Earth / polar axis frame. Reported digits do not guarantee positional accuracy.'}</p>
+      <p>The guide is available offline. Reference links require a connection.</p>
+    </>}
+
+    <p className="v1-note">The scene uses illustrative hardware. Surface view shows terrain and the observer.</p>
+    <p className="v1-note">Simulation time {timeLabel} UTC. Selecting a site keeps your chosen time.</p>
+  </section>
 }

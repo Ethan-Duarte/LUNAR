@@ -1,2 +1,8 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep generated fixtures out of code reviews. Files remain in the Git tree.
+/development/evidence/**/*.json linguist-generated=true -diff
+/development/run46/shadows/window.json linguist-generated=true -diff
+/docs/LUNAR-Validation-Run49.html linguist-generated=true
+/SOURCE_MANIFEST.json linguist-generated=true

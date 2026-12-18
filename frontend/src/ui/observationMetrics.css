@@ -1,0 +1,29 @@
+.observation-metrics {
+  margin: 10px 0 12px;
+  border-top: 1px solid var(--line);
+}
+.observation-metrics .v1-table {
+  margin: 0 0 8px;
+}
+.observation-metrics .v1-table :is(th, td) {
+  padding: 7px 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.observation-metrics .v1-table th:first-child {
+  text-align: left;
+}
+.observation-metrics .v1-table td {
+  font: 12px var(--mono);
+  color: var(--text);
+  white-space: nowrap;
+}
+.observation-metrics .v1-table tr:nth-child(3) :is(th, td) {
+  color: var(--lavender);
+}
+.v1-scroll .observation-metrics p {
+  margin: 4px 0;
+  color: var(--subtle);
+  font-size: 12px;
+  line-height: 1.4;
+}

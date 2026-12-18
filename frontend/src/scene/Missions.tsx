@@ -1,20 +1,19 @@
-/** Public factual mission record used by LUNAR education. No showcase renderer. */
+/** One entry in the local, source-linked field guide. Degrees are north/east positive. */
 export interface Mission {
   id: string
   name: string
   agency: string
   country: string
+  /** Historical event date in UTC. Regional study targets have no event date. */
   date_utc: string
   lat: number
   lon: number
-  status: 'landed' | 'crashed' | 'planned' | 'candidate'
+  /** The legacy 'crashed' grouping includes deliberate impacts such as LCROSS. */
+  status: 'landed' | 'crashed' | 'planned' | 'candidate' | 'retired'
   kind: 'crewed' | 'robotic'
   summary: string
   source_url: string
-  about?: string
-  facts?: [label: string, value: string][]
-  image?: { file: string; caption?: string; credit?: string; license?: string; source_url?: string }
-  model?:
-    | { kind: 'glb'; file: string; height_m: number; credit?: string; license?: string; source_url?: string }
-    | { kind: 'archetype'; archetype: string; height_m: number; height_estimated?: boolean }
+  story_url?: string
+  question?: string
+  location_note?: string
 }

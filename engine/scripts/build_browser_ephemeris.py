@@ -12,13 +12,15 @@ import numpy as np
 import spiceypy as spice
 
 
-def build(kernel_root: Path, output: Path):
+def build(kernel_root: Path, output: Path, start_year: int = 2024, end_year: int = 2036):
+    if start_year >= end_year:
+        raise ValueError('End year must follow start year')
+    start = datetime(start_year, 1, 1, tzinfo=timezone.utc)
+    end = datetime(end_year, 1, 1, tzinfo=timezone.utc)
     names = ['naif0012.tls', 'pck00011.tpc', 'de440s.bsp',
              'moon_pa_de440_200625.bpc', 'moon_de440_250416.tf']
     for name in names:
         spice.furnsh(str(kernel_root / name))
-    start = datetime(2024, 1, 1, tzinfo=timezone.utc)
-    end = datetime(2036, 1, 1, tzinfo=timezone.utc)
     step = 3600
     count = int((end - start).total_seconds() / step) + 1
     values = np.empty((count, 8), dtype='<f4')
@@ -50,5 +52,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--kernels', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--start-year', type=int, default=2024, help='First January 1 at 00:00 UTC')
+    parser.add_argument('--end-year', type=int, default=2036, help='Last January 1 at 00:00 UTC (included)')
     options = parser.parse_args()
-    build(options.kernels, options.output)
+    build(options.kernels, options.output, options.start_year, options.end_year)

@@ -1,0 +1,29 @@
+[
+  {
+    "file": "moon_color_4k.jpg",
+    "source_url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_4k.tif",
+    "source_sha256": "918649a7f8ed2f1329b2cd95bb0d25483befdcb60ae1a66db681a637cc21344f",
+    "output_sha256": "38bb00f9521188bb6c6e29aacd82e71736a0c589edbb8eadd3f929d4bd174606",
+    "width": 4096,
+    "height": 2048,
+    "processing": "RGB, Lanczos resize, JPEG quality 94, no chroma subsampling"
+  },
+  {
+    "file": "moon_color_2k.jpg",
+    "source_url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_4k.tif",
+    "source_sha256": "918649a7f8ed2f1329b2cd95bb0d25483befdcb60ae1a66db681a637cc21344f",
+    "output_sha256": "896bb9b4be116754bf9e9eaae4cf65921da7e2097b7025d5ea20f2b39916518f",
+    "width": 2048,
+    "height": 1024,
+    "processing": "RGB, Lanczos resize, JPEG quality 94, no chroma subsampling"
+  },
+  {
+    "file": "earth_2k.jpg",
+    "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_2048.jpg",
+    "source_sha256": "d4dc80a6ef571939d0abe04a9bed3d3d1e6cd63e59514be1c5e43a6b069e6f1e",
+    "output_sha256": "d4dc80a6ef571939d0abe04a9bed3d3d1e6cd63e59514be1c5e43a6b069e6f1e",
+    "width": 2048,
+    "height": 1024,
+    "processing": "Unmodified NASA JPEG. Static surface mosaic without synthetic clouds."
+  }
+]

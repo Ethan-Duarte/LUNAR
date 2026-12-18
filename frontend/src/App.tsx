@@ -1,7 +1,10 @@
+import {readAsset} from './lib/assets'
 // LUNAR interface. Rendering and browser-calculation replacements: V1.8–V1.9.
 // Current data and development provenance: NOTICE.
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import * as THREE from "three";
+import { Markers } from "./scene/ObserverMarkers";
+import { Tracks } from "./lunar/Tracks";
+import type { HeightReport } from "./lunar/heightInspector";
 import { invalidate } from "@react-three/fiber";
 import {
   loadEphem,
@@ -22,20 +25,26 @@ import {
   type PatchIndex,
 } from "./lib/terrain";
 import { globalHeightAt } from "./lib/globalDem";
-import { horizonAt } from "./lib/horizon";
-import { sitePosKm, unit } from "./lib/geo";
-import { computeSeries, isSunlit, hasComm, eclipseFactor } from "./lib/windows";
+import { NearbyTerrain } from "./ui/NearbyTerrain";
+import { ANY_EARTH_EPS } from "./lib/windows";
+import { ObserverHorizon } from "./lunar/ObserverHorizon";
+import { unit } from "./lib/geo";
+import { computeSeries, eclipseFactor } from "./lib/windows";
+import { SUN_RULES } from "./lib/assumptions";
+import { Availability, ObservationMetrics } from "./ui/ObservationMetrics";
+import { discPercent, sunLimit } from "./ui/observationFormat";
 import { rankWindows, windowStats } from "./lib/landing";
 import { loadFinderGrid, runFinder, type FinderGrid } from "./lib/finder";
 import { Globe } from "./scene/Globe";
 import { MoonTerrain } from "./scene/MoonTerrain";
+import { FlatAtlas } from "./scene/FlatAtlas";
 import { MoonCanvas } from "./scene/MoonCanvas";
 import { LunarCamera as Rig } from "./scene/LunarCamera";
 import { MovingDetail } from "./scene/MovingDetail";
 import { SkyBodies } from "./scene/SkyBodies";
 import { useGlobeMap, useGlobeRelief, type Cut } from "./scene/shading";
 import type { Mission } from "./scene/Missions";
-import { useStore, DETAIL, type Pin, type LayerMode } from "./store";
+import { useStore, DETAIL, type LayerMode } from "./store";
 import { useSiteAnalysis, type SiteAnalysis } from "./ui/useSiteAnalysis";
 import { ScienceWorkspace } from "./lunar/ScienceWorkspace";
 import { exportFile } from "./lunar/science";
@@ -87,6 +96,10 @@ export default function App() {
     [lon, setLon] = useState(222.8524),
     [finderGrid, setFinderGrid] = useState<FinderGrid | null>(null),
     [finderError, setFinderError] = useState("");
+  const [flat,setFlat] = useState(()=>new URLSearchParams(window.location.search).get("map")==="1");
+  const [clearView,setClearView] = useState(false);
+  const [tracksOpen,setTracksOpen] = useState(false);
+  const [baseReport,setBaseReport] = useState<HeightReport|null>(null);
   const [baseFacilities, setBaseFacilities] = useState<Facility[]>([]);
   const [baseLinks,setBaseLinks]=useState<Link[]>([]);
   const basePick = useRef<
@@ -130,7 +143,7 @@ export default function App() {
     loadPatchIndex(BASE).then((v) => {
       if (live) setIndex(v);
     }, fail("Site terrain index"));
-    fetch(BASE + "missions.json")
+    readAsset(BASE + "missions.json")
       .then((r) => r.json())
       .then((v) => {
         if (live) setMissions(v);
@@ -155,7 +168,7 @@ export default function App() {
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
   }, [playing, ephem]);
-  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(!ephem)return;const state=useStore.getState(),slider=document.querySelector<HTMLInputElement>('input[aria-label="Shared timeline"]'),bounds:[number,number]=slider?[+slider.min,+slider.max]:clockRange(ephem);timelineKey(e,{time:state.tMs,playing:state.playing,bounds,onTime:state.setTime,onPlay:state.setPlaying,onHelp:()=>setHelp(v=>!v),onEscape:()=>{setHelp(false);setMissionInfoOpen(false);window.dispatchEvent(new Event('lunar-cancel-placement'))}})};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[ephem]);
+  useEffect(()=>{const key=(e:KeyboardEvent)=>{if(!ephem)return;const state=useStore.getState(),slider=document.querySelector<HTMLInputElement>('input[aria-label="Shared timeline"]'),bounds:[number,number]=slider?[+slider.min,+slider.max]:clockRange(ephem);timelineKey(e,{time:state.tMs,playing:state.playing,bounds,onTime:state.setTime,onPlay:state.setPlaying,onHelp:()=>setHelp(v=>!v),onClear:()=>{if(!sceneMissionId)setClearView(v=>!v)},onEscape:()=>{setClearView(false);setTracksOpen(false);setHelp(false);setMissionInfoOpen(false);window.dispatchEvent(new Event('lunar-cancel-placement'))}})};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[ephem,sceneMissionId]);
   const wanted = useMemo(
     () =>
       index
@@ -230,10 +243,10 @@ export default function App() {
       label,
     });
     setError("");
-    // Location selection preserves the current workspace.
+    return true;
   }
   function locate(a: number, b: number, label?: string) {
-    pin(a, b, label);
+    if (!pin(a, b, label)) return;
     useStore
       .getState()
       .goTo({ kind: "site", lat: a, lon: b, hM: elevation(a, b) });
@@ -261,6 +274,10 @@ export default function App() {
   );
   const analyses = [a, b, c].filter((v): v is SiteAnalysis => !!v),
     active = analyses.find((a) => a.pin.id === activeId) ?? analyses.at(-1);
+  const selectedPin = active?.pin;
+  useEffect(() => {
+    if (selectedPin) { setLat(selectedPin.lat); setLon(selectedPin.lon); }
+  }, [selectedPin]);
   const sceneMission=missions.find(m=>m.id===sceneMissionId);
   const sceneSource=useMemo(()=>sceneMission?sourceOf(sceneMission.lat,sceneMission.lon):null,[sceneMission,sourceOf]);
   useEffect(()=>{if(tab!=="sites")setSceneMissionId(null)},[tab]);
@@ -325,9 +342,14 @@ export default function App() {
       JSON.stringify(
         {
           schema: "lunar-project-1",
-          version: "1.10.0-experiment",
-          pins,
+          version: "2.0.0-rc.1",
+          pins: pins.map(point=>{
+            const measurement=analyses.find(q=>q.pin.id===point.id);
+            return {...point, hM:measurement?.hM ?? point.hM, terrainTier:measurement?.tier ?? "unknown"};
+          }),
           time: t,
+          windowStart,
+          activeIndex: active ? pins.findIndex(p=>p.id===active.pin.id) : undefined,
           observer,
           criteria,
           quality,
@@ -346,6 +368,9 @@ export default function App() {
         );
       const j = observationProject(JSON.parse(await file.text()));
       const s = useStore.getState();
+      const bounds = s.timeRange;
+      if (!bounds || [j.time, j.windowStart ?? j.time].some(v => v < bounds[0] || v > bounds[1]))
+        throw Error("This project's date is outside the supported UTC range.");
       for (const p of s.pins) s.removePin(p.id);
       for (const p of j.pins)
         s.addPin({
@@ -356,6 +381,9 @@ export default function App() {
         });
       if (Number.isFinite(j.observer) && j.observer >= 0 && j.observer <= 100)
         s.setAssumptions({ observerM: j.observer });
+      if (j.activeIndex !== undefined)
+        s.setActivePin(useStore.getState().pins[j.activeIndex].id);
+      if (j.windowStart !== undefined) s.setWindowStart(j.windowStart);
       s.setAssumptions(j.criteria);
       s.setQuality(j.quality);
       s.setLayer(j.layer);
@@ -369,13 +397,14 @@ export default function App() {
   return (
     <div
       className="lunar-app"
+      data-clear={clearView}
       data-advanced={advanced}
       data-panel={hidden ? "hidden" : "shown"}
     >
       <header className="v1-header">
         <a className="v1-brand" href="#" onClick={(e) => e.preventDefault()}>
           <span className="brand-orbit" />
-          LUNAR <small>FIELD ATLAS / 1.10.0</small>
+          LUNAR <small>Field Atlas</small>
         </a>
         <div className="v1-header-right">
           <span className="v1-live">
@@ -440,13 +469,9 @@ export default function App() {
               </div>
             )}
             {tab === "analyze" && (
-              <><p className="v1-note">Analysis period starts {date(windowStart).replace("T"," ")} UTC. <button onClick={()=>useStore.getState().setWindowStart(t)}>Start analysis at viewing time</button></p>
-                <p className="v1-eyebrow">A POINT ON THE MOON</p>
-                <h1>At the edge of light.</h1>
-                <p className="v1-intro">
-                  Read the sky from a fixed observer. Move freely through the
-                  terrain; the calculation stays with the marker.
-                </p>
+              <>
+                <h1>{active?.pin.label ?? "Observer location"}</h1>
+                <p className="v1-intro">{active ? "The readings stay with this marker as you move the camera." : "Select a point on the Moon or enter coordinates to measure sunlight and Earth visibility."}</p>
                 <div className="v1-fields">
                   <label>
                     Latitude °
@@ -472,19 +497,20 @@ export default function App() {
                   disabled={!ready}
                   onClick={() => locate(lat, lon)}
                 >
-                  Place an observer ↗
+                  Place an observer
                 </button>
-                {!pins.length && (
-                  <button
-                    className="v1-link"
-                    disabled={!ready}
-                    onClick={() =>
-                      locate(-89.4399, 222.8524, "Connecting Ridge")
-                    }
-                  >
-                    Begin at Connecting Ridge
+                {!pins.length && <div className="observing-sites">
+                  <button disabled={!ready} onClick={()=>locate(-89.4399,222.8524,"Connecting Ridge")}>
+                    Connecting Ridge<span>South pole · 89.44° S</span>
                   </button>
-                )}
+                  {missions.filter(m=>["apollo-11","apollo-17"].includes(m.id)).map(m=>
+                    <button key={m.id} disabled={!ready} onClick={()=>locate(m.lat,m.lon,m.name)}>
+                      {m.name}<span>{Math.abs(m.lat).toFixed(2)}° {m.lat<0?"S":"N"}</span>
+                    </button>)}
+                </div>}
+                {active && <p className="study-period">Study begins {date(windowStart).replace("T"," ")} UTC
+                  <button onClick={()=>useStore.getState().setWindowStart(t)}>Start study at viewing time</button>
+                </p>}
                 <div className="v1-pin-list">
                   {analyses.map((q) => (
                     <button
@@ -506,21 +532,19 @@ export default function App() {
                         SUN{" "}
                         <b>
                           {active.sunFrac >= criteria.minSunFrac
-                            ? "AVAILABLE"
-                            : "OBSTRUCTED"}
+                            ? "MEETS LIMIT"
+                            : "BELOW LIMIT"}
                         </b>
                       </span>
                       <strong>{active.sky.sun.el.toFixed(2)}°</strong>
                       <small>
-                        altitude ·{" "}
-                        {active.eclipse < 0.99
-                          ? "Earth occultation contributes"
-                          : "terrain-tested disc visibility"}
+                        altitude · {discPercent(active.sunFrac)} of disc visible
+                        {active.eclipse < 0.99 && " · Earth occultation"}
                       </small>
                     </div>
                     <div className="v1-reading earth">
                       <span>
-                        EARTH{" "}
+                        EARTH CENTRE{" "}
                         <b>
                           {active.earthClear >= criteria.earthMaskDeg
                             ? "ABOVE MASK"
@@ -528,23 +552,14 @@ export default function App() {
                         </b>
                       </span>
                       <strong>{active.earthClear.toFixed(2)}°</strong>
-                      <small>centre clearance above the measured skyline</small>
+                      <small>clearance · {discPercent(active.earthFrac)} of Earth’s disc visible</small>
                     </div>
-                    <Metrics a={active} />
-                    <Availability a={active} />
+                    <ObservationMetrics summary={active.summary} criteria={criteria} stepMs={active.series.stepMs} />
+                    <Availability series={active.series} criteria={criteria} intervalCount={active.summary.intervalCount} />
+                    <NearbyTerrain key={active.pin.id} site={active} sourceOf={sourceOf} criteria={criteria} />
                     <details className="v1-detail">
-                      <summary>Why is the view blocked?</summary>
-                      <p>
-                        At the Sun’s azimuth ({active.sky.sun.az.toFixed(1)}°),
-                        the terrain horizon is{" "}
-                        {horizonAt(active.horizon, active.sky.sun.az).toFixed(
-                          2,
-                        )}
-                        °. Earth is at azimuth {active.sky.earth.az.toFixed(1)}
-                        °. Clearance is measured from this skyline, not the
-                        camera’s skyline.
-                      </p>
-                      <Horizon a={active} />
+                      <summary>Inspect horizon and mast height</summary>
+                      <ObserverHorizon key={active.pin.id} site={active} sourceOf={sourceOf} />
                       <p className="v1-note">
                         {active.tier} terrain chain · {observer} m observer ·
                         numerical detail does not establish physical accuracy.
@@ -566,18 +581,17 @@ export default function App() {
                   </>
                 )}
                 <div className="v1-project">
-                  <button onClick={save}>Save project ↓</button>
+                  <button onClick={save} disabled={!ready || wanted.some(id=>!patches[id])}>Save project ↓</button>
                   <ProjectFileInput label="Open project" onOpen={restore}/>
                 </div>
               </>
             )}
             {tab === "find" && (
               <>
-                <p className="v1-eyebrow">REQUIREMENTS FIRST</p>
-                <h1>Find useful ground.</h1>
+                <h1>Site search</h1>
                 <p>
                   Search the mapped south-polar region using long-term NASA
-                  layers. This shortlist is separate from a date-specific study.
+                  layers. Earth here counts any visible part of the disc over the map period. Use Observe for the selected dates, height and centre mask.
                 </p>
                 <div className="v1-fields">
                   <label>
@@ -608,7 +622,7 @@ export default function App() {
                     />
                   </label>
                   <label>
-                    Minimum Earth fraction
+                    Minimum Earth time share
                     <input
                       type="number"
                       min="0"
@@ -661,7 +675,7 @@ export default function App() {
                           °, {q.lon.toFixed(3)}°
                         </b>
                         <span>
-                          Sun {pct(q.sun)} · Earth {pct(q.earth)} · slope{" "}
+                          Sun {pct(q.sun)} · Any Earth {pct(q.earth)} · slope{" "}
                           {q.slopeDeg.toFixed(1)}°
                         </span>
                       </button>
@@ -681,8 +695,7 @@ export default function App() {
             )}
             {tab === "compare" && (
               <>
-                <p className="v1-eyebrow">SAME TIME. SAME ASSUMPTIONS.</p>
-                <h1>Make the tradeoff visible.</h1>
+                <h1>Compare sites</h1>
                 {analyses.length < 2 ? (
                   <p>
                     Place two or three observers from Observe, Find, or Sites.
@@ -695,29 +708,41 @@ export default function App() {
                       <thead>
                         <tr>
                           <th>Location</th>
-                          <th>Sun</th>
-                          <th>Earth</th>
-                          <th>Darkness</th>
+                          <th>Sun limit</th>
+                          <th>Below</th>
+                          <th>Full dark</th>
                         </tr>
                       </thead>
                       <tbody>
                         {analyses.map((q) => (
                           <tr key={q.pin.id}>
                             <td>{q.pin.label}</td>
-                            <td>{pct(q.summary.sunShare)}</td>
-                            <td>{pct(q.summary.commShare)}</td>
+                            <td>{discPercent(q.summary.sunShare)}</td>
                             <td>
-                              {(q.summary.longestDarkH / 24).toFixed(2)} d
+                              {(q.summary.longestBelowThresholdH / 24).toFixed(2)} d
+                              {q.summary.longestBelowThresholdTouchesBoundary && "*"}
+                            </td>
+                            <td>
+                              {(q.summary.longestFullDarkH / 24).toFixed(2)} d
+                              {q.summary.longestFullDarkTouchesBoundary && "*"}
                             </td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
                     <p>
-                      No universal winner is assumed. More sunlight, shorter
-                      darkness and shorter infrastructure can favor different
-                      locations.
+                      The Sun limit is {sunLimit(criteria.minSunFrac)} of the disc. Below and Full dark
+                      show the longest runs below the limit and at zero visible Sun. * touches a study boundary.
                     </p>
+                    <table className="v1-table" aria-label="Earth time shares">
+                      <thead><tr><th>Location</th><th>Any Earth</th><th>Centre ≥ {criteria.earthMaskDeg}°</th></tr></thead>
+                      <tbody>{analyses.map(q => <tr key={q.pin.id}>
+                        <td>{q.pin.label}</td><td>{discPercent(q.summary.anyEarthShare)}</td>
+                        <td>{discPercent(q.summary.commShare)}</td>
+                      </tr>)}</tbody>
+                    </table>
+                    <p>Any Earth counts time with any part of the disc visible. Centre uses the selected
+                      clearance above the skyline. Both are geometric estimates.</p>
                     <button
                       className="v1-link"
                       onClick={() =>
@@ -728,6 +753,18 @@ export default function App() {
                               criteria,
                               observer,
                               period: [windowStart, windowStart + 60 * DAY],
+                              sampling: {
+                                periodMs: "[start, end)",
+                                stepMs: analyses[0].series.stepMs,
+                                method: "Hold each left sample to the next instant. No event refinement.",
+                                belowThreshold: "sunFrac < minSunFrac",
+                                fullDark: "sunFrac === 0",
+                                anyEarthShare: "earthFrac > " + ANY_EARTH_EPS,
+                                commShare: "Earth centre clearance in degrees >= earthMaskDeg",
+                                bothShare: "Sun threshold and Earth centre margin both met",
+                                terrainSampling: "20 m initial step, 0.5 degree bearings, 300 km cap",
+                                boundary: "Any tied longest run meets either study boundary.",
+                              },
                               sites: analyses.map((q) => ({
                                 site: q.pin,
                                 summary: q.summary,
@@ -749,7 +786,7 @@ export default function App() {
                     <h2>Arrival and schedule slips</h2>
                     <p className="v1-note">
                       One-year search · hourly sampling · ranking: 60% Sun, 40%
-                      Earth availability.
+                      Earth centre above the selected mask.
                     </p>
                     <label className="v1-label">
                       Stay length
@@ -794,7 +831,7 @@ export default function App() {
                           100 *
                           (selectedStay.sunShare - baseStay.sunShare)
                         ).toFixed(1)}{" "}
-                        percentage points; Earth{" "}
+                        percentage points · Earth centre{" "}
                         {(
                           100 *
                           (selectedStay.commShare - baseStay.commShare)
@@ -813,7 +850,7 @@ export default function App() {
                       >
                         <b>{date(q.stats.startMs).replace("T", " ")} UTC</b>
                         <span>
-                          Sun {pct(q.stats.sunShare)} · Earth{" "}
+                          Sun {pct(q.stats.sunShare)} · Earth centre{" "}
                           {pct(q.stats.commShare)}
                         </span>
                       </button>
@@ -824,6 +861,7 @@ export default function App() {
             )}
             <div hidden={tab !== "base"}>
               <BasePlanner
+                onReport={setBaseReport}
                 guideHost={tab==="base"?guideHost:null}
                 onRevealGuide={()=>setHidden(false)}
                 active={active}
@@ -840,10 +878,7 @@ export default function App() {
             </div>
             {tab === "sites" && (
               <>
-                <p className="v1-eyebrow">
-                  A REFERENCE LIBRARY, NOT A RECOMMENDATION
-                </p>
-                <h1>Explore the Moon’s history.</h1>
+                <h1>Mission catalogue</h1>
                 <p>
                   Historical coordinates and announced target regions. Proposed
                   locations are approximate and reflect the supplied catalog,
@@ -857,8 +892,9 @@ export default function App() {
                 <div ref={educationRef}>{educationId&&<p className="v1-note">The selected mission’s information is beside the viewer. <button onClick={()=>setMissionInfoOpen(true)}>Open mission info</button></p>}</div>
                 {[
                   ["landed", "Historical landings"],
-                  ["crashed", "Landing attempts"],
+                  ["crashed", "Impacts and landing attempts"],
                   ["planned", "Announced target regions"],
+                  ["retired", "Former target regions"],
                 ].map(([status, title]) => (
                   <details key={status} className="v1-detail">
                     <summary>{title}</summary>
@@ -868,13 +904,13 @@ export default function App() {
                         <article key={m.id} className="v1-site">
                           <h3>{m.name}</h3>
                           <p>
-                            {m.agency} · {m.date_utc.slice(0, 10)} ·{" "}
+                            {m.agency} · {m.date_utc || (m.status==="retired" ? "Retired" : "Target region")} ·{" "}
                             {m.lat.toFixed(3)}°, {m.lon.toFixed(3)}°
                           </p>
                           <div>
                             <button
                               disabled={!ready}
-                              onClick={() => {setEducationId(m.id);setMissionInfoOpen(true);setSceneMissionId(m.status==="landed"?m.id:null);locate(m.lat, m.lon, m.name);requestAnimationFrame(()=>educationRef.current?.scrollIntoView?.({behavior:"smooth",block:"start"}))}}
+                              onClick={() => {setEducationId(m.id);setMissionInfoOpen(true);setSceneMissionId(!flat && m.status==="landed"?m.id:null);locate(m.lat, m.lon, m.name);requestAnimationFrame(()=>educationRef.current?.scrollIntoView?.({behavior:"smooth",block:"start"}))}}
                             >
                               Study this location ↗
                             </button>
@@ -895,6 +931,7 @@ export default function App() {
           </div>
         </aside>
         <section className="v1-scene" data-mission-info={tab==="sites"&&educationId&&missionInfoOpen?"open":"closed"} aria-label="Lunar terrain observatory">
+          {clearView && <button className="restore-view" onClick={()=>setClearView(false)}>Show controls · H</button>}
           <div className="v1-scene-tools">
             <div className="v1-segment">
               <button
@@ -929,7 +966,7 @@ export default function App() {
             </button>
           </div>
           {sceneMission&&sceneSource&&<InterfaceBoundary label="Mission scene"><Suspense fallback={<div className="mission-scene">Loading expedition scene…</div>}><MissionScene key={sceneMission.id} mission={sceneMission} source={sceneSource} dataBase={BASE} quality={quality} sunDirection={bodies?unit(bodies.sun):undefined} map={map} relief={relief} horizon={active&&Math.abs(active.pin.lat-sceneMission.lat)<1e-6&&Math.abs(((active.pin.lon-sceneMission.lon+540)%360)-180)<1e-6?active.horizon:undefined} eclipse={ephem?eclipseFactor(skyAt(ephem,t,sceneMission.lat,sceneMission.lon,elevation(sceneMission.lat,sceneMission.lon))):1} sun={ephem?skyAt(ephem,t,sceneMission.lat,sceneMission.lon,elevation(sceneMission.lat,sceneMission.lon)).sun:undefined} onClose={()=>setSceneMissionId(null)}/></Suspense></InterfaceBoundary>}
-          {tab==="sites"&&missions.find(m=>m.id===educationId)&&<MissionInfoPanel mission={missions.find(m=>m.id===educationId)!} open={missionInfoOpen} onToggle={()=>setMissionInfoOpen(v=>!v)} onBrowse={()=>{setHidden(false);requestAnimationFrame(()=>educationRef.current?.scrollIntoView?.({behavior:"smooth",block:"start"}))}} onDaylight={()=>{const m=missions.find(m=>m.id===educationId)!;if(!active||Math.abs(active.pin.lat-m.lat)>1e-6||Math.abs(((active.pin.lon-m.lon+540)%360)-180)>1e-6){locate(m.lat,m.lon,m.name);setPendingDaylight(m.id);return}findObserverDaylight()}}><MissionEducation key={educationId} mission={missions.find(m=>m.id===educationId)!} terrainLabel={sceneSource?sceneTerrainLabel(sceneSource,missions.find(m=>m.id===educationId)!.lat,missions.find(m=>m.id===educationId)!.lon):undefined} timeLabel={date(t).replace('T',' ')} onScene={()=>{const m=missions.find(m=>m.id===educationId)!;locate(m.lat,m.lon,m.name);setSceneMissionId(educationId)}} onStudy={()=>{setSceneMissionId(null);const m=missions.find(m=>m.id===educationId)!;locate(m.lat,m.lon,m.name)}} onSurface={()=>{setSceneMissionId(null);const m=missions.find(m=>m.id===educationId)!;locate(m.lat,m.lon,m.name);useStore.getState().goTo({kind:'approach',lat:m.lat,lon:m.lon,hM:elevation(m.lat,m.lon)})}}/></MissionInfoPanel>}
+          {tab==="sites"&&missions.find(m=>m.id===educationId)&&<MissionInfoPanel mission={missions.find(m=>m.id===educationId)!} open={missionInfoOpen} onToggle={()=>setMissionInfoOpen(v=>!v)} onBrowse={()=>{setHidden(false);requestAnimationFrame(()=>educationRef.current?.scrollIntoView?.({behavior:"smooth",block:"start"}))}} onDaylight={()=>{const m=missions.find(m=>m.id===educationId)!;if(!active||Math.abs(active.pin.lat-m.lat)>1e-6||Math.abs(((active.pin.lon-m.lon+540)%360)-180)>1e-6){locate(m.lat,m.lon,m.name);setPendingDaylight(m.id);return}findObserverDaylight()}}><MissionEducation key={educationId} mission={missions.find(m=>m.id===educationId)!} terrainLabel={sceneSource?sceneTerrainLabel(sceneSource,missions.find(m=>m.id===educationId)!.lat,missions.find(m=>m.id===educationId)!.lon):undefined} timeLabel={date(t).replace('T',' ')} onScene={flat ? undefined : ()=>{const m=missions.find(m=>m.id===educationId)!;locate(m.lat,m.lon,m.name);setSceneMissionId(educationId)}} onStudy={()=>{setSceneMissionId(null);const m=missions.find(m=>m.id===educationId)!;locate(m.lat,m.lon,m.name)}} onSurface={()=>{setSceneMissionId(null);const m=missions.find(m=>m.id===educationId)!;locate(m.lat,m.lon,m.name);useStore.getState().goTo({kind:'approach',lat:m.lat,lon:m.lon,hM:elevation(m.lat,m.lon)})}}/></MissionInfoPanel>}
           <div className="viewer-guide-host" ref={setGuideHost}/>
           <div className="viewer-daylight"><button id="find-observer-daylight" disabled={!active||!ephem} onClick={findObserverDaylight}>Find daylight</button>{daylightNote&&<p role="status">{daylightNote}</p>}</div>
           <div className="v1-bearings" style={{display:sceneMission?"none":undefined}}>
@@ -948,7 +985,9 @@ export default function App() {
             ))}
           </div>
           <div className="v1-canvas">
-            {!sceneMission&&<InterfaceBoundary label="3D view"><MoonCanvas quality={quality}>
+            {flat && <FlatAtlas map={map} sky={bodies}
+              onPick={(a,b)=>tab==="base" ? basePick.current?.(a,b) : pin(a,b)} />}
+            {!flat && !sceneMission&&<InterfaceBoundary label="3D view"><MoonCanvas quality={quality} onUnavailable={()=>setFlat(true)}>
               <color attach="background" args={["#03060b"]} />
               <Globe
                 sunDir={unit(bodies?.sun ?? [1, 0, 0])}
@@ -1090,7 +1129,7 @@ export default function App() {
         >
           {playing ? "Ⅱ" : "▶"}
         </button>
-        <input
+        <label className="utc-stamp"><input
           aria-label="Simulation UTC"
           type="datetime-local"
           value={date(t)}
@@ -1102,6 +1141,8 @@ export default function App() {
             }
           }}
         />
+        <small>UTC</small></label>
+        <button className="track-toggle" aria-expanded={tracksOpen} onClick={()=>setTracksOpen(v=>!v)}>Tracks</button>
         <TimelineControls time={t} bounds={ephem?clockRange(ephem):[t-86400000,t+86400000]} onTime={v=>{useStore.getState().setPlaying(false);useStore.getState().setTime(v)}}/>
         <select
           aria-label="Playback speed"
@@ -1114,15 +1155,17 @@ export default function App() {
             </option>
           ))}
         </select>
-        <span>UTC</span>
+        {tracksOpen && <Tracks site={active} report={baseReport} close={()=>setTracksOpen(false)} />}
       </footer>
       {help && (
         <div className="v1-help" role="dialog" aria-label="LUNAR field guide">
           <button onClick={() => setHelp(false)} aria-label="Close guide">
             ×
           </button>
-          <p className="v1-eyebrow">FIELD NOTES / LUNAR</p>
-          <h2>Find the relationship, not just the place.</h2><p>Space: play/pause · ←/→: 10 minutes · Shift + arrows: 1 hour · Home/End: scrub-range boundaries · Escape: close/cancel · ?: help. Shortcuts leave forms and focused controls alone.</p>
+          {!sceneMission && <button onClick={()=>{setHelp(false);setClearView(true)}}>Hide controls · H</button>}
+          <p>Press H in the viewer to toggle controls. Escape restores them. Open Tracks to scrub sunlight, Earth visibility and evaluated base results in UTC.</p>
+          {!sceneMission && <button onClick={()=>{setFlat(current=>!current);setHelp(false)}}>{flat?"Try 3D terrain":"Use 2D map"}</button>}
+          <h2>Viewer controls</h2><p>Space: play/pause · ←/→: 10 minutes · Shift + arrows: 1 hour · Home/End: scrub-range boundaries · Escape: close/cancel · ?: help. Shortcuts leave forms and focused controls alone.</p>
           {[
             [
               "Observe",
@@ -1153,111 +1196,15 @@ export default function App() {
           <p className="v1-note">
             Screening, not mission certification. Independent Earth-map holdout
             remains FAIL. Archived Python studies omit eclipses; new V1 Python
-            calculations include a documented approximate combined model. Code
-            attribution and data sources:{" "}
+            calculations include a documented approximate combined model. See the{" "}
             <a href="lunar/evidence/NOTICE" target="_blank">
-              credits
+              credits and data sources
             </a>
             .
           </p>
         </div>
       )}
     </div>
-  );
-}
-function Metrics({ a }: { a: SiteAnalysis }) {
-  return (
-    <div className="v1-metrics">
-      {[
-        ["Sun", pct(a.summary.sunShare)],
-        ["Earth", pct(a.summary.commShare)],
-        ["Longest dark", (a.summary.longestDarkH / 24).toFixed(2) + " d"],
-      ].map(([k, v]) => (
-        <div key={k}>
-          <small>{k}</small>
-          <strong>{v}</strong>
-        </div>
-      ))}
-      <p>60 days from {date(a.series.t0Ms).slice(0, 10)} · shared criteria</p>
-    </div>
-  );
-}
-function Availability({ a }: { a: SiteAnalysis }) {
-  const criteria = useStore((s) => s.criteria);
-  return (
-    <div className="v1-bands">
-      {(["Sun", "Earth"] as const).map((body) => (
-        <div key={body}>
-          <small>{body}</small>
-          <svg
-            viewBox={`0 0 ${a.series.count} 14`}
-            preserveAspectRatio="none"
-            role="img"
-            aria-label={`${body} availability over 60 days`}
-            onClick={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              useStore.getState().setPlaying(false);
-              useStore
-                .getState()
-                .setTime(
-                  a.series.t0Ms +
-                    ((e.clientX - r.left) / r.width) *
-                      (a.series.count - 1) *
-                      a.series.stepMs,
-                );
-            }}
-          >
-            <rect width={a.series.count} height="14" fill="#091219" />
-            {Array.from({ length: a.series.count }, (_, i) =>
-              (
-                body === "Sun"
-                  ? isSunlit(a.series, i, criteria)
-                  : hasComm(a.series, i, criteria)
-              ) ? (
-                <rect
-                  key={i}
-                  x={i}
-                  width="1.2"
-                  height="14"
-                  fill={body === "Sun" ? "#d7bd7e" : "#7db6ce"}
-                />
-              ) : null,
-            )}
-          </svg>
-        </div>
-      ))}
-      <small>Click a band to move the viewing clock. Study dates change only through explicit controls.</small>
-    </div>
-  );
-}
-function Horizon({ a }: { a: SiteAnalysis }) {
-  const values = Array.from(a.horizon.elevDeg),
-    lo = Math.min(-3, ...values),
-    hi = Math.max(3, ...values);
-  return (
-    <svg
-      className="v1-horizon"
-      viewBox="0 0 360 100"
-      role="img"
-      aria-label="Terrain horizon around selected observer"
-    >
-      <polyline
-        fill="none"
-        stroke="#d7bd7e"
-        points={values
-          .map(
-            (v, i) =>
-              `${(i / values.length) * 360},${90 - ((v - lo) / (hi - lo)) * 80}`,
-          )
-          .join(" ")}
-      />
-      <text x="0" y="99" fill="#879ca6" fontSize="8">
-        N
-      </text>
-      <text x="177" y="99" fill="#879ca6" fontSize="8">
-        S
-      </text>
-    </svg>
   );
 }
 function Assumptions() {
@@ -1291,9 +1238,11 @@ function Assumptions() {
                 .setAssumptions({ minSunFrac: +e.target.value })
             }
           >
-            <option value="0.001">Any visible portion</option>
-            <option value="0.5">At least half</option>
-            <option value="0.999">Essentially all</option>
+            {!SUN_RULES.some(rule => rule.minSunFrac === c.minSunFrac) &&
+              <option value={c.minSunFrac}>Custom · {c.minSunFrac * 100}%</option>}
+            {SUN_RULES.map(rule => (
+              <option key={rule.id} value={rule.minSunFrac}>At least {rule.label}</option>
+            ))}
           </select>
         </label>
         <label>
@@ -1312,52 +1261,8 @@ function Assumptions() {
         </label>
       </div>
       <p>
-        Earth mask applies to its centre above the terrain horizon. Changing
-        assumptions recalculates all browser comparisons.
+        Earth mask applies to its centre above the terrain horizon. Changing this margin leaves the Any Earth criterion unchanged.
       </p>
     </details>
-  );
-}
-function Markers({
-  pins,
-  elevation,
-}: {
-  pins: Pin[];
-  elevation: (a: number, b: number) => number;
-}) {
-  return (
-    <>
-      {pins.map((p) => {
-        const v = new THREE.Vector3(
-            ...sitePosKm(p.lat, p.lon, elevation(p.lat, p.lon) + 15),
-          ),
-          q = new THREE.Quaternion().setFromUnitVectors(
-            new THREE.Vector3(0, 0, 1),
-            v.clone().normalize(),
-          );
-        return (
-          <mesh
-            key={p.id}
-            position={v}
-            quaternion={q}
-            scale={0.15}
-            onBeforeRender={function (this: THREE.Mesh, _r, _s, c) {
-              this.scale.setScalar(c.position.distanceTo(v) * 0.006);
-            }}
-            onClick={(e) => {
-              e.stopPropagation();
-              useStore.getState().setActivePin(p.id);
-            }}
-          >
-            <ringGeometry args={[0.8, 1, 48]} />
-            <meshBasicMaterial
-              color="#d7bd7e"
-              side={THREE.DoubleSide}
-              depthTest={false}
-            />
-          </mesh>
-        );
-      })}
-    </>
   );
 }

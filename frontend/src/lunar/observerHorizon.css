@@ -1,0 +1,12 @@
+.observer-horizon {margin-top:12px}
+.observer-horizon > svg {width:100%;display:block;margin-top:5px;background:var(--canvas,#101318)}
+.observer-horizon svg text {font:11px var(--mono);fill:var(--muted)}
+.observer-horizon input[type=range] {width:100%;margin:0 0 10px;padding:0}
+.observer-horizon button[aria-pressed=true] {color:var(--blue);border-color:currentColor}
+.observer-horizon label {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.observer-horizon label select {width:5.5em}
+.horizon-readings {display:grid;grid-template-columns:1fr 1fr 1fr 1.5fr;align-items:center;gap:4px;padding:5px 0;font-size:12px}
+.horizon-readings span:not(:first-child) {text-align:right}
+.horizon-readings:has(strong),.ridge-range {font:11px/1.5 var(--mono);color:var(--blue)}
+.horizon-readings:has(strong)+.horizon-readings,.ridge-range+.ridge-range {color:var(--lavender)}
+.ridge-range {margin:5px 0}

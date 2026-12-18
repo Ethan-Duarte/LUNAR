@@ -4,13 +4,16 @@ import {
   minimumBattery,
   panelGeneration,
   evaluateDesign,
+  assessLinks,
+  recommendArrayScale,
   reachable,
   rankDesigns,
   DEFAULT_ENGINEERING as S,
+  validateSettings,
   type FacilityProfile,
   type Link,
 } from "./engineering";
-import type { Facility } from "./network";
+import { layoutGeometry, type Facility } from "./network";
 import { uncoveredDisc } from "../lib/windows";
 const h: Facility = {
   id: "h",
@@ -63,6 +66,32 @@ const settings = {
   requireEarth: true,
 };
 describe("electrical bookkeeping and sizing", () => {
+  it("rejects study windows that would silently lose a partial timestep", () => {
+    expect(() => validateSettings({ ...S, days: 1.001 })).toThrow(/whole.*interval/i);
+    expect(() => validateSettings({ ...S, days: 1.25, stepMinutes: 60 })).not.toThrow();
+  });
+  it("sizes a finite precharged mission without promising end-of-study recharge", () => {
+    const s = { ...S, initialSoc: 1, reserveSoc: 0.2, chargeEfficiency: 1, dischargeEfficiency: 1 };
+    const capacity = minimumBattery([0, 0], 1, 1, s)!;
+    expect(capacity).toBeCloseTo(2.5, 5);
+    const run = simulatePower([0, 0], 1, 1, { ...s, batteryKWh: capacity });
+    expect(run.unmetKWh).toBeLessThan(1e-7);
+    expect(run.finalKWh).toBeCloseTo(0.5, 5);
+    expect(run.initialKWh - run.finalKWh).toBeCloseTo(2, 5);
+  });
+  it("accounts for incomplete recharge between equal two-hour shadows", () => {
+    // Synthetic bus power in kW, one-hour intervals, 1 kW constant load.
+    // Both cases have two 2 h dark spells. The middle hour restores only
+    // 1 kWh in the weak-array case, or 2 kWh in the stronger-array case.
+    const ideal = { ...S, initialSoc: 1, reserveSoc: 0,
+      chargeEfficiency: 1, dischargeEfficiency: 1 };
+    const weak = [0, 0, 2, 0, 0];
+    const strong = [0, 0, 3, 0, 0];
+    expect(minimumBattery(weak, 1, 1, ideal)).toBeCloseTo(3, 5);
+    expect(minimumBattery(strong, 1, 1, ideal)).toBeCloseTo(2, 5);
+    expect(simulatePower(weak, 1, 1, { ...ideal, batteryKWh: 2 }).unmetKWh).toBe(1);
+    expect(simulatePower(strong, 1, 1, { ...ideal, batteryKWh: 2 }).unmetKWh).toBe(0);
+  });
   it("closes energy balance with charging, discharge, curtailment and unmet demand", () => {
     const r = simulatePower([5, 0, 0, 8, 0], 2, 1, {
       batteryKWh: 3,
@@ -126,6 +155,31 @@ describe("electrical bookkeeping and sizing", () => {
   });
 });
 describe("connected mission decisions", () => {
+  it("rejects the shared ID that would turn a blocked path into free power", () => {
+    const facilities = [h, {...a, id:h.id}];
+    const profiles = [profile(h.id), profile(h.id)];
+    const blocked = [{...link, b:h.id, status:"blocked" as const}];
+    expect(() => layoutGeometry(facilities, 1, 1)).toThrow(/duplicate facility ID/i);
+    expect(() => assessLinks(facilities, {terrains:[]}, settings)).toThrow(/duplicate facility ID/i);
+    expect(() => evaluateDesign(facilities, profiles, blocked, settings)).toThrow(/duplicate facility ID/i);
+    expect(() => recommendArrayScale(facilities, profiles, blocked, settings)).toThrow(/duplicate facility ID/i);
+  });
+  it.each([undefined, null, 12, "", "  ", " h ", "h"])("rejects missing or conflicting ID %j", id => {
+    const f = [h, {...a, id}] as Facility[];
+    expect(() => evaluateDesign(f, [profile("h"), profile("a")], [link], settings)).toThrow(/facility.*ID/i);
+  });
+  it("rejects canonically equivalent IDs and permits distinct nodes at identical coordinates", () => {
+    expect(() => layoutGeometry([{...h,id:"é"}, {...a,id:"e\u0301"}], 1, 1)).toThrow(/duplicate facility ID/i);
+    expect(layoutGeometry([h, {...a,lon:h.lon}], 1, 1).connected).toBe(true);
+  });
+  it("requires one matching profile per ID and link endpoints belonging to this design", () => {
+    const facilities = [h,a];
+    for (const id of ["h", "other"]) {
+      expect(() => evaluateDesign(facilities, [profile("h"),profile(id)], [link], settings)).toThrow(/matching ID/);
+      expect(() => evaluateDesign(facilities, [profile("h"),profile("a")], [{...link,b:id}], settings)).toThrow(/distinct facility IDs/);
+    }
+    expect(evaluateDesign(facilities, [profile("a"),profile("h")], [link], settings).feasible).toBe(true);
+  });
   it("isolates eclipse generation loss from geometric Earth contact", () => {
     const r = evaluateDesign(
       [h, a],

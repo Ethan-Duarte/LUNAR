@@ -1,11 +1,20 @@
-// LUNAR modification: development API forwards to the Python package launcher.
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
-export default defineConfig({
-  // Relative base so the build works at any path (GitHub Pages serves it from /lunar-navigator/).
-  base: './',
-  plugins: [react()],
-  server: { proxy: { '/api': process.env.LUNAR_ATLAS_API ?? 'http://127.0.0.1:5195' } },
+export default defineConfig(({ mode }) => {
+  const portable = mode === 'portable'
+  return {
+    base: './',
+    plugins: [react()],
+    server: { proxy: { '/api': process.env.LUNAR_ATLAS_API ?? 'http://127.0.0.1:5195' } },
+    // Local files cannot rely on module fetch, CORS or a Python web service.
+    define: portable ? { 'import.meta.env.VITE_LUNAR_STATIC': JSON.stringify('true') } : {},
+    build: portable ? {
+      outDir: 'portable-build',
+      copyPublicDir: false,
+      modulePreload: false,
+      assetsInlineLimit: 2_000_000,
+      rolldownOptions: { output: { codeSplitting: false } },
+    } : {},
+  }
 })

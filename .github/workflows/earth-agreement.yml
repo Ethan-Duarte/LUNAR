@@ -1,0 +1,24 @@
+name: Earth visibility agreement
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - name: Evaluate both terrain sets on the frozen 185 sites
+        working-directory: frontend
+        run: npm exec -- vitest run src/lunar/holdout.audit.test.ts
+        env:
+          LUNAR_HOLDOUT: '1'
+          LUNAR_HOLDOUT_OUT: ${{ runner.temp }}/earth-results.json
+      - name: Enforce RMS and signed-bias limits
+        run: python tools/check_earth_holdout.py --report "${{ runner.temp }}/earth-results.json"

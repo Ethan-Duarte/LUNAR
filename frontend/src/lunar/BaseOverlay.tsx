@@ -7,11 +7,11 @@ import { sitePosKm } from "../lib/geo";
 import type { Link } from "./engineering";
 import type { Facility } from "./network";
 const colors = {
-  habitat: "#edf1ec",
-  power: "#eac766",
-  relay: "#83bce3",
-  resource: "#a5c19b",
-  landing: "#df9f8f",
+  habitat: "#e1e5eb",
+  power: "#b5acd6",
+  relay: "#91b9dc",
+  resource: "#91c8b5",
+  landing: "#dca0ac",
 };
 export function BaseOverlay({
   facilities,
@@ -31,7 +31,7 @@ export function BaseOverlay({
         <Line
           key={i}
           points={edge.points}
-          color={edge.status === "clear" ? "#8acbb7" : edge.status === "blocked" ? "#e89688" : "#a7b0b7"}
+          color={edge.status === "clear" ? "#91c8b5" : edge.status === "blocked" ? "#dca0ac" : "#a7b0b7"}
           opacity={0.45}
           transparent
           dashed={edge.status !== "clear"}

@@ -1,0 +1,1963 @@
+{
+  "schema": "lunar-recharge-experiment-1",
+  "rows": [
+    {
+      "window": "Nov14–Dec14 2026",
+      "stepMinutes": 5,
+      "report": {
+        "schema": "lunar-study-evidence-1",
+        "scope": "Copied evaluated-report declarations; not a replay bundle, independent validation or full compatibility verdict",
+        "reportSchema": "lunar-engineering-1",
+        "model": "1.7-preview",
+        "units": {
+          "time": "UTC Unix milliseconds (JavaScript Date convention); not SPICE ET/TDB",
+          "coordinates": "spherical latitude / east-positive longitude in degrees",
+          "facilityMast": "m above sampled terrain; stored facilities.inputs.mast",
+          "horizonRange": "km",
+          "horizonAzimuthStep": "degrees",
+          "settings": "original EngineeringSettings keys and units; not converted"
+        },
+        "study": {
+          "startMs": 1794614400000,
+          "timeGrid": {
+            "startMs": 1794614400000,
+            "endExclusiveMs": 1797206400000,
+            "lastSampleMs": 1797206100000,
+            "stepMs": 300000,
+            "intervalCount": 8640,
+            "sampling": "left-endpoint constant over each interval",
+            "batteryStateCount": 8641
+          }
+        },
+        "facilities": [
+          {
+            "inputs": {
+              "id": "hab",
+              "name": "Habitat",
+              "role": "habitat",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "fixed": true
+            },
+            "groundElevationM": null
+          },
+          {
+            "inputs": {
+              "id": "solar",
+              "name": "Solar",
+              "role": "power",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "areaM2": 20,
+              "fixed": false
+            },
+            "groundElevationM": null
+          }
+        ],
+        "groundElevationStatus": "Not recorded in this report; no terrain resampling performed during export",
+        "settings": {
+          "rfEnabled": false,
+          "requireDsn": false,
+          "footprintM": 100,
+          "frequencyGHz": 2.2,
+          "txPowerW": 5,
+          "txGainDbi": 20,
+          "rxGainDbi": 20,
+          "earthRxGainDbi": 55,
+          "noiseK": 300,
+          "rateKbps": 100,
+          "requiredEbN0Db": 10,
+          "implementationLossDb": 3,
+          "days": 30,
+          "stepMinutes": 5,
+          "loadKW": 1,
+          "efficiency": 0.25,
+          "derate": 0.8,
+          "batteryKWh": 100,
+          "initialSoc": 1,
+          "chargeEfficiency": 0.95,
+          "dischargeEfficiency": 0.95,
+          "reserveSoc": 0.2,
+          "maxLinkKm": 10,
+          "exclusionKm": 2,
+          "cableLossPerKm": 0.005,
+          "requireEarth": false,
+          "maxOutageHours": 24,
+          "maxSlopeDeg": 90,
+          "panelMode": "tracking",
+          "solarFlux": 1361
+        },
+        "criteria": {
+          "earthMaskDeg": 0
+        },
+        "horizon": {
+          "azimuthStepDeg": 0.5,
+          "maxRangeKm": 300
+        },
+        "modelAssumptions": {
+          "schema": "lunar-browser-model-assumptions-1",
+          "units": {
+            "skyDistance": "km",
+            "terrainHeight": "m",
+            "angles": "degrees",
+            "time": "UTC Unix milliseconds"
+          },
+          "coordinates": "spherical latitude; east-positive longitude; local east/north/up projection",
+          "bodyRadiiKm": {
+            "moonReference": 1737.4,
+            "sun": 695700,
+            "earth": 6378.137
+          },
+          "apparentDiscs": "spherical uniform-brightness discs; radius = asin(bodyRadius / distance)",
+          "ephemeris": {
+            "frameFromMetadata": "MOON_ME_DE440_ME421",
+            "aberrationCorrectionFromMetadata": "LT+S",
+            "kernelSha256FromMetadata": {
+              "naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+              "pck00011.tpc": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1",
+              "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+              "moon_pa_de440_200625.bpc": "60cd55aa401ea2ea97360636f567554bfe4e37bb829f901b4460a455dfaf783f",
+              "moon_de440_250416.tf": "a47c71e9c9f33796bdafb2c9d69a7ee447b6016ecad80f71cd6f3e479f9cf768"
+            },
+            "kernelHashStatus": "provided-unverified",
+            "verification": "input declarations, not independently verified by this report",
+            "interpolation": "linear stored direction/distance interpolation; direction renormalised",
+            "observer": "surface observer subtracted from Moon-centred table; no site-specific SPICE recomputation"
+          },
+          "earthAccess": "Earth-centre clearance against local horizon and selected mask; DSN geometry is separate",
+          "eclipse": "analytic circular-disc overlap multiplied by terrain-visible Sun fraction",
+          "scope": "configuration-specific screening; not mission certification"
+        },
+        "provenance": {
+          "ephemeris": {
+            "start": 1704067200000,
+            "stepSeconds": 3600,
+            "kernels": [
+              "naif0012.tls",
+              "pck00011.tpc",
+              "de440s.bsp",
+              "moon_pa_de440_200625.bpc",
+              "moon_de440_250416.tf"
+            ]
+          },
+          "terrain": [
+            {
+              "id": "connecting-ridge",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 20,
+                  "size": 512
+                }
+              ]
+            },
+            {
+              "id": "polar",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 296.875,
+                  "size": 2048
+                },
+                {
+                  "pixelM": 80,
+                  "size": 4096
+                }
+              ]
+            }
+          ],
+          "global": {
+            "width": 5760,
+            "height": 2880
+          }
+        },
+        "runtimeTerrainIdentity": {
+          "schema": "lunar-runtime-height-source-1",
+          "status": "computed",
+          "sha256": "fd3e8b598ce35eb818e4da1389875bea032269e9f8b0d4fa0922e21a878a706c",
+          "reason": null,
+          "verification": "Copied report declaration; not rehashed during export"
+        },
+        "missingFields": [],
+        "limits": [
+          "Missing values remain unknown; this summary does not validate report declarations",
+          "No original terrain bytes, ephemeris bytes or kernels are embedded",
+          "Matching runtime fingerprints alone do not establish equivalent studies",
+          "Terrain source frame, coverage and uncertainty require separate source evidence"
+        ]
+      },
+      "powerSummary": {
+        "generatedKWh": 4028.241553569592,
+        "unmetKWh": 0,
+        "finalKWh": 100,
+        "minSoc": 1
+      },
+      "diagnostic": {
+        "schema": "lunar-recharge-episodes-1",
+        "capacityKWh": 100,
+        "stepHours": 0.08333333333333333,
+        "fullToleranceKWh": 1e-8,
+        "totalUnmetKWh": 0,
+        "timing": "Sampled SOC boundaries; episode ends at first recorded full boundary, not an interpolated recharge instant",
+        "limits": "Finite clamped trace only; deficit excludes unserved energy beyond empty. No capacity recommendation, continuous-duration guarantee, annual coverage or formal EESD.",
+        "status": "computed",
+        "episodes": []
+      }
+    },
+    {
+      "window": "Nov14–Dec14 2026",
+      "stepMinutes": 10,
+      "report": {
+        "schema": "lunar-study-evidence-1",
+        "scope": "Copied evaluated-report declarations; not a replay bundle, independent validation or full compatibility verdict",
+        "reportSchema": "lunar-engineering-1",
+        "model": "1.7-preview",
+        "units": {
+          "time": "UTC Unix milliseconds (JavaScript Date convention); not SPICE ET/TDB",
+          "coordinates": "spherical latitude / east-positive longitude in degrees",
+          "facilityMast": "m above sampled terrain; stored facilities.inputs.mast",
+          "horizonRange": "km",
+          "horizonAzimuthStep": "degrees",
+          "settings": "original EngineeringSettings keys and units; not converted"
+        },
+        "study": {
+          "startMs": 1794614400000,
+          "timeGrid": {
+            "startMs": 1794614400000,
+            "endExclusiveMs": 1797206400000,
+            "lastSampleMs": 1797205800000,
+            "stepMs": 600000,
+            "intervalCount": 4320,
+            "sampling": "left-endpoint constant over each interval",
+            "batteryStateCount": 4321
+          }
+        },
+        "facilities": [
+          {
+            "inputs": {
+              "id": "hab",
+              "name": "Habitat",
+              "role": "habitat",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "fixed": true
+            },
+            "groundElevationM": null
+          },
+          {
+            "inputs": {
+              "id": "solar",
+              "name": "Solar",
+              "role": "power",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "areaM2": 20,
+              "fixed": false
+            },
+            "groundElevationM": null
+          }
+        ],
+        "groundElevationStatus": "Not recorded in this report; no terrain resampling performed during export",
+        "settings": {
+          "rfEnabled": false,
+          "requireDsn": false,
+          "footprintM": 100,
+          "frequencyGHz": 2.2,
+          "txPowerW": 5,
+          "txGainDbi": 20,
+          "rxGainDbi": 20,
+          "earthRxGainDbi": 55,
+          "noiseK": 300,
+          "rateKbps": 100,
+          "requiredEbN0Db": 10,
+          "implementationLossDb": 3,
+          "days": 30,
+          "stepMinutes": 10,
+          "loadKW": 1,
+          "efficiency": 0.25,
+          "derate": 0.8,
+          "batteryKWh": 100,
+          "initialSoc": 1,
+          "chargeEfficiency": 0.95,
+          "dischargeEfficiency": 0.95,
+          "reserveSoc": 0.2,
+          "maxLinkKm": 10,
+          "exclusionKm": 2,
+          "cableLossPerKm": 0.005,
+          "requireEarth": false,
+          "maxOutageHours": 24,
+          "maxSlopeDeg": 90,
+          "panelMode": "tracking",
+          "solarFlux": 1361
+        },
+        "criteria": {
+          "earthMaskDeg": 0
+        },
+        "horizon": {
+          "azimuthStepDeg": 0.5,
+          "maxRangeKm": 300
+        },
+        "modelAssumptions": {
+          "schema": "lunar-browser-model-assumptions-1",
+          "units": {
+            "skyDistance": "km",
+            "terrainHeight": "m",
+            "angles": "degrees",
+            "time": "UTC Unix milliseconds"
+          },
+          "coordinates": "spherical latitude; east-positive longitude; local east/north/up projection",
+          "bodyRadiiKm": {
+            "moonReference": 1737.4,
+            "sun": 695700,
+            "earth": 6378.137
+          },
+          "apparentDiscs": "spherical uniform-brightness discs; radius = asin(bodyRadius / distance)",
+          "ephemeris": {
+            "frameFromMetadata": "MOON_ME_DE440_ME421",
+            "aberrationCorrectionFromMetadata": "LT+S",
+            "kernelSha256FromMetadata": {
+              "naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+              "pck00011.tpc": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1",
+              "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+              "moon_pa_de440_200625.bpc": "60cd55aa401ea2ea97360636f567554bfe4e37bb829f901b4460a455dfaf783f",
+              "moon_de440_250416.tf": "a47c71e9c9f33796bdafb2c9d69a7ee447b6016ecad80f71cd6f3e479f9cf768"
+            },
+            "kernelHashStatus": "provided-unverified",
+            "verification": "input declarations, not independently verified by this report",
+            "interpolation": "linear stored direction/distance interpolation; direction renormalised",
+            "observer": "surface observer subtracted from Moon-centred table; no site-specific SPICE recomputation"
+          },
+          "earthAccess": "Earth-centre clearance against local horizon and selected mask; DSN geometry is separate",
+          "eclipse": "analytic circular-disc overlap multiplied by terrain-visible Sun fraction",
+          "scope": "configuration-specific screening; not mission certification"
+        },
+        "provenance": {
+          "ephemeris": {
+            "start": 1704067200000,
+            "stepSeconds": 3600,
+            "kernels": [
+              "naif0012.tls",
+              "pck00011.tpc",
+              "de440s.bsp",
+              "moon_pa_de440_200625.bpc",
+              "moon_de440_250416.tf"
+            ]
+          },
+          "terrain": [
+            {
+              "id": "connecting-ridge",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 20,
+                  "size": 512
+                }
+              ]
+            },
+            {
+              "id": "polar",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 296.875,
+                  "size": 2048
+                },
+                {
+                  "pixelM": 80,
+                  "size": 4096
+                }
+              ]
+            }
+          ],
+          "global": {
+            "width": 5760,
+            "height": 2880
+          }
+        },
+        "runtimeTerrainIdentity": {
+          "schema": "lunar-runtime-height-source-1",
+          "status": "computed",
+          "sha256": "fd3e8b598ce35eb818e4da1389875bea032269e9f8b0d4fa0922e21a878a706c",
+          "reason": null,
+          "verification": "Copied report declaration; not rehashed during export"
+        },
+        "missingFields": [],
+        "limits": [
+          "Missing values remain unknown; this summary does not validate report declarations",
+          "No original terrain bytes, ephemeris bytes or kernels are embedded",
+          "Matching runtime fingerprints alone do not establish equivalent studies",
+          "Terrain source frame, coverage and uncertainty require separate source evidence"
+        ]
+      },
+      "powerSummary": {
+        "generatedKWh": 4028.2391764155755,
+        "unmetKWh": 0,
+        "finalKWh": 100,
+        "minSoc": 1
+      },
+      "diagnostic": {
+        "schema": "lunar-recharge-episodes-1",
+        "capacityKWh": 100,
+        "stepHours": 0.16666666666666666,
+        "fullToleranceKWh": 1e-8,
+        "totalUnmetKWh": 0,
+        "timing": "Sampled SOC boundaries; episode ends at first recorded full boundary, not an interpolated recharge instant",
+        "limits": "Finite clamped trace only; deficit excludes unserved energy beyond empty. No capacity recommendation, continuous-duration guarantee, annual coverage or formal EESD.",
+        "status": "computed",
+        "episodes": []
+      }
+    },
+    {
+      "window": "Nov14–Dec14 2026",
+      "stepMinutes": 20,
+      "report": {
+        "schema": "lunar-study-evidence-1",
+        "scope": "Copied evaluated-report declarations; not a replay bundle, independent validation or full compatibility verdict",
+        "reportSchema": "lunar-engineering-1",
+        "model": "1.7-preview",
+        "units": {
+          "time": "UTC Unix milliseconds (JavaScript Date convention); not SPICE ET/TDB",
+          "coordinates": "spherical latitude / east-positive longitude in degrees",
+          "facilityMast": "m above sampled terrain; stored facilities.inputs.mast",
+          "horizonRange": "km",
+          "horizonAzimuthStep": "degrees",
+          "settings": "original EngineeringSettings keys and units; not converted"
+        },
+        "study": {
+          "startMs": 1794614400000,
+          "timeGrid": {
+            "startMs": 1794614400000,
+            "endExclusiveMs": 1797206400000,
+            "lastSampleMs": 1797205200000,
+            "stepMs": 1200000,
+            "intervalCount": 2160,
+            "sampling": "left-endpoint constant over each interval",
+            "batteryStateCount": 2161
+          }
+        },
+        "facilities": [
+          {
+            "inputs": {
+              "id": "hab",
+              "name": "Habitat",
+              "role": "habitat",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "fixed": true
+            },
+            "groundElevationM": null
+          },
+          {
+            "inputs": {
+              "id": "solar",
+              "name": "Solar",
+              "role": "power",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "areaM2": 20,
+              "fixed": false
+            },
+            "groundElevationM": null
+          }
+        ],
+        "groundElevationStatus": "Not recorded in this report; no terrain resampling performed during export",
+        "settings": {
+          "rfEnabled": false,
+          "requireDsn": false,
+          "footprintM": 100,
+          "frequencyGHz": 2.2,
+          "txPowerW": 5,
+          "txGainDbi": 20,
+          "rxGainDbi": 20,
+          "earthRxGainDbi": 55,
+          "noiseK": 300,
+          "rateKbps": 100,
+          "requiredEbN0Db": 10,
+          "implementationLossDb": 3,
+          "days": 30,
+          "stepMinutes": 20,
+          "loadKW": 1,
+          "efficiency": 0.25,
+          "derate": 0.8,
+          "batteryKWh": 100,
+          "initialSoc": 1,
+          "chargeEfficiency": 0.95,
+          "dischargeEfficiency": 0.95,
+          "reserveSoc": 0.2,
+          "maxLinkKm": 10,
+          "exclusionKm": 2,
+          "cableLossPerKm": 0.005,
+          "requireEarth": false,
+          "maxOutageHours": 24,
+          "maxSlopeDeg": 90,
+          "panelMode": "tracking",
+          "solarFlux": 1361
+        },
+        "criteria": {
+          "earthMaskDeg": 0
+        },
+        "horizon": {
+          "azimuthStepDeg": 0.5,
+          "maxRangeKm": 300
+        },
+        "modelAssumptions": {
+          "schema": "lunar-browser-model-assumptions-1",
+          "units": {
+            "skyDistance": "km",
+            "terrainHeight": "m",
+            "angles": "degrees",
+            "time": "UTC Unix milliseconds"
+          },
+          "coordinates": "spherical latitude; east-positive longitude; local east/north/up projection",
+          "bodyRadiiKm": {
+            "moonReference": 1737.4,
+            "sun": 695700,
+            "earth": 6378.137
+          },
+          "apparentDiscs": "spherical uniform-brightness discs; radius = asin(bodyRadius / distance)",
+          "ephemeris": {
+            "frameFromMetadata": "MOON_ME_DE440_ME421",
+            "aberrationCorrectionFromMetadata": "LT+S",
+            "kernelSha256FromMetadata": {
+              "naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+              "pck00011.tpc": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1",
+              "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+              "moon_pa_de440_200625.bpc": "60cd55aa401ea2ea97360636f567554bfe4e37bb829f901b4460a455dfaf783f",
+              "moon_de440_250416.tf": "a47c71e9c9f33796bdafb2c9d69a7ee447b6016ecad80f71cd6f3e479f9cf768"
+            },
+            "kernelHashStatus": "provided-unverified",
+            "verification": "input declarations, not independently verified by this report",
+            "interpolation": "linear stored direction/distance interpolation; direction renormalised",
+            "observer": "surface observer subtracted from Moon-centred table; no site-specific SPICE recomputation"
+          },
+          "earthAccess": "Earth-centre clearance against local horizon and selected mask; DSN geometry is separate",
+          "eclipse": "analytic circular-disc overlap multiplied by terrain-visible Sun fraction",
+          "scope": "configuration-specific screening; not mission certification"
+        },
+        "provenance": {
+          "ephemeris": {
+            "start": 1704067200000,
+            "stepSeconds": 3600,
+            "kernels": [
+              "naif0012.tls",
+              "pck00011.tpc",
+              "de440s.bsp",
+              "moon_pa_de440_200625.bpc",
+              "moon_de440_250416.tf"
+            ]
+          },
+          "terrain": [
+            {
+              "id": "connecting-ridge",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 20,
+                  "size": 512
+                }
+              ]
+            },
+            {
+              "id": "polar",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 296.875,
+                  "size": 2048
+                },
+                {
+                  "pixelM": 80,
+                  "size": 4096
+                }
+              ]
+            }
+          ],
+          "global": {
+            "width": 5760,
+            "height": 2880
+          }
+        },
+        "runtimeTerrainIdentity": {
+          "schema": "lunar-runtime-height-source-1",
+          "status": "computed",
+          "sha256": "fd3e8b598ce35eb818e4da1389875bea032269e9f8b0d4fa0922e21a878a706c",
+          "reason": null,
+          "verification": "Copied report declaration; not rehashed during export"
+        },
+        "missingFields": [],
+        "limits": [
+          "Missing values remain unknown; this summary does not validate report declarations",
+          "No original terrain bytes, ephemeris bytes or kernels are embedded",
+          "Matching runtime fingerprints alone do not establish equivalent studies",
+          "Terrain source frame, coverage and uncertainty require separate source evidence"
+        ]
+      },
+      "powerSummary": {
+        "generatedKWh": 4028.2344221308726,
+        "unmetKWh": 0,
+        "finalKWh": 100,
+        "minSoc": 1
+      },
+      "diagnostic": {
+        "schema": "lunar-recharge-episodes-1",
+        "capacityKWh": 100,
+        "stepHours": 0.3333333333333333,
+        "fullToleranceKWh": 1e-8,
+        "totalUnmetKWh": 0,
+        "timing": "Sampled SOC boundaries; episode ends at first recorded full boundary, not an interpolated recharge instant",
+        "limits": "Finite clamped trace only; deficit excludes unserved energy beyond empty. No capacity recommendation, continuous-duration guarantee, annual coverage or formal EESD.",
+        "status": "computed",
+        "episodes": []
+      }
+    },
+    {
+      "window": "Nov14–Dec14 2026",
+      "stepMinutes": 60,
+      "report": {
+        "schema": "lunar-study-evidence-1",
+        "scope": "Copied evaluated-report declarations; not a replay bundle, independent validation or full compatibility verdict",
+        "reportSchema": "lunar-engineering-1",
+        "model": "1.7-preview",
+        "units": {
+          "time": "UTC Unix milliseconds (JavaScript Date convention); not SPICE ET/TDB",
+          "coordinates": "spherical latitude / east-positive longitude in degrees",
+          "facilityMast": "m above sampled terrain; stored facilities.inputs.mast",
+          "horizonRange": "km",
+          "horizonAzimuthStep": "degrees",
+          "settings": "original EngineeringSettings keys and units; not converted"
+        },
+        "study": {
+          "startMs": 1794614400000,
+          "timeGrid": {
+            "startMs": 1794614400000,
+            "endExclusiveMs": 1797206400000,
+            "lastSampleMs": 1797202800000,
+            "stepMs": 3600000,
+            "intervalCount": 720,
+            "sampling": "left-endpoint constant over each interval",
+            "batteryStateCount": 721
+          }
+        },
+        "facilities": [
+          {
+            "inputs": {
+              "id": "hab",
+              "name": "Habitat",
+              "role": "habitat",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "fixed": true
+            },
+            "groundElevationM": null
+          },
+          {
+            "inputs": {
+              "id": "solar",
+              "name": "Solar",
+              "role": "power",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "areaM2": 20,
+              "fixed": false
+            },
+            "groundElevationM": null
+          }
+        ],
+        "groundElevationStatus": "Not recorded in this report; no terrain resampling performed during export",
+        "settings": {
+          "rfEnabled": false,
+          "requireDsn": false,
+          "footprintM": 100,
+          "frequencyGHz": 2.2,
+          "txPowerW": 5,
+          "txGainDbi": 20,
+          "rxGainDbi": 20,
+          "earthRxGainDbi": 55,
+          "noiseK": 300,
+          "rateKbps": 100,
+          "requiredEbN0Db": 10,
+          "implementationLossDb": 3,
+          "days": 30,
+          "stepMinutes": 60,
+          "loadKW": 1,
+          "efficiency": 0.25,
+          "derate": 0.8,
+          "batteryKWh": 100,
+          "initialSoc": 1,
+          "chargeEfficiency": 0.95,
+          "dischargeEfficiency": 0.95,
+          "reserveSoc": 0.2,
+          "maxLinkKm": 10,
+          "exclusionKm": 2,
+          "cableLossPerKm": 0.005,
+          "requireEarth": false,
+          "maxOutageHours": 24,
+          "maxSlopeDeg": 90,
+          "panelMode": "tracking",
+          "solarFlux": 1361
+        },
+        "criteria": {
+          "earthMaskDeg": 0
+        },
+        "horizon": {
+          "azimuthStepDeg": 0.5,
+          "maxRangeKm": 300
+        },
+        "modelAssumptions": {
+          "schema": "lunar-browser-model-assumptions-1",
+          "units": {
+            "skyDistance": "km",
+            "terrainHeight": "m",
+            "angles": "degrees",
+            "time": "UTC Unix milliseconds"
+          },
+          "coordinates": "spherical latitude; east-positive longitude; local east/north/up projection",
+          "bodyRadiiKm": {
+            "moonReference": 1737.4,
+            "sun": 695700,
+            "earth": 6378.137
+          },
+          "apparentDiscs": "spherical uniform-brightness discs; radius = asin(bodyRadius / distance)",
+          "ephemeris": {
+            "frameFromMetadata": "MOON_ME_DE440_ME421",
+            "aberrationCorrectionFromMetadata": "LT+S",
+            "kernelSha256FromMetadata": {
+              "naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+              "pck00011.tpc": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1",
+              "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+              "moon_pa_de440_200625.bpc": "60cd55aa401ea2ea97360636f567554bfe4e37bb829f901b4460a455dfaf783f",
+              "moon_de440_250416.tf": "a47c71e9c9f33796bdafb2c9d69a7ee447b6016ecad80f71cd6f3e479f9cf768"
+            },
+            "kernelHashStatus": "provided-unverified",
+            "verification": "input declarations, not independently verified by this report",
+            "interpolation": "linear stored direction/distance interpolation; direction renormalised",
+            "observer": "surface observer subtracted from Moon-centred table; no site-specific SPICE recomputation"
+          },
+          "earthAccess": "Earth-centre clearance against local horizon and selected mask; DSN geometry is separate",
+          "eclipse": "analytic circular-disc overlap multiplied by terrain-visible Sun fraction",
+          "scope": "configuration-specific screening; not mission certification"
+        },
+        "provenance": {
+          "ephemeris": {
+            "start": 1704067200000,
+            "stepSeconds": 3600,
+            "kernels": [
+              "naif0012.tls",
+              "pck00011.tpc",
+              "de440s.bsp",
+              "moon_pa_de440_200625.bpc",
+              "moon_de440_250416.tf"
+            ]
+          },
+          "terrain": [
+            {
+              "id": "connecting-ridge",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 20,
+                  "size": 512
+                }
+              ]
+            },
+            {
+              "id": "polar",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 296.875,
+                  "size": 2048
+                },
+                {
+                  "pixelM": 80,
+                  "size": 4096
+                }
+              ]
+            }
+          ],
+          "global": {
+            "width": 5760,
+            "height": 2880
+          }
+        },
+        "runtimeTerrainIdentity": {
+          "schema": "lunar-runtime-height-source-1",
+          "status": "computed",
+          "sha256": "fd3e8b598ce35eb818e4da1389875bea032269e9f8b0d4fa0922e21a878a706c",
+          "reason": null,
+          "verification": "Copied report declaration; not rehashed during export"
+        },
+        "missingFields": [],
+        "limits": [
+          "Missing values remain unknown; this summary does not validate report declarations",
+          "No original terrain bytes, ephemeris bytes or kernels are embedded",
+          "Matching runtime fingerprints alone do not establish equivalent studies",
+          "Terrain source frame, coverage and uncertainty require separate source evidence"
+        ]
+      },
+      "powerSummary": {
+        "generatedKWh": 4028.2154053021573,
+        "unmetKWh": 0,
+        "finalKWh": 100,
+        "minSoc": 1
+      },
+      "diagnostic": {
+        "schema": "lunar-recharge-episodes-1",
+        "capacityKWh": 100,
+        "stepHours": 1,
+        "fullToleranceKWh": 1e-8,
+        "totalUnmetKWh": 0,
+        "timing": "Sampled SOC boundaries; episode ends at first recorded full boundary, not an interpolated recharge instant",
+        "limits": "Finite clamped trace only; deficit excludes unserved energy beyond empty. No capacity recommendation, continuous-duration guarantee, annual coverage or formal EESD.",
+        "status": "computed",
+        "episodes": []
+      }
+    },
+    {
+      "window": "May14–Jun13 2027",
+      "stepMinutes": 5,
+      "report": {
+        "schema": "lunar-study-evidence-1",
+        "scope": "Copied evaluated-report declarations; not a replay bundle, independent validation or full compatibility verdict",
+        "reportSchema": "lunar-engineering-1",
+        "model": "1.7-preview",
+        "units": {
+          "time": "UTC Unix milliseconds (JavaScript Date convention); not SPICE ET/TDB",
+          "coordinates": "spherical latitude / east-positive longitude in degrees",
+          "facilityMast": "m above sampled terrain; stored facilities.inputs.mast",
+          "horizonRange": "km",
+          "horizonAzimuthStep": "degrees",
+          "settings": "original EngineeringSettings keys and units; not converted"
+        },
+        "study": {
+          "startMs": 1810252800000,
+          "timeGrid": {
+            "startMs": 1810252800000,
+            "endExclusiveMs": 1812844800000,
+            "lastSampleMs": 1812844500000,
+            "stepMs": 300000,
+            "intervalCount": 8640,
+            "sampling": "left-endpoint constant over each interval",
+            "batteryStateCount": 8641
+          }
+        },
+        "facilities": [
+          {
+            "inputs": {
+              "id": "hab",
+              "name": "Habitat",
+              "role": "habitat",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "fixed": true
+            },
+            "groundElevationM": null
+          },
+          {
+            "inputs": {
+              "id": "solar",
+              "name": "Solar",
+              "role": "power",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "areaM2": 20,
+              "fixed": false
+            },
+            "groundElevationM": null
+          }
+        ],
+        "groundElevationStatus": "Not recorded in this report; no terrain resampling performed during export",
+        "settings": {
+          "rfEnabled": false,
+          "requireDsn": false,
+          "footprintM": 100,
+          "frequencyGHz": 2.2,
+          "txPowerW": 5,
+          "txGainDbi": 20,
+          "rxGainDbi": 20,
+          "earthRxGainDbi": 55,
+          "noiseK": 300,
+          "rateKbps": 100,
+          "requiredEbN0Db": 10,
+          "implementationLossDb": 3,
+          "days": 30,
+          "stepMinutes": 5,
+          "loadKW": 1,
+          "efficiency": 0.25,
+          "derate": 0.8,
+          "batteryKWh": 100,
+          "initialSoc": 1,
+          "chargeEfficiency": 0.95,
+          "dischargeEfficiency": 0.95,
+          "reserveSoc": 0.2,
+          "maxLinkKm": 10,
+          "exclusionKm": 2,
+          "cableLossPerKm": 0.005,
+          "requireEarth": false,
+          "maxOutageHours": 24,
+          "maxSlopeDeg": 90,
+          "panelMode": "tracking",
+          "solarFlux": 1361
+        },
+        "criteria": {
+          "earthMaskDeg": 0
+        },
+        "horizon": {
+          "azimuthStepDeg": 0.5,
+          "maxRangeKm": 300
+        },
+        "modelAssumptions": {
+          "schema": "lunar-browser-model-assumptions-1",
+          "units": {
+            "skyDistance": "km",
+            "terrainHeight": "m",
+            "angles": "degrees",
+            "time": "UTC Unix milliseconds"
+          },
+          "coordinates": "spherical latitude; east-positive longitude; local east/north/up projection",
+          "bodyRadiiKm": {
+            "moonReference": 1737.4,
+            "sun": 695700,
+            "earth": 6378.137
+          },
+          "apparentDiscs": "spherical uniform-brightness discs; radius = asin(bodyRadius / distance)",
+          "ephemeris": {
+            "frameFromMetadata": "MOON_ME_DE440_ME421",
+            "aberrationCorrectionFromMetadata": "LT+S",
+            "kernelSha256FromMetadata": {
+              "naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+              "pck00011.tpc": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1",
+              "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+              "moon_pa_de440_200625.bpc": "60cd55aa401ea2ea97360636f567554bfe4e37bb829f901b4460a455dfaf783f",
+              "moon_de440_250416.tf": "a47c71e9c9f33796bdafb2c9d69a7ee447b6016ecad80f71cd6f3e479f9cf768"
+            },
+            "kernelHashStatus": "provided-unverified",
+            "verification": "input declarations, not independently verified by this report",
+            "interpolation": "linear stored direction/distance interpolation; direction renormalised",
+            "observer": "surface observer subtracted from Moon-centred table; no site-specific SPICE recomputation"
+          },
+          "earthAccess": "Earth-centre clearance against local horizon and selected mask; DSN geometry is separate",
+          "eclipse": "analytic circular-disc overlap multiplied by terrain-visible Sun fraction",
+          "scope": "configuration-specific screening; not mission certification"
+        },
+        "provenance": {
+          "ephemeris": {
+            "start": 1704067200000,
+            "stepSeconds": 3600,
+            "kernels": [
+              "naif0012.tls",
+              "pck00011.tpc",
+              "de440s.bsp",
+              "moon_pa_de440_200625.bpc",
+              "moon_de440_250416.tf"
+            ]
+          },
+          "terrain": [
+            {
+              "id": "connecting-ridge",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 20,
+                  "size": 512
+                }
+              ]
+            },
+            {
+              "id": "polar",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 296.875,
+                  "size": 2048
+                },
+                {
+                  "pixelM": 80,
+                  "size": 4096
+                }
+              ]
+            }
+          ],
+          "global": {
+            "width": 5760,
+            "height": 2880
+          }
+        },
+        "runtimeTerrainIdentity": {
+          "schema": "lunar-runtime-height-source-1",
+          "status": "computed",
+          "sha256": "fd3e8b598ce35eb818e4da1389875bea032269e9f8b0d4fa0922e21a878a706c",
+          "reason": null,
+          "verification": "Copied report declaration; not rehashed during export"
+        },
+        "missingFields": [],
+        "limits": [
+          "Missing values remain unknown; this summary does not validate report declarations",
+          "No original terrain bytes, ephemeris bytes or kernels are embedded",
+          "Matching runtime fingerprints alone do not establish equivalent studies",
+          "Terrain source frame, coverage and uncertainty require separate source evidence"
+        ]
+      },
+      "powerSummary": {
+        "generatedKWh": 2371.331961488122,
+        "unmetKWh": 44.084503498351296,
+        "finalKWh": 100,
+        "minSoc": 0
+      },
+      "diagnostic": {
+        "schema": "lunar-recharge-episodes-1",
+        "capacityKWh": 100,
+        "stepHours": 0.08333333333333333,
+        "fullToleranceKWh": 1e-8,
+        "totalUnmetKWh": 44.084503498351296,
+        "timing": "Sampled SOC boundaries; episode ends at first recorded full boundary, not an interpolated recharge instant",
+        "limits": "Finite clamped trace only; deficit excludes unserved energy beyond empty. No capacity recommendation, continuous-duration guarantee, annual coverage or formal EESD.",
+        "status": "computed",
+        "episodes": [
+          {
+            "startStateIndex": 0,
+            "endStateIndex": 2519,
+            "startOffsetHours": 0,
+            "endOffsetHours": 209.91666666666666,
+            "observedSpanHours": 209.91666666666666,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 0,
+            "maxObservedDeficitKWh": 100,
+            "unmetKWh": 44.084503498351296,
+            "chargingIntervalCount": 576,
+            "partialRecoverySegmentCount": 3
+          },
+          {
+            "startStateIndex": 2909,
+            "endStateIndex": 3189,
+            "startOffsetHours": 242.41666666666666,
+            "endOffsetHours": 265.75,
+            "observedSpanHours": 23.333333333333332,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 84.50627100638535,
+            "maxObservedDeficitKWh": 15.493728993614653,
+            "unmetKWh": 0,
+            "chargingIntervalCount": 69,
+            "partialRecoverySegmentCount": 0
+          },
+          {
+            "startStateIndex": 7789,
+            "endStateIndex": 8610,
+            "startOffsetHours": 649.0833333333333,
+            "endOffsetHours": 717.5,
+            "observedSpanHours": 68.41666666666666,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 64.74876711775906,
+            "maxObservedDeficitKWh": 35.25123288224094,
+            "unmetKWh": 0,
+            "chargingIntervalCount": 349,
+            "partialRecoverySegmentCount": 0
+          }
+        ]
+      }
+    },
+    {
+      "window": "May14–Jun13 2027",
+      "stepMinutes": 10,
+      "report": {
+        "schema": "lunar-study-evidence-1",
+        "scope": "Copied evaluated-report declarations; not a replay bundle, independent validation or full compatibility verdict",
+        "reportSchema": "lunar-engineering-1",
+        "model": "1.7-preview",
+        "units": {
+          "time": "UTC Unix milliseconds (JavaScript Date convention); not SPICE ET/TDB",
+          "coordinates": "spherical latitude / east-positive longitude in degrees",
+          "facilityMast": "m above sampled terrain; stored facilities.inputs.mast",
+          "horizonRange": "km",
+          "horizonAzimuthStep": "degrees",
+          "settings": "original EngineeringSettings keys and units; not converted"
+        },
+        "study": {
+          "startMs": 1810252800000,
+          "timeGrid": {
+            "startMs": 1810252800000,
+            "endExclusiveMs": 1812844800000,
+            "lastSampleMs": 1812844200000,
+            "stepMs": 600000,
+            "intervalCount": 4320,
+            "sampling": "left-endpoint constant over each interval",
+            "batteryStateCount": 4321
+          }
+        },
+        "facilities": [
+          {
+            "inputs": {
+              "id": "hab",
+              "name": "Habitat",
+              "role": "habitat",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "fixed": true
+            },
+            "groundElevationM": null
+          },
+          {
+            "inputs": {
+              "id": "solar",
+              "name": "Solar",
+              "role": "power",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "areaM2": 20,
+              "fixed": false
+            },
+            "groundElevationM": null
+          }
+        ],
+        "groundElevationStatus": "Not recorded in this report; no terrain resampling performed during export",
+        "settings": {
+          "rfEnabled": false,
+          "requireDsn": false,
+          "footprintM": 100,
+          "frequencyGHz": 2.2,
+          "txPowerW": 5,
+          "txGainDbi": 20,
+          "rxGainDbi": 20,
+          "earthRxGainDbi": 55,
+          "noiseK": 300,
+          "rateKbps": 100,
+          "requiredEbN0Db": 10,
+          "implementationLossDb": 3,
+          "days": 30,
+          "stepMinutes": 10,
+          "loadKW": 1,
+          "efficiency": 0.25,
+          "derate": 0.8,
+          "batteryKWh": 100,
+          "initialSoc": 1,
+          "chargeEfficiency": 0.95,
+          "dischargeEfficiency": 0.95,
+          "reserveSoc": 0.2,
+          "maxLinkKm": 10,
+          "exclusionKm": 2,
+          "cableLossPerKm": 0.005,
+          "requireEarth": false,
+          "maxOutageHours": 24,
+          "maxSlopeDeg": 90,
+          "panelMode": "tracking",
+          "solarFlux": 1361
+        },
+        "criteria": {
+          "earthMaskDeg": 0
+        },
+        "horizon": {
+          "azimuthStepDeg": 0.5,
+          "maxRangeKm": 300
+        },
+        "modelAssumptions": {
+          "schema": "lunar-browser-model-assumptions-1",
+          "units": {
+            "skyDistance": "km",
+            "terrainHeight": "m",
+            "angles": "degrees",
+            "time": "UTC Unix milliseconds"
+          },
+          "coordinates": "spherical latitude; east-positive longitude; local east/north/up projection",
+          "bodyRadiiKm": {
+            "moonReference": 1737.4,
+            "sun": 695700,
+            "earth": 6378.137
+          },
+          "apparentDiscs": "spherical uniform-brightness discs; radius = asin(bodyRadius / distance)",
+          "ephemeris": {
+            "frameFromMetadata": "MOON_ME_DE440_ME421",
+            "aberrationCorrectionFromMetadata": "LT+S",
+            "kernelSha256FromMetadata": {
+              "naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+              "pck00011.tpc": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1",
+              "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+              "moon_pa_de440_200625.bpc": "60cd55aa401ea2ea97360636f567554bfe4e37bb829f901b4460a455dfaf783f",
+              "moon_de440_250416.tf": "a47c71e9c9f33796bdafb2c9d69a7ee447b6016ecad80f71cd6f3e479f9cf768"
+            },
+            "kernelHashStatus": "provided-unverified",
+            "verification": "input declarations, not independently verified by this report",
+            "interpolation": "linear stored direction/distance interpolation; direction renormalised",
+            "observer": "surface observer subtracted from Moon-centred table; no site-specific SPICE recomputation"
+          },
+          "earthAccess": "Earth-centre clearance against local horizon and selected mask; DSN geometry is separate",
+          "eclipse": "analytic circular-disc overlap multiplied by terrain-visible Sun fraction",
+          "scope": "configuration-specific screening; not mission certification"
+        },
+        "provenance": {
+          "ephemeris": {
+            "start": 1704067200000,
+            "stepSeconds": 3600,
+            "kernels": [
+              "naif0012.tls",
+              "pck00011.tpc",
+              "de440s.bsp",
+              "moon_pa_de440_200625.bpc",
+              "moon_de440_250416.tf"
+            ]
+          },
+          "terrain": [
+            {
+              "id": "connecting-ridge",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 20,
+                  "size": 512
+                }
+              ]
+            },
+            {
+              "id": "polar",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 296.875,
+                  "size": 2048
+                },
+                {
+                  "pixelM": 80,
+                  "size": 4096
+                }
+              ]
+            }
+          ],
+          "global": {
+            "width": 5760,
+            "height": 2880
+          }
+        },
+        "runtimeTerrainIdentity": {
+          "schema": "lunar-runtime-height-source-1",
+          "status": "computed",
+          "sha256": "fd3e8b598ce35eb818e4da1389875bea032269e9f8b0d4fa0922e21a878a706c",
+          "reason": null,
+          "verification": "Copied report declaration; not rehashed during export"
+        },
+        "missingFields": [],
+        "limits": [
+          "Missing values remain unknown; this summary does not validate report declarations",
+          "No original terrain bytes, ephemeris bytes or kernels are embedded",
+          "Matching runtime fingerprints alone do not establish equivalent studies",
+          "Terrain source frame, coverage and uncertainty require separate source evidence"
+        ]
+      },
+      "powerSummary": {
+        "generatedKWh": 2371.133885368733,
+        "unmetKWh": 44.125596100768284,
+        "finalKWh": 100,
+        "minSoc": 0
+      },
+      "diagnostic": {
+        "schema": "lunar-recharge-episodes-1",
+        "capacityKWh": 100,
+        "stepHours": 0.16666666666666666,
+        "fullToleranceKWh": 1e-8,
+        "totalUnmetKWh": 44.125596100768284,
+        "timing": "Sampled SOC boundaries; episode ends at first recorded full boundary, not an interpolated recharge instant",
+        "limits": "Finite clamped trace only; deficit excludes unserved energy beyond empty. No capacity recommendation, continuous-duration guarantee, annual coverage or formal EESD.",
+        "status": "computed",
+        "episodes": [
+          {
+            "startStateIndex": 0,
+            "endStateIndex": 1260,
+            "startOffsetHours": 0,
+            "endOffsetHours": 210,
+            "observedSpanHours": 210,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 0,
+            "maxObservedDeficitKWh": 100,
+            "unmetKWh": 44.125596100768284,
+            "chargingIntervalCount": 289,
+            "partialRecoverySegmentCount": 3
+          },
+          {
+            "startStateIndex": 1455,
+            "endStateIndex": 1595,
+            "startOffsetHours": 242.5,
+            "endOffsetHours": 265.8333333333333,
+            "observedSpanHours": 23.333333333333332,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 84.50834706368067,
+            "maxObservedDeficitKWh": 15.491652936319326,
+            "unmetKWh": 0,
+            "chargingIntervalCount": 35,
+            "partialRecoverySegmentCount": 0
+          },
+          {
+            "startStateIndex": 3895,
+            "endStateIndex": 4306,
+            "startOffsetHours": 649.1666666666666,
+            "endOffsetHours": 717.6666666666666,
+            "observedSpanHours": 68.5,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 64.74873368303955,
+            "maxObservedDeficitKWh": 35.251266316960454,
+            "unmetKWh": 0,
+            "chargingIntervalCount": 175,
+            "partialRecoverySegmentCount": 0
+          }
+        ]
+      }
+    },
+    {
+      "window": "May14–Jun13 2027",
+      "stepMinutes": 20,
+      "report": {
+        "schema": "lunar-study-evidence-1",
+        "scope": "Copied evaluated-report declarations; not a replay bundle, independent validation or full compatibility verdict",
+        "reportSchema": "lunar-engineering-1",
+        "model": "1.7-preview",
+        "units": {
+          "time": "UTC Unix milliseconds (JavaScript Date convention); not SPICE ET/TDB",
+          "coordinates": "spherical latitude / east-positive longitude in degrees",
+          "facilityMast": "m above sampled terrain; stored facilities.inputs.mast",
+          "horizonRange": "km",
+          "horizonAzimuthStep": "degrees",
+          "settings": "original EngineeringSettings keys and units; not converted"
+        },
+        "study": {
+          "startMs": 1810252800000,
+          "timeGrid": {
+            "startMs": 1810252800000,
+            "endExclusiveMs": 1812844800000,
+            "lastSampleMs": 1812843600000,
+            "stepMs": 1200000,
+            "intervalCount": 2160,
+            "sampling": "left-endpoint constant over each interval",
+            "batteryStateCount": 2161
+          }
+        },
+        "facilities": [
+          {
+            "inputs": {
+              "id": "hab",
+              "name": "Habitat",
+              "role": "habitat",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "fixed": true
+            },
+            "groundElevationM": null
+          },
+          {
+            "inputs": {
+              "id": "solar",
+              "name": "Solar",
+              "role": "power",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "areaM2": 20,
+              "fixed": false
+            },
+            "groundElevationM": null
+          }
+        ],
+        "groundElevationStatus": "Not recorded in this report; no terrain resampling performed during export",
+        "settings": {
+          "rfEnabled": false,
+          "requireDsn": false,
+          "footprintM": 100,
+          "frequencyGHz": 2.2,
+          "txPowerW": 5,
+          "txGainDbi": 20,
+          "rxGainDbi": 20,
+          "earthRxGainDbi": 55,
+          "noiseK": 300,
+          "rateKbps": 100,
+          "requiredEbN0Db": 10,
+          "implementationLossDb": 3,
+          "days": 30,
+          "stepMinutes": 20,
+          "loadKW": 1,
+          "efficiency": 0.25,
+          "derate": 0.8,
+          "batteryKWh": 100,
+          "initialSoc": 1,
+          "chargeEfficiency": 0.95,
+          "dischargeEfficiency": 0.95,
+          "reserveSoc": 0.2,
+          "maxLinkKm": 10,
+          "exclusionKm": 2,
+          "cableLossPerKm": 0.005,
+          "requireEarth": false,
+          "maxOutageHours": 24,
+          "maxSlopeDeg": 90,
+          "panelMode": "tracking",
+          "solarFlux": 1361
+        },
+        "criteria": {
+          "earthMaskDeg": 0
+        },
+        "horizon": {
+          "azimuthStepDeg": 0.5,
+          "maxRangeKm": 300
+        },
+        "modelAssumptions": {
+          "schema": "lunar-browser-model-assumptions-1",
+          "units": {
+            "skyDistance": "km",
+            "terrainHeight": "m",
+            "angles": "degrees",
+            "time": "UTC Unix milliseconds"
+          },
+          "coordinates": "spherical latitude; east-positive longitude; local east/north/up projection",
+          "bodyRadiiKm": {
+            "moonReference": 1737.4,
+            "sun": 695700,
+            "earth": 6378.137
+          },
+          "apparentDiscs": "spherical uniform-brightness discs; radius = asin(bodyRadius / distance)",
+          "ephemeris": {
+            "frameFromMetadata": "MOON_ME_DE440_ME421",
+            "aberrationCorrectionFromMetadata": "LT+S",
+            "kernelSha256FromMetadata": {
+              "naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+              "pck00011.tpc": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1",
+              "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+              "moon_pa_de440_200625.bpc": "60cd55aa401ea2ea97360636f567554bfe4e37bb829f901b4460a455dfaf783f",
+              "moon_de440_250416.tf": "a47c71e9c9f33796bdafb2c9d69a7ee447b6016ecad80f71cd6f3e479f9cf768"
+            },
+            "kernelHashStatus": "provided-unverified",
+            "verification": "input declarations, not independently verified by this report",
+            "interpolation": "linear stored direction/distance interpolation; direction renormalised",
+            "observer": "surface observer subtracted from Moon-centred table; no site-specific SPICE recomputation"
+          },
+          "earthAccess": "Earth-centre clearance against local horizon and selected mask; DSN geometry is separate",
+          "eclipse": "analytic circular-disc overlap multiplied by terrain-visible Sun fraction",
+          "scope": "configuration-specific screening; not mission certification"
+        },
+        "provenance": {
+          "ephemeris": {
+            "start": 1704067200000,
+            "stepSeconds": 3600,
+            "kernels": [
+              "naif0012.tls",
+              "pck00011.tpc",
+              "de440s.bsp",
+              "moon_pa_de440_200625.bpc",
+              "moon_de440_250416.tf"
+            ]
+          },
+          "terrain": [
+            {
+              "id": "connecting-ridge",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 20,
+                  "size": 512
+                }
+              ]
+            },
+            {
+              "id": "polar",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 296.875,
+                  "size": 2048
+                },
+                {
+                  "pixelM": 80,
+                  "size": 4096
+                }
+              ]
+            }
+          ],
+          "global": {
+            "width": 5760,
+            "height": 2880
+          }
+        },
+        "runtimeTerrainIdentity": {
+          "schema": "lunar-runtime-height-source-1",
+          "status": "computed",
+          "sha256": "fd3e8b598ce35eb818e4da1389875bea032269e9f8b0d4fa0922e21a878a706c",
+          "reason": null,
+          "verification": "Copied report declaration; not rehashed during export"
+        },
+        "missingFields": [],
+        "limits": [
+          "Missing values remain unknown; this summary does not validate report declarations",
+          "No original terrain bytes, ephemeris bytes or kernels are embedded",
+          "Matching runtime fingerprints alone do not establish equivalent studies",
+          "Terrain source frame, coverage and uncertainty require separate source evidence"
+        ]
+      },
+      "powerSummary": {
+        "generatedKWh": 2370.7387466139785,
+        "unmetKWh": 44.20653352060573,
+        "finalKWh": 100,
+        "minSoc": 0
+      },
+      "diagnostic": {
+        "schema": "lunar-recharge-episodes-1",
+        "capacityKWh": 100,
+        "stepHours": 0.3333333333333333,
+        "fullToleranceKWh": 1e-8,
+        "totalUnmetKWh": 44.20653352060573,
+        "timing": "Sampled SOC boundaries; episode ends at first recorded full boundary, not an interpolated recharge instant",
+        "limits": "Finite clamped trace only; deficit excludes unserved energy beyond empty. No capacity recommendation, continuous-duration guarantee, annual coverage or formal EESD.",
+        "status": "computed",
+        "episodes": [
+          {
+            "startStateIndex": 0,
+            "endStateIndex": 631,
+            "startOffsetHours": 0,
+            "endOffsetHours": 210.33333333333331,
+            "observedSpanHours": 210.33333333333331,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 0,
+            "maxObservedDeficitKWh": 100,
+            "unmetKWh": 44.20653352060573,
+            "chargingIntervalCount": 145,
+            "partialRecoverySegmentCount": 3
+          },
+          {
+            "startStateIndex": 728,
+            "endStateIndex": 798,
+            "startOffsetHours": 242.66666666666666,
+            "endOffsetHours": 266,
+            "observedSpanHours": 23.333333333333332,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 84.52077018124723,
+            "maxObservedDeficitKWh": 15.47922981875277,
+            "unmetKWh": 0,
+            "chargingIntervalCount": 18,
+            "partialRecoverySegmentCount": 0
+          },
+          {
+            "startStateIndex": 1948,
+            "endStateIndex": 2153,
+            "startOffsetHours": 649.3333333333333,
+            "endOffsetHours": 717.6666666666666,
+            "observedSpanHours": 68.33333333333333,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 64.75012977692428,
+            "maxObservedDeficitKWh": 35.24987022307572,
+            "unmetKWh": 0,
+            "chargingIntervalCount": 87,
+            "partialRecoverySegmentCount": 0
+          }
+        ]
+      }
+    },
+    {
+      "window": "May14–Jun13 2027",
+      "stepMinutes": 60,
+      "report": {
+        "schema": "lunar-study-evidence-1",
+        "scope": "Copied evaluated-report declarations; not a replay bundle, independent validation or full compatibility verdict",
+        "reportSchema": "lunar-engineering-1",
+        "model": "1.7-preview",
+        "units": {
+          "time": "UTC Unix milliseconds (JavaScript Date convention); not SPICE ET/TDB",
+          "coordinates": "spherical latitude / east-positive longitude in degrees",
+          "facilityMast": "m above sampled terrain; stored facilities.inputs.mast",
+          "horizonRange": "km",
+          "horizonAzimuthStep": "degrees",
+          "settings": "original EngineeringSettings keys and units; not converted"
+        },
+        "study": {
+          "startMs": 1810252800000,
+          "timeGrid": {
+            "startMs": 1810252800000,
+            "endExclusiveMs": 1812844800000,
+            "lastSampleMs": 1812841200000,
+            "stepMs": 3600000,
+            "intervalCount": 720,
+            "sampling": "left-endpoint constant over each interval",
+            "batteryStateCount": 721
+          }
+        },
+        "facilities": [
+          {
+            "inputs": {
+              "id": "hab",
+              "name": "Habitat",
+              "role": "habitat",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "fixed": true
+            },
+            "groundElevationM": null
+          },
+          {
+            "inputs": {
+              "id": "solar",
+              "name": "Solar",
+              "role": "power",
+              "lat": -89.4399,
+              "lon": 222.8524,
+              "mast": 2,
+              "areaM2": 20,
+              "fixed": false
+            },
+            "groundElevationM": null
+          }
+        ],
+        "groundElevationStatus": "Not recorded in this report; no terrain resampling performed during export",
+        "settings": {
+          "rfEnabled": false,
+          "requireDsn": false,
+          "footprintM": 100,
+          "frequencyGHz": 2.2,
+          "txPowerW": 5,
+          "txGainDbi": 20,
+          "rxGainDbi": 20,
+          "earthRxGainDbi": 55,
+          "noiseK": 300,
+          "rateKbps": 100,
+          "requiredEbN0Db": 10,
+          "implementationLossDb": 3,
+          "days": 30,
+          "stepMinutes": 60,
+          "loadKW": 1,
+          "efficiency": 0.25,
+          "derate": 0.8,
+          "batteryKWh": 100,
+          "initialSoc": 1,
+          "chargeEfficiency": 0.95,
+          "dischargeEfficiency": 0.95,
+          "reserveSoc": 0.2,
+          "maxLinkKm": 10,
+          "exclusionKm": 2,
+          "cableLossPerKm": 0.005,
+          "requireEarth": false,
+          "maxOutageHours": 24,
+          "maxSlopeDeg": 90,
+          "panelMode": "tracking",
+          "solarFlux": 1361
+        },
+        "criteria": {
+          "earthMaskDeg": 0
+        },
+        "horizon": {
+          "azimuthStepDeg": 0.5,
+          "maxRangeKm": 300
+        },
+        "modelAssumptions": {
+          "schema": "lunar-browser-model-assumptions-1",
+          "units": {
+            "skyDistance": "km",
+            "terrainHeight": "m",
+            "angles": "degrees",
+            "time": "UTC Unix milliseconds"
+          },
+          "coordinates": "spherical latitude; east-positive longitude; local east/north/up projection",
+          "bodyRadiiKm": {
+            "moonReference": 1737.4,
+            "sun": 695700,
+            "earth": 6378.137
+          },
+          "apparentDiscs": "spherical uniform-brightness discs; radius = asin(bodyRadius / distance)",
+          "ephemeris": {
+            "frameFromMetadata": "MOON_ME_DE440_ME421",
+            "aberrationCorrectionFromMetadata": "LT+S",
+            "kernelSha256FromMetadata": {
+              "naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+              "pck00011.tpc": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1",
+              "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+              "moon_pa_de440_200625.bpc": "60cd55aa401ea2ea97360636f567554bfe4e37bb829f901b4460a455dfaf783f",
+              "moon_de440_250416.tf": "a47c71e9c9f33796bdafb2c9d69a7ee447b6016ecad80f71cd6f3e479f9cf768"
+            },
+            "kernelHashStatus": "provided-unverified",
+            "verification": "input declarations, not independently verified by this report",
+            "interpolation": "linear stored direction/distance interpolation; direction renormalised",
+            "observer": "surface observer subtracted from Moon-centred table; no site-specific SPICE recomputation"
+          },
+          "earthAccess": "Earth-centre clearance against local horizon and selected mask; DSN geometry is separate",
+          "eclipse": "analytic circular-disc overlap multiplied by terrain-visible Sun fraction",
+          "scope": "configuration-specific screening; not mission certification"
+        },
+        "provenance": {
+          "ephemeris": {
+            "start": 1704067200000,
+            "stepSeconds": 3600,
+            "kernels": [
+              "naif0012.tls",
+              "pck00011.tpc",
+              "de440s.bsp",
+              "moon_pa_de440_200625.bpc",
+              "moon_de440_250416.tf"
+            ]
+          },
+          "terrain": [
+            {
+              "id": "connecting-ridge",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 20,
+                  "size": 512
+                }
+              ]
+            },
+            {
+              "id": "polar",
+              "radiusM": 1737400,
+              "levels": [
+                {
+                  "pixelM": 296.875,
+                  "size": 2048
+                },
+                {
+                  "pixelM": 80,
+                  "size": 4096
+                }
+              ]
+            }
+          ],
+          "global": {
+            "width": 5760,
+            "height": 2880
+          }
+        },
+        "runtimeTerrainIdentity": {
+          "schema": "lunar-runtime-height-source-1",
+          "status": "computed",
+          "sha256": "fd3e8b598ce35eb818e4da1389875bea032269e9f8b0d4fa0922e21a878a706c",
+          "reason": null,
+          "verification": "Copied report declaration; not rehashed during export"
+        },
+        "missingFields": [],
+        "limits": [
+          "Missing values remain unknown; this summary does not validate report declarations",
+          "No original terrain bytes, ephemeris bytes or kernels are embedded",
+          "Matching runtime fingerprints alone do not establish equivalent studies",
+          "Terrain source frame, coverage and uncertainty require separate source evidence"
+        ]
+      },
+      "powerSummary": {
+        "generatedKWh": 2369.2028506387205,
+        "unmetKWh": 44.53013111052964,
+        "finalKWh": 100,
+        "minSoc": 0
+      },
+      "diagnostic": {
+        "schema": "lunar-recharge-episodes-1",
+        "capacityKWh": 100,
+        "stepHours": 1,
+        "fullToleranceKWh": 1e-8,
+        "totalUnmetKWh": 44.53013111052964,
+        "timing": "Sampled SOC boundaries; episode ends at first recorded full boundary, not an interpolated recharge instant",
+        "limits": "Finite clamped trace only; deficit excludes unserved energy beyond empty. No capacity recommendation, continuous-duration guarantee, annual coverage or formal EESD.",
+        "status": "computed",
+        "episodes": [
+          {
+            "startStateIndex": 0,
+            "endStateIndex": 211,
+            "startOffsetHours": 0,
+            "endOffsetHours": 211,
+            "observedSpanHours": 211,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 0,
+            "maxObservedDeficitKWh": 100,
+            "unmetKWh": 44.53013111052964,
+            "chargingIntervalCount": 48,
+            "partialRecoverySegmentCount": 3
+          },
+          {
+            "startStateIndex": 243,
+            "endStateIndex": 267,
+            "startOffsetHours": 243,
+            "endOffsetHours": 267,
+            "observedSpanHours": 24,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 84.5182031267008,
+            "maxObservedDeficitKWh": 15.481796873299203,
+            "unmetKWh": 0,
+            "chargingIntervalCount": 7,
+            "partialRecoverySegmentCount": 0
+          },
+          {
+            "startStateIndex": 650,
+            "endStateIndex": 718,
+            "startOffsetHours": 650,
+            "endOffsetHours": 718,
+            "observedSpanHours": 68,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 64.74008783869445,
+            "maxObservedDeficitKWh": 35.25991216130555,
+            "unmetKWh": 0,
+            "chargingIntervalCount": 29,
+            "partialRecoverySegmentCount": 0
+          }
+        ]
+      }
+    }
+  ],
+  "analyticalExamples": [
+    {
+      "generationKW": [
+        0,
+        1.5,
+        0,
+        2.5
+      ],
+      "loadKW": 1,
+      "stepHours": 1,
+      "capacityKWh": 2,
+      "power": {
+        "socKWh": [
+          2,
+          1,
+          1.5,
+          0.5,
+          2
+        ],
+        "unmetKW": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "initialKWh": 2,
+        "finalKWh": 2,
+        "minSoc": 0.25,
+        "generatedKWh": 4,
+        "loadKWh": 4,
+        "unmetKWh": 0,
+        "curtailedKWh": 0,
+        "chargeLossKWh": 0,
+        "dischargeLossKWh": 0,
+        "longestShortfallHours": 0
+      },
+      "diagnostic": {
+        "schema": "lunar-recharge-episodes-1",
+        "capacityKWh": 2,
+        "stepHours": 1,
+        "fullToleranceKWh": 1e-8,
+        "totalUnmetKWh": 0,
+        "timing": "Sampled SOC boundaries; episode ends at first recorded full boundary, not an interpolated recharge instant",
+        "limits": "Finite clamped trace only; deficit excludes unserved energy beyond empty. No capacity recommendation, continuous-duration guarantee, annual coverage or formal EESD.",
+        "status": "computed",
+        "episodes": [
+          {
+            "startStateIndex": 0,
+            "endStateIndex": 4,
+            "startOffsetHours": 0,
+            "endOffsetHours": 4,
+            "observedSpanHours": 4,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 0.5,
+            "maxObservedDeficitKWh": 1.5,
+            "unmetKWh": 0,
+            "chargingIntervalCount": 2,
+            "partialRecoverySegmentCount": 1
+          }
+        ]
+      }
+    },
+    {
+      "generationKW": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "loadKW": 1,
+      "stepHours": 1,
+      "capacityKWh": 2,
+      "power": {
+        "socKWh": [
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "unmetKW": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "initialKWh": 2,
+        "finalKWh": 2,
+        "minSoc": 0.5,
+        "generatedKWh": 4,
+        "loadKWh": 4,
+        "unmetKWh": 0,
+        "curtailedKWh": 0,
+        "chargeLossKWh": 0,
+        "dischargeLossKWh": 0,
+        "longestShortfallHours": 0
+      },
+      "diagnostic": {
+        "schema": "lunar-recharge-episodes-1",
+        "capacityKWh": 2,
+        "stepHours": 1,
+        "fullToleranceKWh": 1e-8,
+        "totalUnmetKWh": 0,
+        "timing": "Sampled SOC boundaries; episode ends at first recorded full boundary, not an interpolated recharge instant",
+        "limits": "Finite clamped trace only; deficit excludes unserved energy beyond empty. No capacity recommendation, continuous-duration guarantee, annual coverage or formal EESD.",
+        "status": "computed",
+        "episodes": [
+          {
+            "startStateIndex": 0,
+            "endStateIndex": 2,
+            "startOffsetHours": 0,
+            "endOffsetHours": 2,
+            "observedSpanHours": 2,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 1,
+            "maxObservedDeficitKWh": 1,
+            "unmetKWh": 0,
+            "chargingIntervalCount": 1,
+            "partialRecoverySegmentCount": 0
+          },
+          {
+            "startStateIndex": 2,
+            "endStateIndex": 4,
+            "startOffsetHours": 2,
+            "endOffsetHours": 4,
+            "observedSpanHours": 2,
+            "leftCensored": false,
+            "rightCensored": false,
+            "minimumStoredKWh": 1,
+            "maxObservedDeficitKWh": 1,
+            "unmetKWh": 0,
+            "chargingIntervalCount": 1,
+            "partialRecoverySegmentCount": 0
+          }
+        ]
+      }
+    }
+  ],
+  "limits": [
+    "Read-only diagnostic of saved clamped finite-window traces, not formalEESD or sizing",
+    "No interpolation of recharge times or correction for unobserved events",
+    "Exact power replay checks software consistency, not independent physical validation",
+    "Existing terrain/frame/holdout/projection gaps remain"
+  ]
+}

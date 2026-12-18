@@ -1,0 +1,5 @@
+.height-inspector p, .height-inspector code, .height-inspector li { overflow-wrap: anywhere; }
+.height-inspector .v1-table { font-size: 12px; table-layout: fixed; }
+.height-inspector .v1-table th, .height-inspector .v1-table td { overflow-wrap: anywhere; }
+.height-inspector .v1-table th:first-child { width: 44%; }
+.height-inspector select { max-width: 100%; }

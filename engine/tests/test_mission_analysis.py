@@ -108,6 +108,11 @@ def test_real_georeferenced_tif_pipeline_with_synthetic_heights(tmp_path):
     assert result['terrain_tile']['regional_levels']
     assert site['metrics']['valid']
     assert site['study']['independent_validation']=='NOT PERFORMED'
+    assumptions=site['study']['modelAssumptions']
+    assert assumptions['ephemeris']['source']=='injected-vector-provider'
+    assert assumptions['ephemeris']['frame'] is None
+    assert assumptions['ephemeris']['kernelSha256'] is None
+    assert site['study']['terrainInputIdentity']['status']=='computed'
 
 def test_horizons_comparison_math_and_wrap():
     from scripts.compare_jpl_horizons import compare
@@ -128,3 +133,34 @@ def test_short_solar_window_between_same_state_output_epochs_is_found():
     assert [e['event'] for e in events]==['rise','set']
     assert 0<result['metrics']['sun_fraction']<.02
     assert all(e['bracket_minutes']<=1 for e in events)
+
+@pytest.mark.parametrize('step_hours', [5., 3.5])
+def test_mean_disc_weights_short_final_interval(step_hours):
+    """A 20 h rise leaves exactly 4 h lit under left-endpoint sampling.
+
+    With 5 h outputs the final interval has length 4 h, not 5 h.
+    With 3.5 h outputs only the 21--24 h interval is lit (3 h).
+    The endpoint itself has no duration. Event-refined availability is separate.
+    """
+    req=Request(-89,20,days=1,step_hours=step_hours)
+    result=calculate_series(req,flat_horizon(),0,
+                            bodies(req,lambda h:30 if h>=20 else -30))
+    expected=(4 if step_hours==5 else 3)/24
+    assert result['metrics']['sun_mean_visible_disk_fraction']==pytest.approx(expected)
+    assert result['end_utc']=='2026-11-15T00:00:00Z'
+
+
+def test_mean_disc_regular_cadence_preserves_left_endpoint_convention():
+    req=Request(-89,20,days=1,step_hours=3)
+    result=calculate_series(req,flat_horizon(),0,
+                            bodies(req,lambda h:30 if h>=12 else -30))
+    assert result['metrics']['sun_mean_visible_disk_fraction']==pytest.approx(.5)
+
+
+def test_mean_disc_does_not_invent_subcadence_light():
+    req=Request(-89,20,days=1,step_hours=3,event_scan_minutes=5)
+    result=calculate_series(req,flat_horizon(),0,
+        bodies(req,lambda h:2*max(0,1-abs(h-1.5)/.125)-1))
+    # Refined binary availability detects the pulse; the coarse mean does not.
+    assert result['metrics']['sun_fraction']>0
+    assert result['metrics']['sun_mean_visible_disk_fraction']==0

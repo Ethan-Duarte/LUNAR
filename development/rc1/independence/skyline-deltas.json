@@ -1,0 +1,266 @@
+{
+  "before_sha256": "e2d948f059b95259b125f9b78a42e4c5234355212a19789d2bbd9d9844fd473c",
+  "after_sha256": "e4ae8b2d95669559318b449558fecbfec1f690c52061da20f97ab37fb9176134",
+  "generator_sha256": "02846e561af861a1a1ba2347f40912b3c411d1e280b32bb733e07e4f4d7b21c0",
+  "scope": "Differences after rounding angles to 1e-7 degrees and ranges to 1 mm. Same grid and sampling model.",
+  "rows": [
+    {
+      "case": "polar-ridge",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "polar-shackleton",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "polar-malapert",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "polar-nobile",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "polar-haworth",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "polar-edge",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "apollo17",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 24,
+      "max_abs_angle_deg": 0.0009711,
+      "rms_angle_deg": 7.1878e-05,
+      "peak_azimuth_deg": 238.5,
+      "ranges_changed": 1,
+      "max_abs_range_change_m": 75.671
+    },
+    {
+      "case": "apollo15",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 11,
+      "max_abs_angle_deg": 0.0007144,
+      "rms_angle_deg": 5.014e-05,
+      "peak_azimuth_deg": 68.5,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "im1",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 12,
+      "max_abs_angle_deg": 0.0006737,
+      "rms_angle_deg": 3.5078e-05,
+      "peak_azimuth_deg": 30.0,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "cy3",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 35,
+      "max_abs_angle_deg": 0.0008136,
+      "rms_angle_deg": 8.1283e-05,
+      "peak_azimuth_deg": 252.0,
+      "ranges_changed": 1,
+      "max_abs_range_change_m": 73.291
+    },
+    {
+      "case": "apollo11-offset",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "global-only",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "crest-centre",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "shackleton-rim",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "gerlache",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 1,
+      "max_abs_angle_deg": 2.14e-05,
+      "rms_angle_deg": 7.98e-07,
+      "peak_azimuth_deg": 5.0,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "malapert",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "crest-detail",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0,
+      "before": {
+        "lit_hours": 96633,
+        "longest_dark_hours": 112
+      },
+      "after": {
+        "lit_hours": 96633,
+        "longest_dark_hours": 112
+      }
+    },
+    {
+      "case": "im2",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "lcross",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "griffin",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "im1-detail",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0
+    },
+    {
+      "case": "crest-regional",
+      "ground_change_m": 0.0,
+      "bearings": 720,
+      "angles_changed": 0,
+      "max_abs_angle_deg": 0.0,
+      "rms_angle_deg": 0.0,
+      "peak_azimuth_deg": null,
+      "ranges_changed": 0,
+      "max_abs_range_change_m": 0.0,
+      "before": {
+        "lit_hours": 96114,
+        "longest_dark_hours": 222
+      },
+      "after": {
+        "lit_hours": 96114,
+        "longest_dark_hours": 222
+      }
+    }
+  ]
+}

@@ -1,9 +1,10 @@
+import {readAsset} from '../lib/assets'
 /** LUNAR global raster reader. Grid metadata: north-first, -180-degree first edge,
  * pixel-centre sampling. NASA LOLA inputs remain credited in the manifest. */
 import {decodePng,decodeHeights} from './terrain'
 export interface GlobalDem {width:number;height:number;h:Float32Array}
 export async function loadGlobalDem(root:string):Promise<GlobalDem>{
- const metadata=await (await fetch(root+'globe/globe.json')).json()
+ const metadata=await (await readAsset(root+'globe/globe.json')).json()
  if(!metadata.dem?.file)throw Error('Global elevation file is not specified')
  const image=await decodePng(root+'globe/'+metadata.dem.file)
  return {width:image.width,height:image.height,h:decodeHeights(image.data,image.width*image.height)}

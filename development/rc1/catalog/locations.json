@@ -1,0 +1,289 @@
+{
+  "raw_sha256": {
+    "table.html": "586aef752114a651b5a056299fdf2d850b6dfbb418580f49b6c099dfe70e705f",
+    "4987.html": "9fa3f632101acde58eedd0a7e947a833aa2ea2c735c99d93ef2e6822357df40a",
+    "4321.html": "7d17c53e489fc0aba2332ef2ce6c60cfe89786ad0831f60b4650394e0a7e6e4a",
+    "4159.html": "d3ae4995dc572a8d87e842f54072fd9f8012e760e3b1dd4db6a708d3cba106ea",
+    "5381.html": "d05eb31badb181b95a00a9f2311926f2b4bde64d903ce60ec4ff44f01e72b691",
+    "3982.html": "9af4d1ffdef703716a046556f8f29dc59104a37de90444ff81d8fb1c38e7bb24"
+  },
+  "positions": {
+    "Luna 9": {
+      "event": "Soft Landing",
+      "date_utc": "1966-02-03",
+      "lat": 7.13,
+      "lon": -64.37,
+      "note": "f"
+    },
+    "Surveyor 1": {
+      "event": "Soft Landing",
+      "date_utc": "1966-06-02",
+      "lat": -2.4745,
+      "lon": -43.3398,
+      "note": "d"
+    },
+    "Luna 13": {
+      "event": "Soft Landing",
+      "date_utc": "1966-12-24",
+      "lat": 18.87,
+      "lon": -62.05,
+      "note": "c"
+    },
+    "Surveyor 3": {
+      "event": "Soft Landing",
+      "date_utc": "1967-04-20",
+      "lat": -3.0162,
+      "lon": -23.418,
+      "note": "d"
+    },
+    "Surveyor 5": {
+      "event": "Soft Landing",
+      "date_utc": "1967-09-11",
+      "lat": 1.4551,
+      "lon": 23.1943,
+      "note": "d"
+    },
+    "Surveyor 6": {
+      "event": "Soft Landing",
+      "date_utc": "1967-11-10",
+      "lat": 0.4742,
+      "lon": -1.4275,
+      "note": "d"
+    },
+    "Surveyor 7": {
+      "event": "Soft Landing",
+      "date_utc": "1968-01-10",
+      "lat": -40.9812,
+      "lon": -11.5127,
+      "note": "d"
+    },
+    "Apollo 11 LM descent stage": {
+      "event": "Crewed Landing",
+      "date_utc": "1969-07-20",
+      "lat": 0.67416,
+      "lon": 23.47314,
+      "note": "d"
+    },
+    "Apollo 12 LM descent stage": {
+      "event": "Crewed Landing",
+      "date_utc": "1969-11-19",
+      "lat": -3.0128,
+      "lon": -23.4219,
+      "note": "d"
+    },
+    "Luna 16": {
+      "event": "Soft Landing",
+      "date_utc": "1970-09-20",
+      "lat": -0.5137,
+      "lon": 56.3638,
+      "note": "d"
+    },
+    "Luna 17": {
+      "event": "Soft Landing",
+      "date_utc": "1970-11-17",
+      "lat": 38.23764,
+      "lon": -35.00163,
+      "note": "d"
+    },
+    "Lunokhod 1": {
+      "event": "Rover",
+      "date_utc": "1970-11-17",
+      "lat": 38.315,
+      "lon": -35.0081,
+      "note": "d"
+    },
+    "Apollo 14 LM descent stage": {
+      "event": "Crewed Landing",
+      "date_utc": "1971-02-05",
+      "lat": -3.64589,
+      "lon": -17.47194,
+      "note": "d"
+    },
+    "Apollo 15 LM descent stage": {
+      "event": "Crewed Landing",
+      "date_utc": "1971-07-30",
+      "lat": 26.13239,
+      "lon": 3.6333,
+      "note": "d"
+    },
+    "Luna 20": {
+      "event": "Soft Landing",
+      "date_utc": "1972-02-21",
+      "lat": 3.7863,
+      "lon": 56.6242,
+      "note": "d"
+    },
+    "Apollo 16 LM descent stage": {
+      "event": "Crewed Landing",
+      "date_utc": "1972-04-21",
+      "lat": -8.9734,
+      "lon": 15.5011,
+      "note": "d"
+    },
+    "Apollo 17 LM descent stage": {
+      "event": "Crewed Landing",
+      "date_utc": "1972-12-11",
+      "lat": 20.1911,
+      "lon": 30.7723,
+      "note": "d"
+    },
+    "Luna 21": {
+      "event": "Soft Landing",
+      "date_utc": "1973-01-15",
+      "lat": 25.9994,
+      "lon": 30.4076,
+      "note": "d"
+    },
+    "Lunokhod 2": {
+      "event": "Rover",
+      "date_utc": "1973-01-15",
+      "lat": 25.8323,
+      "lon": 30.9222,
+      "note": "d"
+    },
+    "Luna 23": {
+      "event": "Soft Landing",
+      "date_utc": "1974-11-06",
+      "lat": 12.6667,
+      "lon": 62.1511,
+      "note": "d"
+    },
+    "Luna 24": {
+      "event": "Soft Landing",
+      "date_utc": "1976-08-18",
+      "lat": 12.7142,
+      "lon": 62.2129,
+      "note": "d"
+    },
+    "LCROSS Centaur": {
+      "event": "Impact",
+      "date_utc": "2009-10-09",
+      "lat": -84.6796,
+      "lon": -48.7093,
+      "note": "y"
+    },
+    "Chang'e 3": {
+      "event": "Soft Landing",
+      "date_utc": "2013-12-14",
+      "lat": 44.1214,
+      "lon": -19.5117,
+      "note": "d"
+    },
+    "Chang'e 4": {
+      "event": "Soft Landing",
+      "date_utc": "2019-01-03",
+      "lat": -45.4561,
+      "lon": 177.5885,
+      "note": "d"
+    },
+    "Beresheet": {
+      "event": "Impact",
+      "date_utc": "2019-04-11",
+      "lat": 32.5956,
+      "lon": 19.3496,
+      "note": "d"
+    },
+    "Vikram": {
+      "event": "Impact",
+      "date_utc": "2019-09-06",
+      "lat": -70.881,
+      "lon": 22.784,
+      "note": "d"
+    },
+    "Chang'e 5": {
+      "event": "Soft Landing",
+      "date_utc": "2020-12-01",
+      "lat": 43.0576,
+      "lon": -51.9161,
+      "note": "d"
+    },
+    "Hakuto-R Mission 1": {
+      "event": "Impact",
+      "date_utc": "2023-04-25",
+      "lat": 47.581,
+      "lon": 44.094,
+      "note": "d"
+    },
+    "Luna 25": {
+      "event": "Impact",
+      "date_utc": "2023-08-19",
+      "lat": -57.865,
+      "lon": 61.36,
+      "note": "d"
+    },
+    "Chandrayaan 3": {
+      "event": "Lander",
+      "date_utc": "2023-08-23",
+      "lat": -69.3741,
+      "lon": 32.32,
+      "note": "d"
+    },
+    "SLIM": {
+      "event": "Lander",
+      "date_utc": "2024-01-19",
+      "lat": -13.316,
+      "lon": 25.251,
+      "note": "d"
+    },
+    "Odysseus (IM-1)": {
+      "event": "Lander",
+      "date_utc": "2024-02-22",
+      "lat": -80.13,
+      "lon": 1.44,
+      "note": "d"
+    },
+    "Chang'e 6": {
+      "event": "Lander",
+      "date_utc": "2024-06-01",
+      "lat": -41.6385,
+      "lon": -153.9852,
+      "note": "d"
+    },
+    "Blue Ghost 1": {
+      "event": "Lander",
+      "date_utc": "2025-03-02",
+      "lat": 18.562,
+      "lon": 61.81,
+      "note": "d"
+    },
+    "Intuitive Machines 2": {
+      "event": "Lander",
+      "date_utc": "2025-03-06",
+      "lat": -84.7906,
+      "lon": 29.1957,
+      "note": "d"
+    },
+    "Hakuto-R Mission 2": {
+      "event": "Impact",
+      "date_utc": "2025-06-05",
+      "lat": 60.4445,
+      "lon": -4.588,
+      "note": "d"
+    },
+    "4987": {
+      "feature": "Reiner Gamma",
+      "lat": 7.39,
+      "lon": -58.96
+    },
+    "4321": {
+      "feature": "Nobile",
+      "lat": -85.28,
+      "lon": 53.27
+    },
+    "4159": {
+      "feature": "Nassau",
+      "lat": -24.91,
+      "lon": 177.34
+    },
+    "5381": {
+      "feature": "Schrödinger",
+      "lat": -74.73,
+      "lon": 132.93
+    },
+    "3982": {
+      "feature": "Mons Gruithuisen Gamma",
+      "lat": 36.56,
+      "lon": -40.72
+    }
+  }
+}

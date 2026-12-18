@@ -7,7 +7,7 @@ import {skyAt,ephemEndMs,type Ephem,type Sky} from '../lib/ephem'
 import {computeHorizon,discVisibleFraction,horizonAt,type Horizon} from '../lib/horizon'
 import {sourceHeight,slopeAt,terrainTier,type HeightSource,type Terrain} from '../lib/terrain'
 import type {GlobalDem} from '../lib/globalDem'
-import {computeSeries,summarise,eclipseFactor,isSunlit,hasComm,type Series,type Summary,type NextChange} from '../lib/windows'
+import {computeSeries,summariseObservation,eclipseFactor,isSunlit,hasComm,type Series,type ObservationSummary,type NextChange} from '../lib/windows'
 export const DAY=86400000,WINDOW_DAYS=60
 export type Tier='crest'|'patch'|'fine'|'coarse'|'global'|'none'
 export interface SiteAnalysis {
@@ -21,12 +21,13 @@ export interface SiteAnalysis {
   tier: Tier
   horizon: Horizon
   series: Series
-  summary: Summary
+  summary: ObservationSummary
 
   sky: Sky
   sunFrac: number
   eclipse: number
   earthClear: number
+  earthFrac: number
   sunNext: NextChange
   commNext: NextChange
 }
@@ -53,10 +54,11 @@ export function useSiteAnalysis(pin:Pin|null,ephemeris:Ephem|null,terrain:Terrai
   const end=start+WINDOW_DAYS*DAY,step=1200000
   return {series:computeSeries(ephemeris,fixed.horizon,fixed.hM,start,end,step),ahead:computeSeries(ephemeris,fixed.horizon,fixed.hM,end+step,Math.min(start+2*WINDOW_DAYS*DAY,ephemEndMs(ephemeris)),step)}
  },[fixed,ephemeris,start])
- const summary=useMemo(()=>windows?summarise(windows.series,criteria):null,[windows,criteria])
+ const summary=useMemo(()=>windows?summariseObservation(windows.series,criteria):null,[windows,criteria])
  if(!pin||!ephemeris||!fixed||!windows||!summary)return null
  const sky=skyAt(ephemeris,time,pin.lat,pin.lon,fixed.hM+observer),eclipse=eclipseFactor(sky),sunFrac=discVisibleFraction(fixed.horizon,sky.sun.az,sky.sun.el,sky.sun.radius)*eclipse,earthClear=sky.earth.el-horizonAt(fixed.horizon,sky.earth.az)
- return {pin,ephem:ephemeris,...fixed,series:windows.series,summary,sky,eclipse,sunFrac,earthClear,
+ const earthFrac=discVisibleFraction(fixed.horizon,sky.earth.az,sky.earth.el,sky.earth.radius)
+ return {pin,ephem:ephemeris,...fixed,series:windows.series,summary,sky,eclipse,sunFrac,earthClear,earthFrac,
   sunNext:changeAhead(windows.series,windows.ahead,time,sunFrac>=criteria.minSunFrac,(s,i)=>isSunlit(s,i,criteria)),
   commNext:changeAhead(windows.series,windows.ahead,time,earthClear>=criteria.earthMaskDeg,(s,i)=>hasComm(s,i,criteria))}
 }

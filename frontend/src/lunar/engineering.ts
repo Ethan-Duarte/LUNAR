@@ -1,7 +1,10 @@
+import type {IlluminationMetrics} from './illuminationMetrics';
+import type {SkylineEvidence} from './skylineEvidence';
 // Original LUNAR preliminary engineering model. Explicit ideal shared electrical bus; not flight design.
 import { radioBudget, type RadioAssumptions } from "./radio";
-import { distanceKm, lineOfSight, type Facility } from "./network";
+import { distanceKm, lineOfSight, validateFacilityIds, type Facility } from "./network";
 import type { HeightSource } from "../lib/terrain";
+import { studyTimeGrid } from "./studyTime";
 export interface EngineeringSettings extends RadioAssumptions {
   rfEnabled: boolean;
   requireDsn?: boolean;
@@ -106,6 +109,7 @@ export function validateSettings(s: EngineeringSettings) {
     s.implementationLossDb < 0
   )
     throw Error("Invalid engineering assumptions");
+  studyTimeGrid(0, s.days, s.stepMinutes);
 }
 export function simulatePower(
   generationKW: number[],
@@ -215,6 +219,8 @@ export function minimumBattery(
   return hi;
 }
 export interface FacilityProfile {
+  skylineEvidence?:SkylineEvidence;
+  illumination?: {terrain:IlluminationMetrics; effective:IlluminationMetrics};
   id: string;
   sun: number[];
   terrainSun: number[];
@@ -256,6 +262,8 @@ export interface Link {
   km: number;
   status: "clear" | "blocked" | "unknown";
   minClearanceM: number | null;
+  /** Exact coincident endpoints: local geometry, no interior clearance samples. */
+  pathKind?: "coincident";
   rfMarginDb?: number;
 }
 export function assessLinks(
@@ -263,6 +271,7 @@ export function assessLinks(
   source: HeightSource,
   s: EngineeringSettings,
 ): Link[] {
+  validateFacilityIds(f);
   return f.flatMap((a, i) =>
     f
       .slice(i + 1)
@@ -321,14 +330,18 @@ export function evaluateDesign(
   sizing = true,
 ) {
   validateSettings(s);
+  validateFacilityIds(f);
+  const by = new Map(p.map((x) => [x.id, x]));
+  if (p.length !== f.length || by.size !== f.length || f.some((x) => !by.has(x.id)))
+    throw Error("Each facility must have exactly one profile with a matching ID.");
+  if (links.some((e) => e.a === e.b || !by.has(e.a) || !by.has(e.b)))
+    throw Error("Each link must join two distinct facility IDs in this design.");
   const habitats = f.filter((x) => x.role === "habitat"),
     arrays = f.filter((x) => x.role === "power"),
-    by = new Map(p.map((x) => [x.id, x])),
     n = p[0]?.sun.length ?? 0,
     dt = s.stepMinutes / 60;
   if (
     !n ||
-    p.length !== f.length ||
     p.some(
       (x) =>
         x.sun.length !== n ||
@@ -498,6 +511,7 @@ export function recommendArrayScale(
   links: Link[],
   s: EngineeringSettings,
 ): number | null {
+  validateFacilityIds(f);
   if (!f.some((x) => x.role === "power" && (x.areaM2 ?? 0) > 0)) return null;
   const works = (scale: number) => {
     const r = evaluateDesign(

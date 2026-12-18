@@ -1,33 +1,32 @@
-# LUNAR
+# LUNAR · Field Atlas 2.0 RC1
 
 **Lunar Utility for Navigation, Analysis, & Reconnaissance**
 
-Explore measured lunar terrain and study how a connected outpost could share power and communications over time. Basic mode supports exploration and mission education; Advanced exposes engineering tools, assumptions and scientific evidence.
+Explore lunar terrain, compare potential sites and test how power and communications change over time. Basic mode covers the globe, local surface views and mission history. Advanced mode exposes terrain horizons, solar and Earth visibility, eclipse timing and connected base layouts.
 
-## What it does
+## Run locally
 
-- Globe and surface views with NASA imagery, terrain relief, calculated Sun/Earth directions and terrain shadows.
-- Site screening, matched comparisons, arrival-window rankings and shared UTC playback.
-- Connected facility layouts with solar-array area, mast height, storage/load assumptions, terrain-clear links, optional RF screening and eclipse-aware power.
-- Bounded station-specific DSN geometry, joint timing lanes, outage inspection and portable project files.
-- Historical mission notes and original illustrative expedition scenes.
+Use Node.js 24, npm and Python 3.12 from the repository root. The browser viewer includes its working terrain and sky data.
 
-## Run or publish
+```sh
+npm ci --prefix frontend
+npm run build --prefix frontend
+python run_atlas.py --no-engine --open-browser
+```
 
-Read [START_HERE.md](START_HERE.md). GitHub Pages builds from source through GitHub Actions. Local Windows users run START_LUNAR_V1.bat and use its printed HTTP address. Never open an HTML file directly.
+For development, use `npm run dev --prefix frontend`. For the standalone ZIP and the optional Python study engine, see [Start here](START_HERE.md). A source checkout needs a build or development server. The separately packaged portable viewer opens directly from disk.
 
-Current development checkpoint: **1.10.0**. Primary-data cleanup is in progress; see [PROVENANCE_PROGRESS.md](PROVENANCE_PROGRESS.md). Deep shadows have a bounded display fill; Inspect retains its brighter response. Those controls change appearance, not scientific results.
+## What has been checked
 
-## How it was built
+The Run 48 viewer distinguishes the visible portion of Earth from clearance of its centre. The [Run 49 validation report](docs/LUNAR-Validation-Run49.html) opens locally after download. It covers a two-site comparison with JPL Horizons, a south-polar camera study and six global elevation controls. No full-resolution terrain cache is required for the app.
 
-React and Three.js render NASA imagery and elevation maps. Python/SPICE calculations and browser ephemeris tables supply sky geometry; terrain horizons determine visibility. The Base model combines sampled connectivity with solar generation, storage, load and optional RF/DSN screening.
+All 5,760 comparisons retained the same hidden, half-disc and centre classifications with a shared terrain horizon. The separate 185-site Earth visibility test still exceeds its RMS and bias limits. Camera brightness is an optical proxy. Treat site rankings and power estimates as exploratory results.
 
-## Validation
+## Review and verification
 
-[SCIENCE_STATUS.md](SCIENCE_STATUS.md) records the scientific evidence and open failure. [ENGINEERING.md](ENGINEERING.md) explains the base model; [TESTING.md](TESTING.md) lists reproducible checks and hardware acceptance.
+- [Tests](TESTING.md) and [scientific limits](SCIENCE_STATUS.md)
+- [Model assumptions](ENGINEERING.md) and [architecture](ARCHITECTURE.md)
+- [Credits](NOTICE), [license](LICENSE) and [third-party licenses](THIRD_PARTY_LICENSES.txt)
+- [Branches and Pages](GITHUB_DESKTOP_START.md)
 
-The release suite has 126 passing frontend tests and two skipped audits; the last Python run passed 64 tests. The Earth-visibility holdout remains outside its declared error limits. See SCIENCE_STATUS.md for results, tolerances and model limitations.
-
-## Sources
-
-Data sources, development references, dependency credits and AI assistance are listed in [NOTICE](NOTICE).
+The repository includes the regression inputs used by the viewer. The separate development checkpoint holds historical experiments, acquisition receipts and the machine queue. References in older notes to files outside this source tree refer to that archive.

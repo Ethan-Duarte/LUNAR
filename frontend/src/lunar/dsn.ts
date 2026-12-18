@@ -1,7 +1,8 @@
+import {readAsset} from '../lib/assets'
 import {azEl,localFrame,sitePosKm,type Vec3} from '../lib/geo'
 import {horizonAt,type Horizon} from '../lib/horizon'
 export interface DsnTable {start:number;stepMs:number;count:number;stations:{name:string}[];data:Float32Array}
-export async function loadDsn():Promise<DsnTable>{const base=import.meta.env.BASE_URL+'data/dsn/',r=await fetch(base+'stations.json');if(!r.ok)throw Error('DSN metadata unavailable');const m=await r.json(),b=await fetch(base+'stations.bin');if(!b.ok)throw Error('DSN geometry unavailable');const data=new Float32Array(await b.arrayBuffer());if(data.length!==m.count*m.stations.length*4)throw Error('Invalid DSN geometry size');return {start:Date.parse(m.start),stepMs:m.stepSeconds*1000,count:m.count,stations:m.stations,data}}
+export async function loadDsn():Promise<DsnTable>{const base=import.meta.env.BASE_URL+'data/dsn/',r=await readAsset(base+'stations.json');if(!r.ok)throw Error('DSN metadata unavailable');const m=await r.json(),b=await readAsset(base+'stations.bin');if(!b.ok)throw Error('DSN geometry unavailable');const data=new Float32Array(await b.arrayBuffer());if(data.length!==m.count*m.stations.length*4)throw Error('Invalid DSN geometry size');return {start:Date.parse(m.start),stepMs:m.stepSeconds*1000,count:m.count,stations:m.stations,data}}
 export function dsnCovers(t:DsnTable,start:number,end:number){return start>=t.start&&end<=t.start+(t.count-1)*t.stepMs}
 export function stationAccess(table:DsnTable,time:number,lat:number,lon:number,elevationM:number,horizon:Horizon,terrainMaskDeg=0){
  if(!dsnCovers(table,time,time))return null

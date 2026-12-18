@@ -1,0 +1,10 @@
+.terrain-evidence { margin-block: 1rem; }
+.terrain-evidence > summary { cursor: pointer; }
+.terrain-evidence dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; margin-block: 1rem; }
+.terrain-evidence dt { font-weight: 600; color: var(--blue); }
+.terrain-evidence dd { margin: 0 0 .6rem; }
+.terrain-evidence p, .terrain-evidence dd, .terrain-evidence code { overflow-wrap: anywhere; }
+.terrain-evidence code { font-size: .85em; }
+.terrain-evidence-grid { border-left: 2px solid var(--line); padding-left: .75rem; margin-block: .75rem; }
+.terrain-evidence-grid p { margin-block: .3rem; }
+.terrain-evidence-comparison { border: 1px solid var(--line); padding: .65rem; }

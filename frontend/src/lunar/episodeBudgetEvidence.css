@@ -1,0 +1,3 @@
+.episode-budget-evidence { margin-block: 1rem; padding: .75rem; border: 1px solid var(--line); border-radius: .4rem; }
+.episode-budget-evidence p, .episode-budget-evidence dt, .episode-budget-evidence dd { overflow-wrap: anywhere; }
+.episode-budget-evidence dd { margin-inline-start: .75rem; margin-block-end: .5rem; }

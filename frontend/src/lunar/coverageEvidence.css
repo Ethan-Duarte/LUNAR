@@ -1,0 +1,4 @@
+.coverage-evidence { margin-block: 1rem; }
+.coverage-evidence > summary { cursor: pointer; }
+.coverage-evidence dd { margin-inline-start: .75rem; margin-block-end: .6rem; }
+.coverage-evidence dd, .coverage-evidence p, .coverage-evidence time { overflow-wrap: anywhere; }

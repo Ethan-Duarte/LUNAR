@@ -1,3 +1,4 @@
+import {readAsset} from '../lib/assets'
 /** LUNAR display-data hooks. NASA image/DEM records retain their source metadata. */
 import {useEffect,useState} from 'react'
 import * as T from 'three'
@@ -12,7 +13,7 @@ export function useGlobeMap(root:string):GlobeMap|null{
  useEffect(()=>{
   let active=true,loaded:T.Texture|undefined
   async function open(){
-   const response=await fetch(root+'globe/globe.json');if(!response.ok)throw Error('Missing globe manifest')
+   const response=await readAsset(root+'globe/globe.json');if(!response.ok)throw Error('Missing globe manifest')
    const record=await response.json(),texture=await new T.TextureLoader().loadAsync(root+'globe/'+(record.files?.color_4k??record.file))
    loaded=texture
    if(!active){texture.dispose();return}

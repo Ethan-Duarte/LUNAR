@@ -65,10 +65,8 @@
   },
   "start": 1794614400000,
   "criteria": {
-    "criteria": {
-      "minSunFrac": 0.5,
-      "earthMaskDeg": 0
-    },
+    "minSunFrac": 0.5,
+    "earthMaskDeg": 0,
     "observerM": 2
   },
   "radiusKm": 2,

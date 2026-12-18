@@ -1,31 +1,26 @@
 // Original LUNAR viewport bearings; generated SVG indicators, no borrowed artwork.
 import { useFrame } from "@react-three/fiber";
-import * as THREE from "three";
-import { unit, type Vec3 } from "../lib/geo";
-const p = new THREE.Vector3();
+import type { Vec3 } from "../lib/geo";
+import { skyLabel } from "../scene/skyProjection";
+
 export function LunarCompass({ sun, earth }: { sun: Vec3; earth: Vec3 }) {
   useFrame(({ camera, size }) => {
-    for (const [name, v, d] of [
-      ["sun", sun, 19000],
-      ["earth", earth, 13000],
-    ] as const) {
+    const solar = skyLabel(sun, camera, size.width, size.height);
+    const terrestrial = skyLabel(earth, camera, size.width, size.height);
+    if (solar && terrestrial &&
+        Math.abs(solar.left - terrestrial.left) < 70 &&
+        Math.abs(solar.top - terrestrial.top) < 20) {
+      terrestrial.top += terrestrial.top <= solar.top ? -20 : 20;
+    }
+    for (const [name, point] of [["sun", solar], ["earth", terrestrial]] as const) {
       const el = document.getElementById("lunar-bearing-" + name);
       if (!el) continue;
-      const u = unit(v);
-      p.set(u[0] * d, u[1] * d, u[2] * d).project(camera);
-      let x = p.x,
-        y = -p.y;
-      if (p.z > 1) {
-        x = -x;
-        y = -y;
-      }
-      const k = Math.max(1, Math.abs(x), Math.abs(y));
-      x = (x / k) * (size.width / 2 - 65);
-      y = (y / k) * (size.height / 2 - 95);
-      el.style.left = `${size.width / 2 + x}px`;
-      el.style.top = `${size.height / 2 + y}px`;
-      el.style.setProperty("--bearing", Math.atan2(y, x) + "rad");
-      el.dataset.show = "true";
+      el.dataset.show = String(!!point);
+      if (!point) continue;
+      el.style.flexDirection = point.arrowRight ? "row-reverse" : "row";
+      el.style.left = point.left + "px";
+      el.style.top = point.top + "px";
+      el.style.setProperty("--bearing", point.angle + "rad");
     }
   });
   return null;

@@ -6,6 +6,9 @@ import type { ThreeEvent } from '@react-three/fiber'
 import type { Cut, GlobeMap, GlobeRelief } from './shading'
 import { useStore } from '../store'
 import {overMarker} from './markers'
+import {heightfieldHit, sphereHit} from './pickRay'
+import {globalHeightAt, type GlobalDem} from '../lib/globalDem'
+import {latLonOf} from '../lib/geo'
 
 const radius = 1737.4
 const capacity = 5
@@ -77,6 +80,15 @@ function inRegion(p:T.Vector3,regions:Cut[]){
   return [frame.ax,frame.ay].every(axis=>Math.abs(scale*(p.x*axis[0]+p.y*axis[1]+p.z*axis[2]))<=extent)
  })
 }
+// A camera can be above the local ground yet inside the reference sphere.
+// Use the same DEM as the displaced globe to keep picks on the visible side.
+export function globePickDistance(ray: T.Ray, dem: GlobalDem | null) {
+  if (!dem) return sphereHit(ray.origin, ray.direction, radius)
+  return heightfieldHit(ray.origin, ray.direction, radius, (x, y, z) => {
+    const {lat, lon} = latLonOf([x, y, z])
+    return globalHeightAt(dem, lat, lon) * .001
+  })
+}
 export function LunarGlobe(props:LunarGlobeProps){
  const shader=useMemo(()=>new T.ShaderMaterial({vertexShader:vertex,fragmentShader:fragment,uniforms:{
   elevation:{value:null},photograph:{value:null},hasElevation:{value:0},hasPhoto:{value:0},photoOrigin:{value:-Math.PI},
@@ -91,12 +103,12 @@ export function LunarGlobe(props:LunarGlobeProps){
  u.regionCount.value=Math.min(capacity,props.cuts.length)
  props.cuts.slice(0,capacity).forEach((c,i)=>{u.regionEast.value[i].set(...c.frame.ax);u.regionNorth.value[i].set(...c.frame.ay);u.regionUp.value[i].set(...c.frame.up);u.regionSize.value[i]=Math.max(0,c.halfKm-1.5)})
  const cast=useMemo(()=>function(this:T.Mesh,raycaster:T.Raycaster,hits:T.Intersection[]){
-  const point=raycaster.ray.intersectSphere(new T.Sphere(new T.Vector3(),radius),new T.Vector3())
-  if(!point)return
-  const distance=point.distanceTo(raycaster.ray.origin)
-  if(distance<raycaster.near||distance>raycaster.far||inRegion(point.clone().normalize(),props.cuts))return
+  const distance=globePickDistance(raycaster.ray, props.relief?.dem ?? null)
+  if(distance===null||distance<raycaster.near||distance>raycaster.far)return
+  const point=raycaster.ray.at(distance,new T.Vector3())
+  if(inRegion(point.clone().normalize(),props.cuts))return
   hits.push({point,distance,object:this})
- },[props.cuts])
+ },[props.cuts,props.relief])
  function select(e:ThreeEvent<MouseEvent>){
   if(e.delta>4||overMarker(e.intersections))return
   e.stopPropagation();const p=e.point

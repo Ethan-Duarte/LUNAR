@@ -1,19 +1,36 @@
-LUNAR — sources and acknowledgments
+LUNAR · Lunar Utility for Navigation, Analysis, & Reconnaissance
+Field Atlas 2.0 RC1 · 16 December 2026
 
-NASA/space-agency data: LOLA, LROC, SLDEM2015, Blue Marble, JPL DE440/SPICE,
-Horizons and DSN documentation. Asset metadata and scientific reports retain
-specific source URLs and credits. LUNAR regenerates its browser ephemerides
-and native global LOLA map from NASA inputs.
+Lunar elevation, surface imagery and scientific reference data
+NASA, GSFC, LOLA Science Team, Lunar Reconnaissance Orbiter Camera team,
+SLDEM2015, PDS, NASA Scientific Visualization Studio and NASA Earth Observatory.
+Blue Marble credit goes to Reto Stöckli, NASA GSFC. Lunar and planetary
+geometry uses NASA JPL DE440, NAIF SPICE and Horizons. DSN operational
+documentation informs the bounded geometric station model.
+https://svs.gsfc.nasa.gov/4720/  https://pgda.gsfc.nasa.gov/products/90
+https://pgda.gsfc.nasa.gov/products/54  https://naif.jpl.nasa.gov/
 
-Lunar Navigator — https://github.com/daniel27-space/lunar-navigator
-Early prototypes incorporated components; the active rendering and browser
-calculation paths were subsequently reimplemented for LUNAR. Site rasters (except independently rebuilt patches listed in qa/v110), mission
-catalog records and remaining comparison vectors obtained through this project
-remain credited to that source. Polar elevation/slope and map overlays were
-regenerated directly from NASA products; fresh sky checks come from JPL Horizons.
+LUNAR compiled the 41 mission entries from primary documents including
+NASA NSSDCA and the IAU/USGS Gazetteer. Apollo 11, 15 and 16 photographs
+courtesy of NASA. See lunar/history/credits.json in the portable viewer.
+The hardware scenes are LUNAR illustrations. No agency endorsement is implied.
 
-Lunar Horizon Wheel — https://github.com/NetRunnerXD/lunar-horizon-wheel
-Capability research and matched benchmark comparisons; no application code incorporated.
+Development history
+Lunar Navigator · https://github.com/daniel27-space/lunar-navigator
+Earlier prototypes incorporated components of that project. The active
+viewer, terrain readers and calculation paths were reimplemented for LUNAR.
+Some interface conventions, quality presets and the selection of sites and
+grid footprints reflect that history. RC1 regenerated all 76 site rasters
+directly from NASA products, rebuilt the imagery and catalogue, and replaced
+the historical comparison fixtures. An archived 4k elevation image from
+revision 707b035 is used in source-only regression work. It is absent from
+the portable viewer. This acknowledgment preserves development history.
 
-Dependency notices: THIRD_PARTY_LICENSES.txt. Project license: LICENSE.
+Lunar Horizon Wheel · https://github.com/NetRunnerXD/lunar-horizon-wheel
+Capability research and benchmark comparisons only.
+
+See LICENSE, THIRD_PARTY_LICENSES.txt and the OFL notices for Barlow,
+Barlow Semi Condensed, IBM Plex Mono and Noto Sans Symbols. The portable
+viewer keeps these and the data registers under lunar/evidence/. The
+source checkpoint holds the detailed receipts under development/rc1/.
 OpenAI Codex assisted implementation and documentation.

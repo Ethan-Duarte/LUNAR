@@ -8,12 +8,12 @@ def main():
     shutil.copytree(ROOT/'frontend/dist',ROOT/'app')
     version=json.loads((ROOT/'frontend/package.json').read_text())['version']
     output=ROOT.parent/f'LUNAR_V{version}_Complete.zip'
-    excluded={'node_modules','dist','__pycache__','.pytest_cache','.git','.vite','validation_cache','direct_sources'}
+    excluded={'node_modules','dist','portable-build','__pycache__','.pytest_cache','.git','.vite','validation_cache','direct_sources'}
     files=[]
     for p in sorted(ROOT.rglob('*')):
         rel=p.relative_to(ROOT)
         if any(x in excluded for x in rel.parts) or not p.is_file():continue
-        if p.is_symlink():continue
+        if p.is_symlink() or p.name=='LUNAR-Portable.zip':continue
         if p.suffix in ['.pyc','.nbc','.nbi','.tsbuildinfo'] or p.name.endswith('.part'):continue
         if p.name in ['LOLA_GLOBAL_16PPD_UINT.tif','RELEASE_MANIFEST.json']:continue
         if p.name in ['LDEM_80S_80MPP_ADJ.TIF','LDEM_60S_240MPP_ADJ.TIF']:continue

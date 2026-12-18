@@ -1,5 +1,7 @@
+import {readAsset} from '../lib/assets'
 // Original LUNAR connected-base engineering workspace. NASA-derived terrain, explicit model limits.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import PlannerWorker from './planner.worker.ts?worker&inline'
 import {createPortal} from "react-dom";
 import type { SiteAnalysis } from "../ui/useSiteAnalysis";
 import type { Ephem } from "../lib/ephem";
@@ -7,13 +9,22 @@ import { sourceHeight, type HeightSource } from "../lib/terrain";
 import { localFrame, R_KM, upVector } from "../lib/geo";
 import { useStore } from "../store";
 import {loadDsn,type DsnTable} from "./dsn";
+import {studyEvidence} from "./studyEvidence";
+import {inspectRecordedTime} from './viewingClock';
+import {RechargePowerView} from "./RechargePowerView";
+import {rechargeReport} from "./rechargeReport";
+import {CoverageEvidence} from './CoverageEvidence';
+import {TerrainEvidence} from "./TerrainEvidence";
+import {HeightInspector} from "./HeightInspector";
+import {clearanceLabel} from "./heightInspector";
 import {Readiness} from "./Readiness";
 import {BaseComparison,failureIntervals,outageDurationLabel} from "./BaseComparison";
 import {BASE_LESSON,lessonCanAdvance} from "./baseLesson";
 import {Help} from "./Help";
 import {ProjectFileInput} from "./ProjectFileInput";
 import { exportFile } from "./science";
-import { distanceKm, type Facility, type Role } from "./network";
+import { distanceKm, validateFacilityIds, type Facility, type Role } from "./network";
+import { baseProjectCriteria } from "./project";
 import {
   DEFAULT_ENGINEERING,
   validateSettings,
@@ -25,6 +36,8 @@ import {
 } from "./engineering";
 import type { PlannerRequest } from "./planner.worker";
 interface Report {
+  timeGrid?: unknown; modelAssumptions?: unknown; ephemerisCoverage?: unknown; provenance?: unknown; dsn?: unknown;
+  terrainInputIdentity?: unknown;
   schema: string;
   model: string;
   start: number;
@@ -59,25 +72,30 @@ function validateFacilities(value: unknown): Facility[] {
     )
   )
     throw Error("Invalid facilities");
+  validateFacilityIds(value);
   return value.map((f) => ({
     ...f,
-    id: String(f.id || crypto.randomUUID()),
     name: String(f.name ?? f.role).slice(0, 80),
     lon: ((((f.lon + 180) % 360) + 360) % 360) - 180,
     fixed: !!f.fixed,
   }));
 }
-function initial(): { facilities: Facility[]; settings: EngineeringSettings } {
+function initial(): { facilities: Facility[]; settings: EngineeringSettings; recoveryError?: string } {
+  let saved: string | null = null;
   try {
-    const j = JSON.parse(localStorage.getItem(KEY) || "null");
+    saved = localStorage.getItem(KEY);
+    const j = JSON.parse(saved || "null");
     if (j) {
       const facilities = validateFacilities(j.facilities),
         settings = { ...DEFAULT_ENGINEERING, ...j.settings };
       validateSettings(settings);
       return { facilities, settings };
     }
-  } catch {
-    /* Invalid recovery data never mutates the live scenario. */
+  } catch (err) {
+    if (saved) return {
+      facilities: [], settings: { ...DEFAULT_ENGINEERING },
+      recoveryError: err instanceof Error ? err.message : "Invalid saved layout.",
+    };
   }
   return { facilities: [] as Facility[], settings: { ...DEFAULT_ENGINEERING } };
 }
@@ -108,6 +126,7 @@ export function BasePlanner({
   advanced,
   onLocate,
   onLayout,
+  onReport,
   onLinks,
   onPlaceReady,
   guideHost,
@@ -123,6 +142,7 @@ export function BasePlanner({
   advanced: boolean;
   onLocate: (lat: number, lon: number, label?: string) => void;
   onLayout?: (f: Facility[]) => void;
+  onReport?: (report:Report|null)=>void;
   onLinks?: (links: Link[]) => void;
   onPlaceReady?: (fn: (lat: number, lon: number, id?: string) => void) => void;
 }) {
@@ -157,6 +177,7 @@ export function BasePlanner({
   });
   function setFacilities(value: Facility[] | ((f: Facility[]) => Facility[])) {
     const next = typeof value === "function" ? value(facilities) : value;
+    validateFacilityIds(next);
     if (JSON.stringify(next) === JSON.stringify(facilities)) return;
     history.current.past = [...history.current.past.slice(-29), facilities];
     history.current.future = [];
@@ -178,6 +199,7 @@ export function BasePlanner({
       global: sourceOf(anchor.lat, anchor.lon).global,
     };
   }, [facilities, sourceOf, anchor.lat, anchor.lon]);
+  useEffect(()=>{onReport?.(report)},[report,onReport]);
   useEffect(()=>{onLinks?.(report?.links.filter(e=>e.km<=settings.maxLinkKm)??[])},[report,settings.maxLinkKm,onLinks]);
   const inputKey = JSON.stringify([
     facilities,
@@ -186,14 +208,18 @@ export function BasePlanner({
     criteria.earthMaskDeg,
     !!dsn,
   ]);
+  const recoveryError = facilities === boot.facilities && settings === boot.settings
+    ? boot.recoveryError : undefined;
   useEffect(() => {
     onLayout?.(facilities);
+    // Keep an unreadable local draft intact until the user edits or loads a design.
+    if (recoveryError) return;
     try {
       localStorage.setItem(KEY, JSON.stringify({ facilities, settings }));
     } catch {
       /* Project export remains available when storage is blocked. */
     }
-  }, [facilities, settings, onLayout]);
+  }, [facilities, settings, onLayout, recoveryError]);
   useEffect(() => {
     worker.current?.terminate();
     worker.current = null;
@@ -205,6 +231,14 @@ export function BasePlanner({
   }, [inputKey, source]);
   useEffect(() => () => worker.current?.terminate(), []);
   useEffect(()=>{const cancel=()=>{setPlacementMode('inspect');setPlacing(false)};window.addEventListener('lunar-cancel-placement',cancel);return()=>window.removeEventListener('lunar-cancel-placement',cancel)},[]);
+  function inspectInterval(time: number, facilityId?: string) {
+    if (!report) return;
+    const error = inspectRecordedTime(time);
+    if (error) { setStatus(error); return; }
+    const habitat = facilityId ? report.facilities.find(f => f.id === facilityId) : report.facilities.find(f => f.role === 'habitat');
+    if (habitat) onLocate(habitat.lat, habitat.lon, habitat.name);
+    setStatus(`Viewing sampled interval: ${new Date(time).toISOString()}. Study period unchanged.${habitat ? (facilityId ? ' Selected array inspection requested.' : ' Habitat inspection requested.') : ''}`);
+  }
   function add(lat: number, lon: number) {
     if (facilities.length >= 8) {
       setStatus("Eight facilities is the screening limit.");
@@ -260,15 +294,17 @@ export function BasePlanner({
   function project() {
     return {
       schema: "lunar-base-2",
-      version: "1.7-preview",
+      version: "2.0.0-rc.1",
       facilities,
       settings,
       start: windowStart,
-      criteria,
+      criteria: { ...criteria, observerM: mast },
       radiusKm: radius,
       maxTowerM: maxTower,
       report,
       comparisonBaseline:comparison,
+      studyEvidence: { current: studyEvidence(report), baseline: studyEvidence(comparison) },
+      rechargeEvidence: { current: rechargeReport(report), baseline: rechargeReport(comparison) },
       limits: LIMITS,
     };
   }
@@ -279,21 +315,13 @@ export function BasePlanner({
     const f = validateFacilities(j.facilities);
     const s = { ...DEFAULT_ENGINEERING, ...j.settings };
     validateSettings(s);
-    if (
-      j.schema === "lunar-base-2" &&
-      (!Number.isFinite(j.start) ||
-        !j.criteria ||
-        !Number.isFinite(j.criteria.earthMaskDeg + j.criteria.minSunFrac) ||
-        j.criteria.earthMaskDeg < 0 ||
-        j.criteria.earthMaskDeg > 15 ||
-        j.criteria.minSunFrac < 0 ||
-        j.criteria.minSunFrac > 1)
-    )
+    const assumptions = j.schema === "lunar-base-2" ? baseProjectCriteria(j.criteria) : null;
+    if (assumptions && (!Number.isFinite(j.start) || !Number.isFinite(new Date(j.start).getTime())))
       throw Error("Invalid project time or criteria");
     setFacilities(f);
     setSettings(s);
-    if (j.schema === "lunar-base-2") {
-      useStore.getState().setAssumptions(j.criteria);
+    if (assumptions) {
+      useStore.getState().setAssumptions(assumptions);
       useStore.getState().setPlaying(false);
       useStore.getState().setTime(j.start);
       useStore.getState().setWindowStart(j.start);
@@ -315,7 +343,7 @@ export function BasePlanner({
       "Project restored; recalculate with current data. Previous report remains in the exported file.",
     );
   }
-  async function loadSpatial(which:'before'|'after'){try{const r=await fetch(import.meta.env.BASE_URL+'lunar/examples/spatial-'+which+'.json');if(!r.ok)throw Error('Spatial demonstration unavailable');const j=await r.json();restore(j);const h=j.facilities.find((f:Facility)=>f.role==='habitat');if(h)onLocate(h.lat,h.lon,'Connected-base demonstration');setStatus('Spatial '+which+' loaded. Evaluate. Selected terrain-clear corridor demonstration; ideal electrical bus, Earth/slope gates relaxed.')}catch(e){setStatus(e instanceof Error?e.message:String(e))}}
+  async function loadSpatial(which:'before'|'after'){try{const r=await readAsset(import.meta.env.BASE_URL+'lunar/examples/spatial-'+which+'.json');if(!r.ok)throw Error('Spatial demonstration unavailable');const j=await r.json();restore(j);const h=j.facilities.find((f:Facility)=>f.role==='habitat');if(h)onLocate(h.lat,h.lon,'Connected-base demonstration');setStatus('Spatial '+which+' loaded. Evaluate. Selected terrain-clear corridor demonstration; ideal electrical bus, Earth/slope gates relaxed.')}catch(e){setStatus(e instanceof Error?e.message:String(e))}}
   async function open(file: File) {
     try {
       restore(JSON.parse(await file.text()));
@@ -329,9 +357,7 @@ export function BasePlanner({
       validateSettings(settings);
       validateFacilities(facilities);
       worker.current?.terminate();
-      const w = new Worker(new URL("./planner.worker.ts", import.meta.url), {
-        type: "module",
-      });
+      const w = new PlannerWorker();
       worker.current = w;
       setBusy(true);
       setStatus("Starting terrain analysis…");
@@ -448,8 +474,7 @@ export function BasePlanner({
   const guide:ReactNode=(lessonStep&&lesson!==null?<section className="base-lesson viewer-lesson" aria-label="Guided Base lesson"><p className="v1-eyebrow">STEP {lesson+1} / {BASE_LESSON.length}</p><h2>{lessonStep.title}</h2><div className="v1-actions"><button onClick={()=>setGuideCollapsed(!guideCollapsed)}>{guideCollapsed?"Expand":"Collapse"}</button><button onClick={()=>{onRevealGuide?.();requestAnimationFrame(()=>document.querySelector(`[data-guide="${lessonStep.target==='lesson'?'components':lessonStep.target}"]`)?.scrollIntoView?.({block:"center",behavior:"smooth"}))}}>Show this control</button></div>{!guideCollapsed&&<p>{lessonStep.body}</p>}{lesson===4&&<button onClick={()=>{setFacilities(f=>f.map(x=>x.role==='power'?{...x,areaM2:0}:x));setSettings(v=>({...v,batteryKWh:0,loadKW:1,days:2}))}}>Try insufficient power</button>}{lesson===5&&<button onClick={()=>{setFacilities(f=>f.map(x=>x.role==='power'?{...x,areaM2:20}:x));setSettings(v=>({...v,batteryKWh:100,loadKW:1,days:2}))}}>Restore lesson power</button>}<div className="v1-actions"><button disabled={lesson===0} onClick={()=>setLesson(lesson-1)}>Back</button>{lesson<BASE_LESSON.length-1?<button disabled={!lessonCanAdvance(lesson,facilities,r??null)} onClick={()=>setLesson(lesson+1)}>Next step</button>:<button onClick={()=>endLesson(false)}>Keep this design</button>}<button aria-label="Return to my design" onClick={()=>endLesson(true)}>Exit / restore my design</button></div><p className="v1-note">Next unlocks when the step’s task is complete. The lesson relaxes slope/Earth requirements to isolate electricity; restore realistic constraints afterward.</p></section>:<button className="v1-primary" onClick={startLesson}>Start guided Base lesson</button>);
   return (
     <div className="base-workspace" data-lesson-target={lessonStep?.target??"none"}>
-      <p className="v1-eyebrow">LUNAR / CONNECTED BASE ENGINEERING</p>
-      <h1>Design a place to operate.</h1>
+      <h1>Base planner</h1>
       <p>
         Choose components, place them on the map or terrain, then test power,
         eclipses and geometric radio paths. All results are preliminary
@@ -461,6 +486,7 @@ export function BasePlanner({
         </p>
       )}
       {guideHost&&lessonStep?createPortal(guide,guideHost):guide}
+      {recoveryError && <p role="alert">Could not restore the saved base. {recoveryError} Editing or loading a design will replace the saved copy.</p>}
 
       <section data-guide="components"><div className="v1-segment" aria-label="Base map interaction">{([['inspect','Inspect'],['add','Add component'],['move','Move component']] as const).map(([mode,label])=><button key={mode} aria-pressed={placementMode===mode} disabled={mode==='move'&&!selected} onClick={()=>{setPlacementMode(mode);setPlacing(mode==='move')}}>{label}</button>)}</div><p role="status" className="base-mode">{placementMode==='inspect'?'Inspect: clicking empty ground never adds a component.':placementMode==='add'?`Add: click ground once to place a ${role}.`:'Move: click a new position for the selected component.'}</p>
       <div className="v1-fields">
@@ -565,7 +591,7 @@ export function BasePlanner({
           cy="160"
           r={(radius / extent) * 140}
           fill="none"
-          stroke="#d7bd7e"
+          stroke="#b5acd6"
           strokeDasharray="4 4"
         />
         {report?.links
@@ -580,7 +606,7 @@ export function BasePlanner({
                 y1={a[1]}
                 x2={b[0]}
                 y2={b[1]}
-                stroke={e.status === "clear" ? "#7ec9aa" : "#e69180"}
+                stroke={e.status === "clear" ? "#91c8b5" : "#dca0ac"}
                 strokeWidth="1.5"
                 strokeDasharray={e.status === "clear" ? "" : "4 3"}
               />
@@ -611,12 +637,12 @@ export function BasePlanner({
                 r={selected === f.id ? 8 : 6}
                 fill={
                   f.role === "power"
-                    ? "#e7c65e"
+                    ? "#b5acd6"
                     : f.role === "relay"
-                      ? "#78b9dc"
+                      ? "#91b9dc"
                       : "#e5ecee"
                 }
-                stroke={r?.disconnectedIds?.includes(f.id)?"#f18278":"#111"}
+                stroke={r?.disconnectedIds?.includes(f.id)?"#dca0ac":"#111"}
                 strokeWidth={r?.disconnectedIds?.includes(f.id)?3:1}
               />
               <text x={p[0] + 9} y={p[1] - 8} fill="white" fontSize="10">
@@ -953,7 +979,7 @@ export function BasePlanner({
       {duration > 0 && !busy && (
         <small>Last calculation: {duration.toFixed(1)} s on this device.</small>
       )}
-      {comparison&&<BaseComparison baseline={comparison} current={report} onClear={()=>setComparison(null)}/>}
+      {comparison&&<BaseComparison baseline={comparison} current={report} onClear={()=>setComparison(null)} onInspect={inspectInterval}/>}
       {r && report && (
         <>
           <h2>
@@ -988,14 +1014,17 @@ export function BasePlanner({
             </div>
           </div>
           {r.totalArrayM2===0&&<p className="v1-alert">This design has zero solar collection area. Any supplied demand relies on its initial stored energy; it cannot replenish that energy. A finite-mission pass is not sustainable solar operation.</p>}
-          <Readiness result={r} settings={report.settings} start={report.start} onInspect={time=>{const bounds=useStore.getState().timeRange;if(bounds&&(time<bounds[0]||time>bounds[1])){setStatus("Interval outside safe viewer range; inspect exported samples.");return}useStore.getState().setPlaying(false);useStore.getState().setTime(time);const h=report.facilities.find(f=>f.role==='habitat');if(h)onLocate(h.lat,h.lon,h.name)}}/>
+          <Readiness result={r} settings={report.settings} start={report.start} onInspect={inspectInterval}/>
           {r.dsnShare!=null&&<p>DSN geometric access: {(r.dsnShare*100).toFixed(1)}%; longest sampled loss {r.longestDsnLossHours?.toFixed(2)} h. Station scheduling is not modeled.</p>}
           {r.dsnShare==null&&<p className="v1-note">Station-specific DSN access is unassessed for this study until a covering geometry table is loaded. Unknown is not a blackout or a pass.</p>}
           {r.requiredBatteryKWh!==null&&r.requiredBatteryKWh>report.settings.batteryKWh&&<p className="v1-alert">Power-only capacity margin: {(r.requiredBatteryKWh-report.settings.batteryKWh).toFixed(1)} kWh below the tested finite-mission recommendation. Changing capacity requires reevaluation of all constraints.</p>}
           {report.settings.requireEarth&&r.longestContactLossHours>report.settings.maxOutageHours&&<p className="v1-alert">Longest observed Earth outage exceeds the selected limit by {(r.longestContactLossHours-report.settings.maxOutageHours).toFixed(2)} h.</p>}
           <p className="v1-note">Outages touching a study boundary may continue outside it. Their total duration is a lower bound, not a complete event measurement.</p>
-          <PowerChart report={report} />
-          <details className="v1-detail"><summary>Inspect blackout intervals</summary><p>Sampled intervals, not exact transition times. Jump moves the viewing clock; the study period is unchanged.</p>{[['Unmet power',failureIntervals(r.power.unmetKW,v=>Number(v)>1e-6)],['Earth contact loss',failureIntervals(r.contact,v=>!v)]] .map(([name,events])=><div key={name as string}><h3>{name as string}</h3>{!(events as {start:number;end:number}[]).length&&<p>No sampled interval.</p>}{(events as {start:number;end:number}[]).slice(0,30).map((e,i)=><p key={i}><button onClick={()=>{const time=report.start+e.start*report.settings.stepMinutes*60000,bounds=useStore.getState().timeRange;if(bounds&&(time<bounds[0]||time>bounds[1])){setStatus("This interval is outside the viewer clock range. Inspect its exported samples instead.");return}useStore.getState().setPlaying(false);useStore.getState().setTime(time);const h=report.facilities.find(f=>f.role==='habitat');if(h)onLocate(h.lat,h.lon,h.name)}}>Jump to {new Date(report.start+e.start*report.settings.stepMinutes*60000).toISOString().slice(0,16)} UTC</button> · {outageDurationLabel(e.start,e.end,r.power.unmetKW.length,report.settings.stepMinutes)}</p>)}{(events as unknown[]).length>30&&<p>First 30 intervals shown; full samples are in the exported report.</p>}</div>)}</details>
+          {advanced&&<CoverageEvidence report={report}/>}
+          <TerrainEvidence report={report} baseline={comparison} />
+          {advanced&&<HeightInspector report={report} baseline={comparison} onInspect={inspectInterval}/>}
+          <RechargePowerView report={report} advanced={advanced} onInspect={time=>{const error=inspectRecordedTime(time);setStatus(error??`Viewing recorded boundary: ${new Date(time).toISOString()}. Study period unchanged.`)}} />
+          <details className="v1-detail"><summary>Inspect blackout intervals</summary><p>Sampled intervals, not exact transition times. A covered jump pauses playback, moves the viewing clock and inspects the habitat when present. The study period stays unchanged; unknown or uncovered viewer times are rejected.</p>{[['Unmet power',failureIntervals(r.power.unmetKW,v=>Number(v)>1e-6)],['Earth contact loss',failureIntervals(r.contact,v=>!v)]] .map(([name,events])=><div key={name as string}><h3>{name as string}</h3>{!(events as {start:number;end:number}[]).length&&<p>No sampled interval.</p>}{(events as {start:number;end:number}[]).slice(0,30).map((e,i)=><p key={i}><button onClick={()=>inspectInterval(report.start+e.start*report.settings.stepMinutes*60000)}>Jump to {new Date(report.start+e.start*report.settings.stepMinutes*60000).toISOString().slice(0,16)} UTC</button> · {outageDurationLabel(e.start,e.end,r.power.unmetKW.length,report.settings.stepMinutes)}</p>)}{(events as unknown[]).length>30&&<p>First 30 intervals shown; full samples are in the exported report.</p>}</div>)}</details>
           <p>
             Battery ends at {r.power.finalKWh.toFixed(1)} kWh; longest
             unmet-power spell {r.power.longestShortfallHours.toFixed(2)} h.
@@ -1093,8 +1122,7 @@ export function BasePlanner({
                   </td>
                   <td>{e.km.toFixed(2)}</td>
                   <td>
-                    {e.km > settings.maxLinkKm ? "over limit" : e.status}{" "}
-                    {e.minClearanceM?.toFixed(1)} m
+                    {e.km > settings.maxLinkKm ? "over limit · " : ""}{clearanceLabel(e)}
                     {settings.rfEnabled && (
                       <small> RF {e.rfMarginDb?.toFixed(1)} dB margin</small>
                     )}
@@ -1233,70 +1261,6 @@ const LIMITS = [
   "Optional free-space RF budget omits Fresnel clearance, weather, fading and pointing. No DSN scheduling, plume safety, thermal survival, vehicle dynamics or certified landing safety.",
   "Search ranks sampled alternatives by feasibility, unmet energy, Earth access, array area, storage, tower height and clear-link length. It is not exhaustive over continuous terrain.",
 ];
-function PowerChart({ report }: { report: Report }) {
-  const r = report.result,
-    n = r.generation.length,
-    capacity = report.settings.batteryKWh,
-    max = Math.max(1, capacity),
-    stride = Math.max(1, Math.floor(n / 400)),
-    points = r.power.socKWh
-      .filter((_, i) => i % stride === 0 || i === n)
-      .map((v, j) => {
-        const i = Math.min(j * stride, n);
-        return `${(i / n) * 600},${110 - (v / max) * 95}`;
-      })
-      .join(" ");
-  return (
-    <figure>
-      <svg
-        viewBox="0 0 600 130"
-        role="img"
-        aria-label="Battery energy over mission; gold bands mark solar eclipses"
-      >
-        <rect width="600" height="120" fill="#0b131a" />
-        {r.eclipseEvents.map((e, i) => (
-          <rect
-            key={i}
-            x={(e.startIndex / n) * 600}
-            width={Math.max(1, ((e.endIndex - e.startIndex) / n) * 600)}
-            y="0"
-            height="120"
-            fill="#d9bd7d"
-            opacity=".22"
-          />
-        ))}
-        <line
-          x1="0"
-          x2="600"
-          y1={110 - report.settings.reserveSoc * 95}
-          y2={110 - report.settings.reserveSoc * 95}
-          stroke="#e58b7b"
-          strokeDasharray="4 3"
-        />
-        <polyline
-          fill="none"
-          stroke="#8ad2bd"
-          strokeWidth="2"
-          points={points}
-        />
-        <text x="4" y="12" fill="#dce5e9" fontSize="10">
-          Battery kWh · reserve dashed · eclipse gold
-        </text>
-        <text x="4" y="127" fill="#dce5e9" fontSize="9">
-          Start
-        </text>
-        <text x="530" y="127" fill="#dce5e9" fontSize="9">
-          {report.settings.days} days
-        </text>
-      </svg>
-      <figcaption>
-        Finite mission, initial charge{" "}
-        {(report.settings.initialSoc * 100).toFixed(0)}%. No guarantee beyond
-        this window.
-      </figcaption>
-    </figure>
-  );
-}
 
 const SETTING_HELP:Partial<Record<keyof EngineeringSettings,string>>={
  loadKW:'Constant total base demand. Energy consumed = kW × hours. Per-component additional loads are added to this number.',

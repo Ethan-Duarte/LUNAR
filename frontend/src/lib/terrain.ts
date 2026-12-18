@@ -1,6 +1,7 @@
+import {readAsset} from '../lib/assets'
 /** LUNAR raster terrain reader and spherical sampling kernel.
  * Public data layouts remain compatible with the existing prepared NASA rasters.
- * Retained raster provenance remains in metadata; these files are not claimed regenerated. */
+ * The RC1 patch manifest and generation receipts document raster provenance. */
 import {dot,localFrame,upVector,spProject,type Vec3} from './geo'
 import {globalHeightAt,type GlobalDem} from './globalDem'
 export interface Frame {
@@ -62,7 +63,7 @@ export interface HeightSource {
 }
 export const POLAR_FRAME:Frame={ax:[0,1,0],ay:[1,0,0],up:[0,0,-1]}
 export async function decodePng(url:string):Promise<ImageData>{
- const response=await fetch(url)
+ const response=await readAsset(url)
  if(response.ok===false)throw Error('Terrain image download failed')
  const bitmap=await createImageBitmap(await response.blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})
  try{const canvas=new OffscreenCanvas(bitmap.width,bitmap.height),context=canvas.getContext('2d',{willReadFrequently:true});if(!context)throw Error('2D raster decoding unavailable');context.drawImage(bitmap,0,0);return context.getImageData(0,0,bitmap.width,bitmap.height)}finally{bitmap.close?.()}
@@ -136,11 +137,11 @@ export async function loadPatch(base:string,index:PatchIndex,entry:PatchEntry):P
  return patchTerrain(index,entry,decodePatch(index,entry,images[0].data),images[1]?decodePatchOuter(entry,images[1].data):undefined)
 }
 export async function loadPatchIndex(base:string):Promise<PatchIndex>{
- const response=await fetch(base+'patches/patches.json');if(!response.ok)return {radiusM:1737400,size:0,pixelM:0,patches:[]}
+ const response=await readAsset(base+'patches/patches.json');if(!response.ok)return {radiusM:1737400,size:0,pixelM:0,patches:[]}
  const meta=await response.json();return {radiusM:meta.radius_m,size:meta.size,pixelM:meta.pixel_m,patches:meta.patches}
 }
 export async function loadTerrain(base:string):Promise<Terrain>{
- const response=await fetch(base+'terrain/sp_meta.json'),meta=await response.json()
+ const response=await readAsset(base+'terrain/sp_meta.json'),meta=await response.json()
  const levels:Level[]=await Promise.all(meta.levels.map(async (record:{file:string;size:number;x_min_m:number;x_max_m:number;y_min_m:number;y_max_m:number;pixel_m:number})=>{
   const image=await decodePng(base+'terrain/'+record.file)
   return {size:record.size,pixel:record.pixel_m,xMin:record.x_min_m,xMax:record.x_max_m,yMin:record.y_min_m,yMax:record.y_max_m,h:decodeHeights(image.data,record.size**2)}

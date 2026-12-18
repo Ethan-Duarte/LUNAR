@@ -1,3 +1,7 @@
+16 December 2026 · Historical baseline note. For the current release see START_HERE.md, NOTICE and SCIENCE_STATUS.md. Do not restore an older package over the new tree.
+
+---
+
 # v1.10.0 — primary-data cleanup checkpoint
 
 This is an incremental development release, not a declaration that every

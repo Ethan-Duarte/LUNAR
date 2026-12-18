@@ -39,7 +39,8 @@
     "projection": "simple cylindrical, longitude -180..180 left to right, north at the top",
     "credit": "NASA Earth Observatory (Blue Marble, Reto Stoeckli / NASA GSFC)",
     "license": "Public domain",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Land_ocean_ice_2048.jpg",
-    "note": "Surface from NASA Blue Marble; the cloud layer is generated, not observed."
-  }
+    "source_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/content-feature/bluemarble/images/land_ocean_ice_2048.jpg",
+    "note": "NASA Blue Marble, 2002. Cloud-free composite. Earth map orientation is illustrative."
+  },
+  "generator": "tools/prepare_globe_images.py"
 }

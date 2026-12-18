@@ -1,3 +1,5 @@
+import {illuminationMetrics} from './illuminationMetrics';
+import {recordSkyline} from './skylineEvidence';
 /// <reference lib="webworker" />
 import {dsnCovers,stationAccess,type DsnTable} from "./dsn";
 import { computeHorizon } from "../lib/horizon";
@@ -5,7 +7,11 @@ import { skyAt, ephemEndMs, type Ephem } from "../lib/ephem";
 import { upVector, localFrame, R_KM } from "../lib/geo";
 import { sourceHeight, slopeAt, type HeightSource } from "../lib/terrain";
 import { computeSeries } from "../lib/windows";
-import { type Facility } from "./network";
+import { validateFacilityIds, type Facility } from "./network";
+import { studyTimeGrid } from "./studyTime";
+import {ephemerisCoverage} from './ephemerisCoverage';
+import { browserModelAssumptions } from "./modelAssumptions";
+import { terrainInputIdentity } from "./terrainIdentity";
 import {
   assessLinks,
   evaluateDesign,
@@ -34,12 +40,13 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
     const q = e.data,
       s = q.settings;
     validateSettings(s);
+    const timeGrid = studyTimeGrid(q.start, s.days, s.stepMinutes);
+    validateFacilityIds(q.facilities);
     if (
       !q.facilities.length ||
       q.facilities.length > 8 ||
       q.facilities.some(
         (f) =>
-          !f.id ||
           !["habitat", "power", "resource", "relay", "landing"].includes(
             f.role,
           ) ||
@@ -57,7 +64,7 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
     if (
       !Number.isFinite(q.start) ||
       q.start < q.ephem.t0Ms ||
-      q.start + s.days * 864e5 > ephemEndMs(q.ephem)
+      timeGrid.endExclusiveMs > ephemEndMs(q.ephem)
     )
       throw Error("Study lies outside the supplied ephemeris dates");
     if (
@@ -69,7 +76,7 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
       q.maxTowerM > 100
     )
       throw Error("Search radius must be 0–10 km and tower limit 2–100 m");
-    const dsnAvailable=q.dsn&&dsnCovers(q.dsn,q.start,q.start+s.days*864e5);
+    const dsnAvailable=q.dsn&&dsnCovers(q.dsn,q.start,timeGrid.endExclusiveMs);
     if(s.requireDsn&&!dsnAvailable)throw Error('DSN geometry covers 2026-11-01 through 2027-01-01 UTC only. Choose a covered study or disable the DSN requirement.');
     const cache = new Map<string, FacilityProfile>();
     function profile(f: Facility, azStep = 0.5) {
@@ -90,9 +97,11 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
         h,
         ground,
         q.start,
-        q.start + s.days * 864e5 - s.stepMinutes * 60000,
-        s.stepMinutes * 60000,
+        timeGrid.lastSampleMs,
+        timeGrid.stepMs,
       );
+      if (series.count !== timeGrid.intervalCount)
+        throw Error("Study profile does not match the requested time grid");
       let slope: number | null = null,
         terrain = "Global elevation grid";
       for (const t of q.source.terrains) {
@@ -119,7 +128,8 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
       }
       const costs = new Float64Array(h.elevDeg.length),
         sunDistanceAU: number[] = [],
-        earthDistanceKm: number[] = [];
+        earthDistanceKm: number[] = [],
+        recordedSun={az:[] as number[],el:[] as number[],radius:[] as number[]};
       for (let i = 0; i < series.count; i++) {
         const sky = skyAt(
           q.ephem,
@@ -128,6 +138,7 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
           f.lon,
           ground + f.mast,
         );
+        recordedSun.az.push(sky.sun.az);recordedSun.el.push(sky.sun.el);recordedSun.radius.push(sky.sun.radius);
         sunDistanceAU.push(sky.sun.distKm / 149597870.7);
         earthDistanceKm.push(sky.earth.distKm);
         if (sky.sun.el + sky.sun.radius > 0)
@@ -139,6 +150,8 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
         if (costs[i] > costs[worst]) worst = i;
       const p: FacilityProfile = {
         id: f.id,
+        skylineEvidence:recordSkyline(h,ground,timeGrid,recordedSun),
+        illumination: {terrain:illuminationMetrics(series.terrainSunFrac!,new Float64Array(series.count).fill(timeGrid.stepMs)), effective:illuminationMetrics(series.sunFrac,new Float64Array(series.count).fill(timeGrid.stepMs))},
         sun: Array.from(series.sunFrac),
         terrainSun: Array.from(series.terrainSunFrac!),
         eclipse: Array.from(series.eclipseVisible!),
@@ -183,6 +196,17 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
           model: "1.7-preview",
           dsn:q.dsn?{start:q.dsn.start,end:q.dsn.start+(q.dsn.count-1)*q.dsn.stepMs,stations:q.dsn.stations,stepMs:q.dsn.stepMs}:null,
           start: q.start,
+          timeGrid,
+          ephemerisCoverage: ephemerisCoverage(q.ephem),
+          modelAssumptions: browserModelAssumptions(q.ephem),
+          terrainInputIdentity: await terrainInputIdentity(q.source),
+          batterySizing: {
+            scope: "finite-mission power-only",
+            initialSoc: s.initialSoc,
+            reserveSoc: s.reserveSoc,
+            finalChargeConstraint: "reserve only; no recharge requirement",
+            repeatingCycleValidated: false,
+          },
           settings: s,
           criteria: { earthMaskDeg: q.earthMaskDeg },
           facilities: q.facilities,

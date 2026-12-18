@@ -1,0 +1,43 @@
+.track-panel {
+  position:absolute; bottom:100%; right:0; width:min(885px,100vw); box-sizing:border-box;
+  max-height:52dvh; overflow:auto; background:var(--panel,#171a1f); border:1px solid var(--line);
+  padding:10px 16px 12px; color:var(--text); font-size:13px; z-index:15;
+  --row-name:98px; --row-number:97px;
+}
+.track-panel .track-title,.track-foot,.track-axis {display:flex; align-items:center; gap:12px}
+.track-title strong{font-size:15px; overflow-wrap:anywhere}
+.track-title time{margin-left:auto; font:12px var(--mono); color:var(--blue)}
+.track-title button {min-width:26px; padding:2px 6px; font-size:17px}
+.track-axis {justify-content:space-between; color:var(--muted); font:11px var(--mono);
+  margin:6px var(--row-number) 4px var(--row-name)}
+.track-row {display:grid; grid-template-columns:var(--row-name) 1fr var(--row-number);align-items:center; min-height:27px}
+.track-data{position:relative; height:20px; background:var(--canvas,#0d0f12)}
+.track-data i{position:absolute;top:-2px;bottom:-2px;border-left:2px solid white;box-shadow:0 0 2px #000}
+.track-data svg{width:100%;height:100%}
+.track-panel .track-data input[type=range]{position:absolute;inset:0;height:100%;width:100%;opacity:0;margin:0;cursor:crosshair}
+.track-data:focus-within{outline:2px solid var(--blue)}
+.track-row output{text-align:right; font:12px var(--mono)}
+.track-foot{margin-top:9px; flex-wrap:wrap; justify-content:space-between; color:var(--muted); font-size:12px}
+.v1-time {position:relative}
+.lunar-app[data-clear=true]{grid-template-rows:0 minmax(0,1fr) 0}
+.lunar-app[data-clear=true] .v1-main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
+.lunar-app[data-clear=true] :is(.v1-header,.v1-time,.v1-aside){visibility:hidden;overflow:hidden;min-height:0;padding:0}
+.lunar-app[data-clear=true] .v1-aside{display:none}
+.lunar-app[data-clear=true] .v1-scene{grid-area:1/1; height:100%}
+.lunar-app[data-clear=true] .v1-scene > :not(.v1-canvas,.restore-view){display:none}
+.v1-scene .restore-view{position:absolute;z-index:10;right:12px;top:12px;opacity:.32}
+.v1-scene .restore-view:is(:hover,:focus-visible){opacity:1}
+@media(max-width:600px){
+  .track-panel{padding:8px;--row-name:75px;--row-number:71px;font-size:11px}
+  .track-axis,.track-title time,.track-row output{font-size:10px}
+  .track-title time{flex-shrink:0}
+  .track-axis {margin:8px 0 2px}
+  .track-foot {gap:5px}
+}
+
+@media(min-width:1000px) {
+  .lunar-app[data-panel=shown] .track-panel {max-width:calc(100vw - clamp(360px,27vw,420px))}
+}
+@media(min-width:851px) and (max-width:999px) {
+  .lunar-app[data-panel=shown] .track-panel {max-width:calc(100vw - 330px)}
+}

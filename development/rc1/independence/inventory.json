@@ -1,0 +1,1346 @@
+{
+  "source": "https://github.com/daniel27-space/lunar-navigator/tree/707b035fccbc7829c5ee4cf539c17f0d2d9bb652",
+  "reference_zip_sha256": "f74ed5564e1268fc28e7984b61fa0a63e54bf04864c272ed58f23f784a7724f3",
+  "minimum_token_run": 24,
+  "code_extensions": [
+    ".bat",
+    ".cjs",
+    ".css",
+    ".frag",
+    ".glsl",
+    ".html",
+    ".js",
+    ".mjs",
+    ".ps1",
+    ".py",
+    ".sh",
+    ".ts",
+    ".tsx",
+    ".vert"
+  ],
+  "excluded_path_components": [
+    ".cache",
+    ".git",
+    ".pytest_cache",
+    ".validation-env",
+    ".venv",
+    "__pycache__",
+    "app",
+    "build",
+    "coverage",
+    "development",
+    "direct_sources",
+    "dist",
+    "node_modules",
+    "portable-build",
+    "preview-root",
+    "validation_cache"
+  ],
+  "file_count": 415,
+  "byte_matches": 1,
+  "lexical_hits": 27,
+  "files": {
+    "CHECK_ATLAS.bat": {
+      "sha256": "74b881bab5f835c2a7bb658d916c60b25513b403191982dafd4c65b423ea980c"
+    },
+    "SETUP_SCIENCE.bat": {
+      "sha256": "0555cfdd37bd8dc9891b5a59751c31e3eede1c042ce00475b66aad1a8e8eb24b"
+    },
+    "START_EXAMPLES_ONLY.bat": {
+      "sha256": "d323a21cd9f9c06b627b11881a5fd855c7a547b2be18246d854be39c09214b96"
+    },
+    "START_LUNAR_ATLAS.bat": {
+      "sha256": "71fef094ce9704eda293c129deba0f19dbc549fed242da7b823b68b04cdf213b"
+    },
+    "START_LUNAR_SCIENCE.bat": {
+      "sha256": "eb96b0df71f4bfc27b6f8152c8f92bbd8c9f6af6481a8af0e3f0588404b65827"
+    },
+    "START_LUNAR_V1.bat": {
+      "sha256": "ba334fc07b5466d29aa02d32e774bd69eb45efbba3002883abc266abfc92e5b8"
+    },
+    "engine/lunar/__init__.py": {
+      "sha256": "b9a34afce852d6b17b3ae5e5d3d5211786b77e69abc981dfdf12dae9c5e642fb"
+    },
+    "engine/lunar/eclipse.py": {
+      "sha256": "2e08aa31dd86b7c30c0f9df0aaf52ad2b078f1db148aba7c94d4e9da26d95522"
+    },
+    "engine/lunar/engineering.py": {
+      "sha256": "2876be540a3ff0614bacd8e41fb06c6d68bf6cfbd7f9b84b39cce2fa5c1acd28"
+    },
+    "engine/lunar/geometry.py": {
+      "sha256": "1ee2a0b86244d89aa5f46ab85b0dbbeb907298047485094b22dc8d955d04122a"
+    },
+    "engine/lunar/mission_analysis.py": {
+      "sha256": "95e64abdc004fc18b3931a09e9fd378ba5d55601483e52daad152ade69313c50",
+      "longest_token_run": 24,
+      "reference": "pipeline/ephem/topo.py"
+    },
+    "engine/lunar/model_assumptions.py": {
+      "sha256": "be628400476bbe60634d17078012b24a2449085668239e43ade2969b6f1ae56d"
+    },
+    "engine/lunar/precision.py": {
+      "sha256": "b5330f906d01bcbe28cd2ddf0543ea210a8a24191af31366fcdc382cc51004ef"
+    },
+    "engine/lunar/survey.py": {
+      "sha256": "f0c4aafee50e8e8850fe7fd949f3ff8eb81e988d28173e2ec88be176fdf56cb7"
+    },
+    "engine/lunar/terrain.py": {
+      "sha256": "43c962be51de157d8c1d8c9acad0582924aadd6b4d7b58455db56b14ec5efc3b"
+    },
+    "engine/lunar/terrain_identity.py": {
+      "sha256": "b67a673622c67e702abcbc230bdf84121575fdc02bdb09f0e03329e4d71315f9"
+    },
+    "engine/lunar/terrain_screen.py": {
+      "sha256": "dae8f65be4f311acbd8f72fdee2d52b130107fe70517b5ada9079d09f93bb4af"
+    },
+    "engine/lunar/trade_study.py": {
+      "sha256": "444ddfeca70c8d3e04f5e1d81f1f29c5f84c182a01da910eebca0ea5b7895541"
+    },
+    "engine/lunar/visibility.py": {
+      "sha256": "f5d0706690199e18c955f48eadc432a7226d909463f2a0daa56c01dd0950576a"
+    },
+    "engine/lunar/visual_tiles.py": {
+      "sha256": "26fd51fbf42b2372df78491fb714dfa6abcd6fe47be9ef411591b1badfbacf15"
+    },
+    "engine/scripts/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "engine/scripts/analyze_site.py": {
+      "sha256": "cb0373deb38c5755296d124649d5d2a3dca2263556f295930b80bcc63227fa24"
+    },
+    "engine/scripts/audit_horizon_coverage.py": {
+      "sha256": "074e18839e63dfa2d6388d3772f5ec3d8f5ef3ea8b7cdb41b890f59d53f81f1a"
+    },
+    "engine/scripts/audit_reference_registration.py": {
+      "sha256": "7dac0c6d60ea39d01bfd0a157a3689bceefb77a0675e1f52e2dcddd66597012c"
+    },
+    "engine/scripts/auto_lola.py": {
+      "sha256": "fe8bd1e29e5c41f7a7cc546313165ad29bff53a41fcfc5e99b72bce81908c3c4"
+    },
+    "engine/scripts/build_browser_ephemeris.py": {
+      "sha256": "d9cc2e179096f9da442dbefe5a465a36d462d6b3c9f2c777f3ded135ce3544c1"
+    },
+    "engine/scripts/build_data.py": {
+      "sha256": "d79ce6f354393652437e967a2acc88ee14ca956cec7a0e0a5dc077c2f9311462"
+    },
+    "engine/scripts/build_dsn.py": {
+      "sha256": "6f2006263582e53a87a1b616e59fd7dae117303c867693e95275c0d7faad3934"
+    },
+    "engine/scripts/build_experience.py": {
+      "sha256": "514fa7ebe9a9cd9af34321dc912eafe0f29e8b4c4defa715abafbdef33e71ddc"
+    },
+    "engine/scripts/build_regional_terrain.py": {
+      "sha256": "ba5da9e60c1fbcc5b8abedba5f86bf0fbd55be4755bebc1c92ea2a99a0b0aeb3"
+    },
+    "engine/scripts/check_data_consistency.py": {
+      "sha256": "9ebef4b5b9b70c564235a6db4e3c4ae26a3f32af368c9cc5729b47d2820f5aaf"
+    },
+    "engine/scripts/check_kernels.py": {
+      "sha256": "787936d8c3c3fca08b4829859ccaf50d808d03618bc9220754a9d334ba383d12"
+    },
+    "engine/scripts/compare_jpl_horizons.py": {
+      "sha256": "6e731e929508b315797c55b03696adfa44126517ee8f2f48acdbf0c046940455"
+    },
+    "engine/scripts/create_mock_preview.py": {
+      "sha256": "bac81aa7013d2480ddbd069fec93a4909479bfb34a986aeef33d0cfda05dcb27"
+    },
+    "engine/scripts/download_kernels.py": {
+      "sha256": "dd941ee7a76c7226d3def0c95e34ac960eb6d34035db5f0df500fd1c04986562"
+    },
+    "engine/scripts/export_global_lola.py": {
+      "sha256": "2e2d1e9de81dab9e6619118634aa419797c023c1fd033b3bc48a4c7eecc633d6"
+    },
+    "engine/scripts/export_lola_tiles.py": {
+      "sha256": "745cb2ae266eb3161b904ce6b6d29fc9425551c66b20b99ef4bd4d54648f40fa"
+    },
+    "engine/scripts/fetch_validation_data.py": {
+      "sha256": "06050570a2dc4306c22d2b7fecb545703b2dc20b4c389691da489174b50399a1"
+    },
+    "engine/scripts/get_global_lola.py": {
+      "sha256": "5ce674dcb3c892177f095353a47d65bab02cc7215cd49f0a128231e1d6244050"
+    },
+    "engine/scripts/get_lola_dem.py": {
+      "sha256": "4de69cd93099f2389e8345b53a1f899b98aed56373a1b53b2a9331c9e96d4958"
+    },
+    "engine/scripts/get_lroc_texture.py": {
+      "sha256": "a3ddbd969e41e8738dd2befe1955dc628889d08d59fbb9d68a4bf0bc3e6fa7ad"
+    },
+    "engine/scripts/run_horizon_wheel_match.py": {
+      "sha256": "e3b5fb35970bf0541b15fca8e27d3469959a900600a84701dbda40f8387c13b1"
+    },
+    "engine/scripts/run_validation.py": {
+      "sha256": "cda722b74d8037087adee269644d2d660eb6ffdb7dfcfe933c666c71ceef151d"
+    },
+    "engine/scripts/science_server.py": {
+      "sha256": "6c0ac6d52159b31f77160db1d90981eda5c28dde86a87354ba7538deaa9d63bd"
+    },
+    "engine/scripts/survey_sites.py": {
+      "sha256": "8e0c78574e6d4a16b575bfd1e992466a07402397263dc6c3edae3a55b718b706"
+    },
+    "engine/scripts/sync_frontend_data.py": {
+      "sha256": "0f63b37753d0b9f372a96c53cb86dfd90539c1355479186f349c2333ee065316"
+    },
+    "engine/scripts/upgrade_lroc_4k.py": {
+      "sha256": "bf5c7aabfe227009c02a8e92c4626a90819471db15121ef553973126a1751eb8"
+    },
+    "engine/scripts/validate_common_benchmark.py": {
+      "sha256": "c7caa524c362a493e5aa3fb5d168921baeb3f1f180559e9db0410a602390049a"
+    },
+    "engine/scripts/validate_jpl_auto.py": {
+      "sha256": "aac465611d2a102275f62f16264e8cbc2b505c5aaaca82195de34019b23e892c",
+      "longest_token_run": 64,
+      "reference": "pipeline/ephem/horizons.py"
+    },
+    "engine/tests/test_audit_horizon_coverage_cli.py": {
+      "sha256": "51bbbf370142a2e54c3a28daea42a17c2bedbb5a322d310f5c75099c3f26eb67"
+    },
+    "engine/tests/test_auto_lola.py": {
+      "sha256": "5b0de4ffe66623878aa574eef97f8887ec7bdad7200fcf13dfebb30c1133bd61"
+    },
+    "engine/tests/test_core.py": {
+      "sha256": "6da9de07cf2fc82c7b48538ba5919dfc358df0c03ee0246fb76cee6b5208d238"
+    },
+    "engine/tests/test_data_consistency.py": {
+      "sha256": "37127b73d77bbfdcb3e824b7ed6d11cf86c218d6436b6da59e345642545c48a5",
+      "longest_token_run": 24,
+      "reference": "pipeline/patches/test_patches.py"
+    },
+    "engine/tests/test_decision_support.py": {
+      "sha256": "f8b90c554effec1b59499e66979d072529b9d20e62dbe6dc85a6770a7795f541"
+    },
+    "engine/tests/test_eclipse.py": {
+      "sha256": "a9a767985bd5907e219001366f91254c22de427b5c7a4474890c94c3724bba53"
+    },
+    "engine/tests/test_engineering.py": {
+      "sha256": "c63ae6b711312c93b27f529af41d84a6cbf24f58bb49e39ffcc6e3da8c061467"
+    },
+    "engine/tests/test_global_export.py": {
+      "sha256": "5111f3e94759017846a6223bc2dc39a87162f4cfedd5cd6f266c4ac635c6526c",
+      "longest_token_run": 24,
+      "reference": "pipeline/patches/test_patches.py"
+    },
+    "engine/tests/test_horizon_sampling_coverage.py": {
+      "sha256": "4346ee0556f484516419d42f378482bb318d53e1fa395c1d50c4aa96b2c2f8dc"
+    },
+    "engine/tests/test_mission_analysis.py": {
+      "sha256": "7ba2d94956c63c7f652e1323789845f075b47b8d0ddf0ec71ae24618879c0fcf"
+    },
+    "engine/tests/test_model_assumptions.py": {
+      "sha256": "c7f5970d78049bd3a13220fc1fa13741f4ae77f701970a038fb8c206334f0550"
+    },
+    "engine/tests/test_polar_cap.py": {
+      "sha256": "f05f20a1b2a808fc9f45b5e139f3b3de196ac7cd3fe26d23fbe5f3513f5f4e41"
+    },
+    "engine/tests/test_precision.py": {
+      "sha256": "ce4970966ffd2ece0fe6c496b339ddce5cfa88ca19f7eec4a30b75430b279bd6"
+    },
+    "engine/tests/test_regional_terrain.py": {
+      "sha256": "a04eb6e799165213266608afdc07b3142f8f96dc7ff10550420f54bb9fbee970"
+    },
+    "engine/tests/test_survey.py": {
+      "sha256": "901d611e666abc893fc48eb76962ab81d4f3c171e09028914d1ebfa470d2c2d6"
+    },
+    "engine/tests/test_survey_cli.py": {
+      "sha256": "da796ac8d60d816da664d38f8279447b5dc98bf6bc57c04e425512a6e1828c9e"
+    },
+    "engine/tests/test_survey_details.py": {
+      "sha256": "f7cf0326754013c047a0514ce7cd5053e351e8d6d7d7645067f4035aa5ab88c9"
+    },
+    "engine/tests/test_terrain_identity.py": {
+      "sha256": "87884a5dae6738cdfc430f9b34ad46fb902a3e440063620c7bc88bab4b054487"
+    },
+    "engine/tests/test_terrain_nodata.py": {
+      "sha256": "2d272737be386d5d24e3575865b50faaa554b58a652f78a1828b2b150afa6a1c"
+    },
+    "engine/tests/test_terrain_screen.py": {
+      "sha256": "e7fdd902af5ddacb9aad7eb911d2d2eb8643b15fb47ab66dcf21d93ec8889e61"
+    },
+    "engine/tests/test_visual_tiles.py": {
+      "sha256": "71a29e137c5e62c874ab79ffb903b724f434637e9cde0b642e4a56d79460bb79"
+    },
+    "frontend/index.html": {
+      "sha256": "5eb9506453db91dfe03b20e383f53b3896d6437fc10f09317f50ef0d0d27ef85",
+      "longest_token_run": 35,
+      "reference": "web/index.html"
+    },
+    "frontend/public/data/dsn/stations.bin": {
+      "sha256": "4bef3e1ad4de47b0320b9bbc5f2e4124f4266ece8f3d0aa4ae2907ea97104341"
+    },
+    "frontend/public/data/dsn/stations.json": {
+      "sha256": "c120a2569889d8d4ad726bcd8b12691d269a8ced914bcb4cdd6c6b4fc816b48d"
+    },
+    "frontend/public/data/ephem/ephem.bin": {
+      "sha256": "fd1b472bf2a2bf0fae30ac72ab7ebf73685ba385fcbf9db26660fc762f6684cc"
+    },
+    "frontend/public/data/ephem/ephem.json": {
+      "sha256": "7d39e7eabde42c8f2c92f0238f1bb787fc7fb3f796e3dba8a91ef0571d16883e"
+    },
+    "frontend/public/data/ephem/validation_vectors.json": {
+      "sha256": "5363970ba6eba4b4246c75397d9f5b6ef671ee47293b5eaf829aeef3f5498af8"
+    },
+    "frontend/public/data/globe/earth_2k.jpg": {
+      "sha256": "d4dc80a6ef571939d0abe04a9bed3d3d1e6cd63e59514be1c5e43a6b069e6f1e"
+    },
+    "frontend/public/data/globe/globe.json": {
+      "sha256": "0a5cfdc7193262f789d6613f6c9c2fb9d652facd9eee23b8f9472f246a2ac516"
+    },
+    "frontend/public/data/globe/lunar-provenance.json": {
+      "sha256": "dc6be349f822b90be3983f315a2ed71da25cb5843c001d689da43091298c3491"
+    },
+    "frontend/public/data/globe/moon_color_2k.jpg": {
+      "sha256": "896bb9b4be116754bf9e9eaae4cf65921da7e2097b7025d5ea20f2b39916518f"
+    },
+    "frontend/public/data/globe/moon_color_4k.jpg": {
+      "sha256": "38bb00f9521188bb6c6e29aacd82e71736a0c589edbb8eadd3f929d4bd174606"
+    },
+    "frontend/public/data/globe/moon_dem_native16.png": {
+      "sha256": "52070e4ec4d2a6221d6fed34c7f49a974879d70e8c002d880f61f1ff428a0d77"
+    },
+    "frontend/public/data/layers/earth_avg.png": {
+      "sha256": "80b3106055d450a6e8e401e754a53daa6a466c03430c4bffabd98befffd6baaf"
+    },
+    "frontend/public/data/layers/layers.json": {
+      "sha256": "0180910f8f91d2041fff5336d79247c4ddd71d7cb2902d6c0ffe0c92da497f2f"
+    },
+    "frontend/public/data/layers/psr.png": {
+      "sha256": "093cff5ceefcd07fadccb1ee7b00160fa5d88a70f6fb257fbbf8cc874eb6a2bb"
+    },
+    "frontend/public/data/layers/sun_avg.png": {
+      "sha256": "fcf1817ce8bd96251a60d66bc6f679aa3888f290540230e4b28b8b99ad0dcde1"
+    },
+    "frontend/public/data/missions.json": {
+      "sha256": "3478704e0a871218bdb8027aff1cc079e8bf21a8be95da10e51fb3d94c68a418"
+    },
+    "frontend/public/data/patches/apex-cp-12.outer.png": {
+      "sha256": "f390b8c6f88f85ccbaa3aa2c2c1de14046c40dcaf4918a93002c377615fca5f0"
+    },
+    "frontend/public/data/patches/apex-cp-12.png": {
+      "sha256": "8257b5e007aebbb35fd9195e47c775ed2ae82cd7f99fa11b917b3c9b1bd24f00"
+    },
+    "frontend/public/data/patches/apollo-11.outer.png": {
+      "sha256": "90d8a9e44c4479091966f0695b5bd9fbf8f7d15dccbee771743e56c4de8342f1"
+    },
+    "frontend/public/data/patches/apollo-11.png": {
+      "sha256": "9bb0b6a0f58d64eedbe3986953d06bae550274531ccd0c013dec09a594f98e03"
+    },
+    "frontend/public/data/patches/apollo-14.outer.png": {
+      "sha256": "2fc531819ef11e37b8ecb65b28ada0fb79426447988bc3e8be92dc0faf023f5c"
+    },
+    "frontend/public/data/patches/apollo-14.png": {
+      "sha256": "bab7b059a2298a6691cdf5b420a70d21451a36d4dd55274954d575c149072d3e"
+    },
+    "frontend/public/data/patches/apollo-15.outer.png": {
+      "sha256": "e2d9546a49537446cf0b32f467bd6fdb576fa763dbe1294cfd3d0696fc06ddbd"
+    },
+    "frontend/public/data/patches/apollo-15.png": {
+      "sha256": "d54ce284eff099b6067e39d9237d16c762d329b1e25b92363f186ed7e72d0819"
+    },
+    "frontend/public/data/patches/apollo-16.outer.png": {
+      "sha256": "271add84f130d3fd9654817818b899ef96dc7cf0b2694e5d78eff897a5f821bd"
+    },
+    "frontend/public/data/patches/apollo-16.png": {
+      "sha256": "16fc41ae5d6ab546833d9b549a9e0d9f0e5bd8300466202460d2d355135e5558"
+    },
+    "frontend/public/data/patches/apollo-17.outer.png": {
+      "sha256": "7e9e921a18abf948dac4797fdb44e7b429ae33862d268322ae5f1fc16f810cfc"
+    },
+    "frontend/public/data/patches/apollo-17.png": {
+      "sha256": "b00313e447ad2bac3036c60d79d41da0a207b8ba6707e71c08e72ab4625782c4"
+    },
+    "frontend/public/data/patches/beresheet.outer.png": {
+      "sha256": "88cfe294060a55d6fae5d5bf2f3b060d2b481355e62af967360d1c68a2cc803e"
+    },
+    "frontend/public/data/patches/beresheet.png": {
+      "sha256": "40b523cbef98eb89e8fb4be2e6d54bc15a86b92e3121a91b43dd6dd4dc6f2778"
+    },
+    "frontend/public/data/patches/blue-ghost-m1.outer.png": {
+      "sha256": "13eae65a71f2c2fc083e06132c5475e9527b87274f9c3d5214d640ca3d2ed8cd"
+    },
+    "frontend/public/data/patches/blue-ghost-m1.png": {
+      "sha256": "bdcbdb98fae48428027af88541b0041dc43038713a793289d432408c41b61659"
+    },
+    "frontend/public/data/patches/blue-ghost-m2.outer.png": {
+      "sha256": "52311eb79e85e61627a4a9f99aa8259303696904ff3eedd33ba9321333b6c71b"
+    },
+    "frontend/public/data/patches/blue-ghost-m2.png": {
+      "sha256": "9ad551a7a1b307ec65fae4bdfa422029b72807153329e49e6fa95919757b286e"
+    },
+    "frontend/public/data/patches/blue-ghost-m3.outer.png": {
+      "sha256": "2cc5b225725885bdf12cd9d8c016d587b363ea8ca2c336341025b94dd1c16eb1"
+    },
+    "frontend/public/data/patches/blue-ghost-m3.png": {
+      "sha256": "b9b5d6ebf02d565caa6d3310e9b625c04dacee9650c928b2c5557e5af83dea02"
+    },
+    "frontend/public/data/patches/chandrayaan-3.outer.png": {
+      "sha256": "b6fc6096f7efa88185459337278aced979350a7f966417750ffb8eefb50b4639"
+    },
+    "frontend/public/data/patches/chandrayaan-3.png": {
+      "sha256": "9b46fcff0f8707a114caa4abcf4d553e8d683dccf909e83cfe426ec3697ae1a3"
+    },
+    "frontend/public/data/patches/change-3.outer.png": {
+      "sha256": "f0355b69109686919161acf7ad2aef6701d9c85cdd59c07d118991e1f480f1a9"
+    },
+    "frontend/public/data/patches/change-3.png": {
+      "sha256": "0db163c70a580dc0b6fe07ceac76261ff8aa8e42c4433a1b5c02e4dd3c9775b3"
+    },
+    "frontend/public/data/patches/change-4.outer.png": {
+      "sha256": "1e62132859e58ea5444ccda7f1250946f1a53376cbaee992048763f7b0eb91a0"
+    },
+    "frontend/public/data/patches/change-4.png": {
+      "sha256": "9afd372bda8526940b709034b85d164edab7b9c14f99e86cf9981041381ba9ea"
+    },
+    "frontend/public/data/patches/change-5.outer.png": {
+      "sha256": "d172c6f9a5a40be4ff15b61e71311201fc19b000c439f6fdb3e6cc8715dce9eb"
+    },
+    "frontend/public/data/patches/change-5.png": {
+      "sha256": "cc193f120a997f1a7cee429f714395bb248f161ac647cca711e8baac5c5a0974"
+    },
+    "frontend/public/data/patches/change-6.outer.png": {
+      "sha256": "1f2d46f9cb834089e1beaea56f6e0f1215ac77e01d33e4fe6fb43923c0a3f9ac"
+    },
+    "frontend/public/data/patches/change-6.png": {
+      "sha256": "feb6a028bc154b8c7448d1f622361348f9bd1887cb362dfcf094e8d6806084db"
+    },
+    "frontend/public/data/patches/connecting-ridge.png": {
+      "sha256": "56d3051c32bb106f5e4eb8665ec13f26860b06dd643ab8d5402181110a517782"
+    },
+    "frontend/public/data/patches/de-gerlache-rim.png": {
+      "sha256": "b05f583499416ea2e2a0ce90078cdef3783fa4bfbf154a0739e8a5115475aa04"
+    },
+    "frontend/public/data/patches/griffin-1-20m.png": {
+      "sha256": "a6886449974315df55637051c8512b57420ae5de7ff2dbd99450db16cb46d841"
+    },
+    "frontend/public/data/patches/hakuto-r-m1.outer.png": {
+      "sha256": "cbf70ebb0a1eae4834ea30adb4ce6b3e3fad3bfeac0ed3f7c770489bc64cdaef"
+    },
+    "frontend/public/data/patches/hakuto-r-m1.png": {
+      "sha256": "b4166c973703c0a12c7f01d90b0f39e63be3f4c5d9891d00a43ce4f369908653"
+    },
+    "frontend/public/data/patches/hakuto-r-m2.outer.png": {
+      "sha256": "aaa0aa2f04f241438552fab79c779ab6c406ed958193a25f989f38797f0b0867"
+    },
+    "frontend/public/data/patches/hakuto-r-m2.png": {
+      "sha256": "53bfd6c4879334e5b4556e97f8773ed2195a5448a86687208f61b205b1b9800d"
+    },
+    "frontend/public/data/patches/im-1-odysseus-20m.png": {
+      "sha256": "abe54e1d07fa37c75af2b6054274cf65035c314d1f8caacba544e6e0b552ce2d"
+    },
+    "frontend/public/data/patches/im-1-odysseus.outer.png": {
+      "sha256": "ccf9461f94b3989d85d80e816ed05857f0d25b0cfcc0517bda8f5737f40cfc51"
+    },
+    "frontend/public/data/patches/im-1-odysseus.png": {
+      "sha256": "fc93096aed2d9e6fdd755d327a4fa5cc7f7e13c9955eda0f80813fefa98a8978"
+    },
+    "frontend/public/data/patches/im-2-athena-20m.png": {
+      "sha256": "9a94fb3b92b87f879a6b9f48bc5a8e8279ae97d1640d1aff9a1cf7740b16ae49"
+    },
+    "frontend/public/data/patches/im-3.outer.png": {
+      "sha256": "236d52fc5a6d6b0b98bea98c57f94e4a394ce8882fa05f8ad668f49842ec1977"
+    },
+    "frontend/public/data/patches/im-3.png": {
+      "sha256": "af92ae070ebe3247fd82c3538561c3c60675acf7a32115c60c7339cccf9bbfc9"
+    },
+    "frontend/public/data/patches/lcross-centaur-20m.png": {
+      "sha256": "35c7ba5285fd56bb7b5ba99fe2ffa6cf790a365020509736463ebeb0361737b7"
+    },
+    "frontend/public/data/patches/luna-13.outer.png": {
+      "sha256": "1d710c3db42592ee5691d257f1888e8de55d19e9e8f9fd6c399040eafd43fe80"
+    },
+    "frontend/public/data/patches/luna-13.png": {
+      "sha256": "546716ea29366451c49108ea98a63f3668a660ff71bbec02aab07961a586cbd0"
+    },
+    "frontend/public/data/patches/luna-16.outer.png": {
+      "sha256": "60921222b286a5fa509921a2e1c24332638894c16f66883e94ac5742e3687c28"
+    },
+    "frontend/public/data/patches/luna-16.png": {
+      "sha256": "b98b67719c925e1858fc9cff796af3d6387c45f09d5b9da00a477edbd1afd566"
+    },
+    "frontend/public/data/patches/luna-17.outer.png": {
+      "sha256": "68560d0bff5c0b7162755c3663fba5503d9a4735b37daa676afc2a873d3c6482"
+    },
+    "frontend/public/data/patches/luna-17.png": {
+      "sha256": "34edeed201888624ac1dc9f47b1db48df549b2a752eaf5870bea83e2c341662b"
+    },
+    "frontend/public/data/patches/luna-20.outer.png": {
+      "sha256": "21e92d13a157a573c12041501580b8413dca5571df500565538e8f9ad35cd0bc"
+    },
+    "frontend/public/data/patches/luna-20.png": {
+      "sha256": "493615e8f5b1942a2e6b4164eaafe560cf741c052e41979fd02562ee514722c0"
+    },
+    "frontend/public/data/patches/luna-21.outer.png": {
+      "sha256": "c12ee378922a5ebe279e21c423f3aaef0442795f14e3fde5db4eff5e60ba369c"
+    },
+    "frontend/public/data/patches/luna-21.png": {
+      "sha256": "9573d2d962a36584f5dae1336b87d11bab8b5b2ffe2c365480674eeb9c0dfb68"
+    },
+    "frontend/public/data/patches/luna-23.outer.png": {
+      "sha256": "26385a679430dd6b3634fcc35cab5d20927b526e013969614584c58f2a5c3d89"
+    },
+    "frontend/public/data/patches/luna-23.png": {
+      "sha256": "9786f18e6f908d80c8cf75b7d89c249d1457050775fa4340e1a927d5f866c538"
+    },
+    "frontend/public/data/patches/luna-25.outer.png": {
+      "sha256": "5bda4bb9697e9a029e05ef6bd5f5cd52a59c54a3ce209feded8d3eff489e2a67"
+    },
+    "frontend/public/data/patches/luna-25.png": {
+      "sha256": "b362729427a6471412164623a1dadeef7c5f19815b82b8420600eb31b557d877"
+    },
+    "frontend/public/data/patches/luna-9.outer.png": {
+      "sha256": "54ad6f88832f34c82033094f25c21c7059212059960492f723faa81bf3f9d941"
+    },
+    "frontend/public/data/patches/luna-9.png": {
+      "sha256": "40f7567da65351db1b2bd9560dff683dde1f80164530ada4ecca150fe1c8db66"
+    },
+    "frontend/public/data/patches/malapert-massif.png": {
+      "sha256": "6231b8e6de8656ca12fee86cdd2f445d63189d834995dbc08b9e1dd854533a5e"
+    },
+    "frontend/public/data/patches/patches.json": {
+      "sha256": "25e00da0b27c933cecf4c7f484ed7ab25fa43ff30b7bb050240b5d09cdc42cb4"
+    },
+    "frontend/public/data/patches/shackleton-rim.png": {
+      "sha256": "f33a240ecbb7a4bc4e2208db32c237f937eaf56722adcb766a4dd1b8d9e0b160"
+    },
+    "frontend/public/data/patches/slim.outer.png": {
+      "sha256": "f08e2a77b01e0344e4e06dab244821f5b574b7fac171f8aa95078dfacbabf297"
+    },
+    "frontend/public/data/patches/slim.png": {
+      "sha256": "d5014dbfa82da078aa2fb5ce05cb44b502c342870cc195a94c08578b527cbfaa"
+    },
+    "frontend/public/data/patches/surveyor-1.outer.png": {
+      "sha256": "d6d13231a9f74f4d976d122b02127d5381398e6159cb598d63013a33b4428d4d"
+    },
+    "frontend/public/data/patches/surveyor-1.png": {
+      "sha256": "82b669fddb8aba31390f75a686b4f7a11dc2234115a8cc883ccff907a5507bb3"
+    },
+    "frontend/public/data/patches/surveyor-3.outer.png": {
+      "sha256": "6dbc8761e40972d03cac2726a27e323081f57ce24af5f00346c70175e0315f07"
+    },
+    "frontend/public/data/patches/surveyor-3.png": {
+      "sha256": "af55c188d06009e6241e09e3b6795bdde26074e7a5855aab419b4ad2fb660fb1"
+    },
+    "frontend/public/data/patches/surveyor-5.outer.png": {
+      "sha256": "3a93c6c67a2fe22aab127021450c9d794ee08c18f53184ea9fef4a96fc4f9a44"
+    },
+    "frontend/public/data/patches/surveyor-5.png": {
+      "sha256": "cc09555dba06bb0ef3b3e4b7ed62bacbc2862a82e36f3eedd89fe18136cf0671"
+    },
+    "frontend/public/data/patches/surveyor-6.outer.png": {
+      "sha256": "4bfa3036aa24727b03be1c350fba9c65382378ec95c4f631c2ddfb4eef87d9fd"
+    },
+    "frontend/public/data/patches/surveyor-6.png": {
+      "sha256": "b28a92fd77b9c59592321c614e15e22aa66c20c3bea00db1699e469c8414b87c"
+    },
+    "frontend/public/data/patches/surveyor-7.outer.png": {
+      "sha256": "8608ac0317ef6a48c4a7f6ac6a65915c5e0f5f1aca175cb05c8a53133970fcbe"
+    },
+    "frontend/public/data/patches/surveyor-7.png": {
+      "sha256": "c81118daa24c58e50213588c3af7ed3978b2055ceb64ca9a35ee6137db1ec842"
+    },
+    "frontend/public/data/patches/vikram-chandrayaan-2.outer.png": {
+      "sha256": "3e2565cf5552b389b97224fd191201d5d673aa6c0a12e45b2ad27d9bb03eaa4a"
+    },
+    "frontend/public/data/patches/vikram-chandrayaan-2.png": {
+      "sha256": "3893b54d33445e097076eee4dfaed7f1f30b1f7c84b1b1c6b83495b2c7d21b50"
+    },
+    "frontend/public/data/terrain/sp_dem_L0.png": {
+      "sha256": "d6d460ba908586d8309800c088daaf2d3d1e06ed319680a7856076639a84596b"
+    },
+    "frontend/public/data/terrain/sp_dem_L1.png": {
+      "sha256": "56f8b94109e08fda8772cf8501a52c0eac375f8666b0fe37ac368bad58cb101f"
+    },
+    "frontend/public/data/terrain/sp_meta.json": {
+      "sha256": "0b4f4e8268f56a63fe9ce82968e45ee698af11961998d2dbf3b4712f7b45ce00"
+    },
+    "frontend/public/data/terrain/sp_slope_L0.png": {
+      "sha256": "74563e3b8c3ddad59477de0c635cc906ea355f67fd656dcc97aca6d94cea0e36"
+    },
+    "frontend/public/data/terrain/sp_slope_L1.png": {
+      "sha256": "e45682be43100901a83fd764eeb061963c7b75947dfc3a19bd86463b4b002a35"
+    },
+    "frontend/public/favicon.svg": {
+      "sha256": "7e393c25e6f0743e4ae1a93182c7d142946913f70badb67d21b84847192894ff"
+    },
+    "frontend/public/lunar/data/dem/earth-control-local-80m.png": {
+      "sha256": "48cf9e3e12d1d4e2ce17831b53494729bd8f6bc24d1006d5276ed0837654d87c"
+    },
+    "frontend/public/lunar/data/dem/ridge-local-20m.png": {
+      "sha256": "a857bb15776bffa541fa13f22dde225d3f6826de6158d43d8c758282404e3d2a"
+    },
+    "frontend/public/lunar/data/dem/ridge-local-80m.png": {
+      "sha256": "01c096f90cc52e37f943dfb99e7f85cf3e9ccc4dcbce4757daebc2bc91253125"
+    },
+    "frontend/public/lunar/data/dem/terrain_sources.json": {
+      "sha256": "94a673a9e463986523d2e99a1d5e2322c72186a33986a376d74d7426a66f2cfb"
+    },
+    "frontend/public/lunar/data/ephemeris.json": {
+      "sha256": "509c626238fc52eb4bb0ec928eef915cb477d227f108938abf4c20a9883333eb"
+    },
+    "frontend/public/lunar/data/manifest.json": {
+      "sha256": "10c9934aa24373cb389aedda887e707721815f5ae69ea54fdab44cf3a1805a3e"
+    },
+    "frontend/public/lunar/data/sites/earth-control.json": {
+      "sha256": "20dc56da7aed8f4fe94fea9c72ca13f3aaceadd4a943b95d2be83dc50a3013c2"
+    },
+    "frontend/public/lunar/data/sites/ridge-10m.json": {
+      "sha256": "c54228a5d265418ecbcbd39b4a5bd0cd2e879fe52749dc1127fbcded6a02b638"
+    },
+    "frontend/public/lunar/data/sites/ridge-2m.json": {
+      "sha256": "aaf679270ffb83f848c2304700b3de46b998a9eddf1d7bb960205183836f6623"
+    },
+    "frontend/public/lunar/data/terrain/earth-control.json": {
+      "sha256": "9a8dca8ab1d4310a79fe6f166f2dc6cc0745c0d4dd710571e54f41d0232375c7"
+    },
+    "frontend/public/lunar/data/terrain/ridge-10m.json": {
+      "sha256": "74ead833e36152e4db24ef6468158bffa4643376fcaf2f8cc29bf53c6575d715"
+    },
+    "frontend/public/lunar/data/terrain/ridge-2m.json": {
+      "sha256": "3d647fa858d1ffc8351e518b373ca1ee47e075d58382c69a4085aecf4400925f"
+    },
+    "frontend/public/lunar/evidence/HORIZON_WHEEL_AUDIT.md": {
+      "sha256": "a4d8c3a6ddc40570afba3ce4d813762df673e006cf710da41f85e58b2510ea82"
+    },
+    "frontend/public/lunar/evidence/NOTICE": {
+      "sha256": "91fea73aac04bf9f0989600890b41fdd1715a14d39ebb62891787c057d22d92e"
+    },
+    "frontend/public/lunar/evidence/SCIENCE_STATUS.md": {
+      "sha256": "13525dd24735a30914826e68e8d4a9be05389fbfe9e53b256a9e4d26a61d9cea"
+    },
+    "frontend/public/lunar/evidence/V1_5_VALIDATION.md": {
+      "sha256": "39b341b07cad34284650b5006eedcac75d1ee08d24229a2122c0d989861d1daf"
+    },
+    "frontend/public/lunar/evidence/V1_6_SCIENCE.md": {
+      "sha256": "3c9060a7a10e77b1f2872419176e3819d98f66d020673c5b0ab97b039cd45bfa"
+    },
+    "frontend/public/lunar/evidence/V1_7_SCIENCE.md": {
+      "sha256": "fb2cabfab679dc810db1c7491b5f023cf28a94e1683e9ab27b841bf49e12a627"
+    },
+    "frontend/public/lunar/evidence/reports/VALIDATION_STATUS.md": {
+      "sha256": "0560aacc5771423c9fd8b1f226201c1cad15b2e925c25760f920dd07d6aae3ba"
+    },
+    "frontend/public/lunar/evidence/reports/validation_v091/common_benchmark.json": {
+      "sha256": "4814aca8adde209c4a90051b900d60a97e6255529218b0bd6c65caf5c2b16928"
+    },
+    "frontend/public/lunar/evidence/reports/validation_v091/maps.json": {
+      "sha256": "d7f3ed0f3729cfeafb2f7a04b459e8dbbde0382f858ba525194a62894fecd259"
+    },
+    "frontend/public/lunar/evidence/reports/validation_v091/run_manifest.json": {
+      "sha256": "cd65676d562af4f999ddc38bd5e6054ac278e38d06d4012f91c7654801cc7c97"
+    },
+    "frontend/public/lunar/evidence/reports/validation_v091/summary.json": {
+      "sha256": "35d2d8a9f4ac4d0a86c7d76bd83923215981da5ec5a10f8f4213d81e5b0a0b70"
+    },
+    "frontend/public/lunar/examples/spatial-after.json": {
+      "sha256": "965e100ccddcd12b3eda99a270d31ee303eb5dfd5c15cbf7ffe0b5bd4277272d"
+    },
+    "frontend/public/lunar/examples/spatial-before.json": {
+      "sha256": "32a1bfce6a796ccf0cff367e1eff6153838ec18c8ae86a6f2cc934b1f5e40cd1"
+    },
+    "frontend/public/lunar/history/apollo-11.jpg": {
+      "sha256": "4650f52b92c0b5ea8a3e86883fea26cd409573250cd2eaccefa69757cf7f61f2"
+    },
+    "frontend/public/lunar/history/apollo-15.jpg": {
+      "sha256": "f405a924741d70cdee253484b14233e19737961931f2e671582351116e5ff969"
+    },
+    "frontend/public/lunar/history/apollo-16.jpg": {
+      "sha256": "83edfc72c4d4d0217d53cc13c84132c0cc831cbdb68ff892a8b95e7b36d7f110"
+    },
+    "frontend/public/lunar/history/credits.json": {
+      "sha256": "0dfea553ca97736159606dc68137f2cb61fc1351121e10cd214b372cfc9dc00c"
+    },
+    "frontend/public/lunar-build.json": {
+      "sha256": "c5195b149328b4306369a47da44ae5c9022e7746f6aca3ccd44c68b01dd390fc"
+    },
+    "frontend/src/App.tsx": {
+      "sha256": "afa5ddcde064c20a937c45e2670e4cd98de0c385b12d33993d1c137e32aa92b0",
+      "longest_token_run": 29,
+      "reference": "web/src/App.tsx"
+    },
+    "frontend/src/index.css": {
+      "sha256": "e6f0cc6d84ebb154133ffcb7a353693c293a9a3922bebe091687224c5a35b3ce"
+    },
+    "frontend/src/lib/assets.ts": {
+      "sha256": "c1dcf65375da0dd5dedb256d51e6497d4fb36aa4c3e4f13ce8262f4afbb6671d"
+    },
+    "frontend/src/lib/assumptions.test.ts": {
+      "sha256": "50ccacfa9b44bb277787e873fc4f4a3d08992483c9fe11c915e75e594ca1d53a"
+    },
+    "frontend/src/lib/assumptions.ts": {
+      "sha256": "6c9c461a7bf4591b45b26130a2f514b79ed69da20b182a70e612a2898f2a6713"
+    },
+    "frontend/src/lib/ephem.ts": {
+      "sha256": "bc402f1198233dd66e551881a5cec0ebe7ae61ee244399e5a8b536570652e692"
+    },
+    "frontend/src/lib/ephemLoader.test.ts": {
+      "sha256": "1cf185ed39e647243597c11a48caacd6dc585ce8ff3fd335af20a4f231913a59"
+    },
+    "frontend/src/lib/finder.ts": {
+      "sha256": "03284444a1671dd1d0b3049795987618da56cbe2c59f7adb33525a90608d2ffb",
+      "longest_token_run": 73,
+      "reference": "web/src/lib/finder.ts"
+    },
+    "frontend/src/lib/geo.ts": {
+      "sha256": "fcd59f79de8b97c569e7780ed39ce680aaa020c7168d74bff5831556baebedbd",
+      "longest_token_run": 44,
+      "reference": "web/src/lib/geo.ts"
+    },
+    "frontend/src/lib/globalDem.ts": {
+      "sha256": "cf07492bf449b625a27dfecc7eb01e7812f79bf1dc746112d623efbe26cbc144"
+    },
+    "frontend/src/lib/horizon.ts": {
+      "sha256": "ff7061992bb51ef77987df08557213b0948bcb8038b769bb51674cf0e6e98e53",
+      "longest_token_run": 30,
+      "reference": "web/src/lib/horizon.ts"
+    },
+    "frontend/src/lib/landing.ts": {
+      "sha256": "7b949bb277770453dbeea08562cda5ad4e88517c019b47d30e74ecd8b69de621",
+      "longest_token_run": 52,
+      "reference": "web/src/lib/landing.ts"
+    },
+    "frontend/src/lib/terrain.ts": {
+      "sha256": "cfba888ac4c492a1d580c8d5aef7d11f24529de5aab5aa1b5f1d13e7293b483c",
+      "longest_token_run": 90,
+      "reference": "web/src/lib/terrain.ts"
+    },
+    "frontend/src/lib/testData.ts": {
+      "sha256": "ed4c2c3633190994344ad3d21eb01a741d086d2ffd4b79a27254aecb2bf69360",
+      "longest_token_run": 26,
+      "reference": "web/src/lib/ephem.ts"
+    },
+    "frontend/src/lib/windows.ts": {
+      "sha256": "ba611e7d64921dcf2ef6e86f86c72dccf643d10cb380400d5a221972961a8a36",
+      "longest_token_run": 75,
+      "reference": "web/src/lib/windows.ts"
+    },
+    "frontend/src/lunar/BaseComparison.tsx": {
+      "sha256": "16c3d7bd6b3a3d966fe63de5c44e07fed66badb4cd91b027ed8a5aed260d92d9"
+    },
+    "frontend/src/lunar/BaseOverlay.tsx": {
+      "sha256": "4adae2fc151e3685caafb54d9853fa448724ad356bcf042dab9f048621b9783d"
+    },
+    "frontend/src/lunar/BasePlanner.tsx": {
+      "sha256": "46bd9de44d765a10cbf05544367e94348bbe0f37e1e4fe8621a9ccfb7cae0b1c"
+    },
+    "frontend/src/lunar/BasePlanner.ui.test.tsx": {
+      "sha256": "74dad9549e89434fd9b91b50469647173d05976db1f967257214f9f2fa12aefb"
+    },
+    "frontend/src/lunar/CoverageEvidence.tsx": {
+      "sha256": "67e51e7006bcacfe0d836a30ed6d4c8db39700b064037fe5d78b9b55abae5d19"
+    },
+    "frontend/src/lunar/EpisodeBudgetEvidence.tsx": {
+      "sha256": "ec49bdd0ee31d0c30efcf14db516c1e8b8b738aa7e263386bb3301c3050f1d70"
+    },
+    "frontend/src/lunar/GenerationChart.tsx": {
+      "sha256": "548a8a4b14ca3b8c92803169d958c687b197ab08233781d1128b0aeeb0eb4445"
+    },
+    "frontend/src/lunar/GenerationChart.ui.test.tsx": {
+      "sha256": "f37706d650115ffc150176029bfd0273fca9bc7a7d9c77086103643b96f0bf54"
+    },
+    "frontend/src/lunar/HeightInspector.tsx": {
+      "sha256": "d9b41a0e7b70643f716a556f3e6818a712d6c36d0284a70a32aac7bae9fe553d"
+    },
+    "frontend/src/lunar/HeightInspector.ui.test.tsx": {
+      "sha256": "3e60818e532a895eff614b557c8b5c7e2e7734ff24b6ed29655fd93bc7550e38"
+    },
+    "frontend/src/lunar/Help.tsx": {
+      "sha256": "e8d475b8eab886a061fe19d8102242d843ecf760377c88bb335fc8763b4b66cc"
+    },
+    "frontend/src/lunar/InterfaceBoundary.tsx": {
+      "sha256": "0555cf3a357a615462e8782c7dfb03687b4ac504172cc594a5b0d4832523f76d",
+      "longest_token_run": 24,
+      "reference": "web/src/ui/ErrorBoundary.tsx"
+    },
+    "frontend/src/lunar/LunarCompass.tsx": {
+      "sha256": "9d1f909675e196e90fd9dfde3d2cf0b4ce4c2d7c4a3f6f5cf694d4de25a95d5e"
+    },
+    "frontend/src/lunar/MissionEducation.tsx": {
+      "sha256": "356cd51b991f931d755730ca0c83b3a33dc7a002a3399dc3f8e29162d51afcfe"
+    },
+    "frontend/src/lunar/MissionInfoPanel.tsx": {
+      "sha256": "af8654bbad24e366804d5484d73e1a8ee3b34d908d0aaf114b80ab2d0fabcc72"
+    },
+    "frontend/src/lunar/MissionScene.tsx": {
+      "sha256": "9ee6ffee05eeb2a4ab0866159812a87961b44534ac63ab38e37aaed08b6ce478",
+      "longest_token_run": 31,
+      "reference": "web/src/scene/LanderModel.tsx"
+    },
+    "frontend/src/lunar/ObserverHorizon.tsx": {
+      "sha256": "2a240240e40e8d72727c190630c6f919c817ed9001f74e3bffb6440015fee793"
+    },
+    "frontend/src/lunar/OperatingChanges.tsx": {
+      "sha256": "4cc14758997d27b978206faa10b009e065c8fe8e59fec1f46b66b14fa5227300"
+    },
+    "frontend/src/lunar/OperatingChanges.ui.test.tsx": {
+      "sha256": "e696ecad48f419186349e2b89234fca7249b3c1d282bf4ff1a55b0df1606d37d"
+    },
+    "frontend/src/lunar/OperatingScreenDetails.tsx": {
+      "sha256": "04568ddde4529b85a5cab74fc7cf712d18682df361ac05a41e532db9aa8b779b"
+    },
+    "frontend/src/lunar/OperatingScreenDetails.ui.test.tsx": {
+      "sha256": "20394f0c2fd6a58e859bcc96aabb9c0c18a5d2fa0f85be777ffaa64304887a58"
+    },
+    "frontend/src/lunar/PowerChart.tsx": {
+      "sha256": "9400373dbd136a323d4ad13032edd29915a606472b33db341e236678be0ed87e"
+    },
+    "frontend/src/lunar/ProjectFileInput.tsx": {
+      "sha256": "2fbdd962674d7f0c5ba3426a2490040206a346f07ae0c5f97b04cfd5df9ea2bb"
+    },
+    "frontend/src/lunar/Readiness.tsx": {
+      "sha256": "dd9bf48c69ae4040521124d38b2eccc26b5c34e37f96412a73b84926f80d614c"
+    },
+    "frontend/src/lunar/RechargeEvidence.tsx": {
+      "sha256": "b2a522ba896bd807d93eaa56e034b02890f99834b0876b972218f36f680dc342"
+    },
+    "frontend/src/lunar/RechargePowerView.tsx": {
+      "sha256": "db3ff600ea94e1e2ed52a8fd37020e60359e9a2c52d166921735f170a654bede"
+    },
+    "frontend/src/lunar/ScienceWorkspace.tsx": {
+      "sha256": "78641111a8e1ca2fb521ee72a88de4d1d467bedf01640053d372cfb4815c89e0"
+    },
+    "frontend/src/lunar/SkylineInspector.tsx": {
+      "sha256": "f64eae5f9ce02ed11b1bf8a10868bfc5ea09d0e282bbe62029bf28892d1b225e"
+    },
+    "frontend/src/lunar/SkylineInspector.ui.test.tsx": {
+      "sha256": "8f2c387349425f08a5b95f9b2cf63043e6eac13fa748c14120fff23733423189"
+    },
+    "frontend/src/lunar/TaskWindowComparison.tsx": {
+      "sha256": "6242b9d9da5e43a6cea49ffcd4ce5143d904d62346d6bc9ed5ddcf8d1806d20e"
+    },
+    "frontend/src/lunar/TaskWindowComparison.ui.test.tsx": {
+      "sha256": "5002aa8ad0c364bbc804b37cc20a40f483c5965ada541c3ae3a592fcd1d4d5e5"
+    },
+    "frontend/src/lunar/TaskWindows.tsx": {
+      "sha256": "07db75b06f2ac03b3d175da28c377d4b38505bf08ca86e5d57fce4f0b30dad64"
+    },
+    "frontend/src/lunar/TaskWindows.ui.test.tsx": {
+      "sha256": "3463af26f4b791369409fa84ad7d0ec27c4635b78ab885728ee33c72f4486757"
+    },
+    "frontend/src/lunar/TerrainEvidence.tsx": {
+      "sha256": "db6bbd43cca6f23b29b936a09622ec328fe7c7d2f9eb51d0716c20b79e1e774a"
+    },
+    "frontend/src/lunar/TimelineControls.tsx": {
+      "sha256": "f4ae6a0905090de85e1ecc31ba5d131a8d40447a306db17f823571a3c9022af9"
+    },
+    "frontend/src/lunar/Tracks.tsx": {
+      "sha256": "fbbd35685ecd6286657c95a80860d731267ba6bbcb46995a95ba6289aa444890"
+    },
+    "frontend/src/lunar/availability.audit.test.ts": {
+      "sha256": "d9cc67cde31efbe87ffc08eab9e123ac4e9d2e4be5f5006fbec42d34f5a8b8c2"
+    },
+    "frontend/src/lunar/availabilityPredicates.test.ts": {
+      "sha256": "a4108bbb43ced9448403a9a35e3e6f28dddfc425363f9eee7e8d60bfa59a42bd"
+    },
+    "frontend/src/lunar/availabilityPredicates.ts": {
+      "sha256": "4fccd23fdcc820071bd4dfe8a4b971204583287d031e9b357fa589f88c8c35d6"
+    },
+    "frontend/src/lunar/baseLesson.ts": {
+      "sha256": "4cdb45669e15692c2b599183093fc0bebb7aa7b88c74c5f9eadc4d8546fed631"
+    },
+    "frontend/src/lunar/baseline.test.ts": {
+      "sha256": "e98da237be35ac71e72517b76a93d41a704165d701dcdff7b48170125fc88253"
+    },
+    "frontend/src/lunar/cadence.audit.test.ts": {
+      "sha256": "3bed455f6a87421434be8e1b92240f0c76b815a7cb8bf7824bf57d17faf27586"
+    },
+    "frontend/src/lunar/cameraStability.ui.test.tsx": {
+      "sha256": "e49cbb50657db1dac90327e7a58abac95754069d518ac22936ffd5d0886610ed"
+    },
+    "frontend/src/lunar/catalog.ui.test.tsx": {
+      "sha256": "86c12db2e27b44f7d3192e2179ba374663ed4ed491d61200cac12b9daff2b584"
+    },
+    "frontend/src/lunar/coincidentLinks.test.ts": {
+      "sha256": "4571b83beaf263294e444b1362873c263b011e350858ee61cbe356e325c21bb4"
+    },
+    "frontend/src/lunar/coincidentPlanner.audit.test.ts": {
+      "sha256": "88021fdb5478097788c7801445555d67112e7faac17085702fff98a7dba4ef12"
+    },
+    "frontend/src/lunar/coverageEvidence.css": {
+      "sha256": "82c4aae3c2f3e8eca40338414355bdc5eddb93d530526d314c3472bffd823953"
+    },
+    "frontend/src/lunar/coverageEvidence.ui.test.tsx": {
+      "sha256": "ad14a224ae6749f17daf699f42a8a17fff31ae0de05eb7de1cea27c0019eed14"
+    },
+    "frontend/src/lunar/daylight.ts": {
+      "sha256": "a2f2dc530d077a6f4d0d89809028f09da771654d4a7a598327538b83600e4f55"
+    },
+    "frontend/src/lunar/dsn.test.ts": {
+      "sha256": "4468f1e38626348c7f34d52b03b3f18eec04aac3ce5ba497a7bdc28606136480"
+    },
+    "frontend/src/lunar/dsn.ts": {
+      "sha256": "41a5db317aa6f30b729fe03757bdab18830a3ad66e0615d91cbf81310f181a14"
+    },
+    "frontend/src/lunar/earthSensitivity.audit.test.ts": {
+      "sha256": "28a0b1b022886af42ca1c35b2825d1a478eff36158eb261a1a465f3443df47bb"
+    },
+    "frontend/src/lunar/eclipse.reference.test.ts": {
+      "sha256": "e7d2d36299f1be3bfd404f2252f21dc74887af3f5d5c692e29e37f1033a14870"
+    },
+    "frontend/src/lunar/engineering.test.ts": {
+      "sha256": "477048e5a5da42a51bb31f53032908d58ef5a351d39c759d2ee8dc6335834325"
+    },
+    "frontend/src/lunar/engineering.ts": {
+      "sha256": "b090c7c00c91765ede8488173caddeea6d821951adb99e4cb65eaf4e2ce9608e"
+    },
+    "frontend/src/lunar/ephemerisCoverage.test.ts": {
+      "sha256": "814e22f8f227fe1913325029d46cf61f97996a2c2df69fedeeec1736fc9c7357"
+    },
+    "frontend/src/lunar/ephemerisCoverage.ts": {
+      "sha256": "35df7dcc3ba7298a53f938b43656509d9fdf2d58084369d735bba764919ebea2"
+    },
+    "frontend/src/lunar/episodeBudgetEvidence.css": {
+      "sha256": "73005e8067afc8f5b66905540900610365920471b24fe73de80765255e697422"
+    },
+    "frontend/src/lunar/episodeBudgetEvidence.ui.test.tsx": {
+      "sha256": "3c8c67719b3f4a90321ed7cfcf45bd6eca9b612ee3b0805fa8a50ac3b8a82479"
+    },
+    "frontend/src/lunar/episodeBudgetReceipt.test.ts": {
+      "sha256": "ffc224fe15ec0605d2e00f6fc6ffdae25450b0c18f8042bffb710ed06639de6c"
+    },
+    "frontend/src/lunar/episodeBudgetReceipt.ts": {
+      "sha256": "6cc1311e7a23c9e2301a4faf8d736d7cb3c0610fe2f6553b02984e35b67607da"
+    },
+    "frontend/src/lunar/episodeBudgetReceipt.ui.test.tsx": {
+      "sha256": "263cf5391676dd747522829e35f340cf8404f6da0e581bfae0024deda31eaab9"
+    },
+    "frontend/src/lunar/focusTerrain.test.ts": {
+      "sha256": "8d22f78febd3cec353079c3240e3e017ba384bd4f9b555ed88ef1dc4ee9bac37"
+    },
+    "frontend/src/lunar/focusTerrain.ts": {
+      "sha256": "d5345c09df00296a6d44c42e0048e07a8c72c40c880e1ea7ac31bf2f32f32234"
+    },
+    "frontend/src/lunar/generationChartData.test.ts": {
+      "sha256": "d6611855d496abd58f2f29c9890f4d02dd28ff62aea1a751b855db3e27df9c77"
+    },
+    "frontend/src/lunar/generationChartData.ts": {
+      "sha256": "080d4708cdcb6dc2baaa3422a061552646dcc0f72590d244987e6a6a1bab72b9"
+    },
+    "frontend/src/lunar/global.test.ts": {
+      "sha256": "c11cfbd2584d897cb083f19347b159ae8836435a5390aa39d9b21d7bb876545c"
+    },
+    "frontend/src/lunar/heightComparison.audit.test.ts": {
+      "sha256": "76961ddafc4382de0a21d2d7e3d17bc40713eea36a862803f5c5fa45b9a11c8c"
+    },
+    "frontend/src/lunar/heightInspector.css": {
+      "sha256": "5750957cdc489e7e05a0ed4f6422ef0e611f1f3a2f0b4629a36f545aabd4db83"
+    },
+    "frontend/src/lunar/heightInspector.test.ts": {
+      "sha256": "fdf95f4e8ebeab9ca28c7e7d8dc80dd11764e59830d1c741438db663888fbca5"
+    },
+    "frontend/src/lunar/heightInspector.ts": {
+      "sha256": "2086ea60091974bb1578bb377a31cd80fe7470c48bd0f4c04e0133aeacf14b1d"
+    },
+    "frontend/src/lunar/historical.ui.test.tsx": {
+      "sha256": "410e56242b5cf18704be285be2526a9eaa9fdbf9b48016abd2247c7a8b978815"
+    },
+    "frontend/src/lunar/historicalLighting.test.ts": {
+      "sha256": "04082d4b0fc7844b5550c18c030d9ab5ccabc610b5b0e518d47f1312ce59cfac"
+    },
+    "frontend/src/lunar/historicalLighting.ts": {
+      "sha256": "3a55591e4aae07ca880131fb87580a4073b053cfbfe6a42be92cb7407bfbaff4"
+    },
+    "frontend/src/lunar/holdout.audit.test.ts": {
+      "sha256": "3c8b8b82e7fe76e57adca058afcd84afa3d4075a49e93efbb0d9f544429ff89b"
+    },
+    "frontend/src/lunar/holdoutHorizons.audit.test.ts": {
+      "sha256": "86b65d7f1fb8d5fe64b1e9286b1e84f880e24e93e8759225f302b246d4136de5"
+    },
+    "frontend/src/lunar/illuminationMetrics.test.ts": {
+      "sha256": "65809d7988fa05539c08838a485be9b4b17f37c630cc5f41b191de780cc3179c"
+    },
+    "frontend/src/lunar/illuminationMetrics.ts": {
+      "sha256": "f787a0a0d2d827cdfa836bbf043a24efc3c9c9b0eb71c6f1eedc19e4f18eecf3"
+    },
+    "frontend/src/lunar/keyboard.test.ts": {
+      "sha256": "0062462d12ac0f2b36041914c2d1edf7a30a5e2fffdd6bdb15f479575d44c050"
+    },
+    "frontend/src/lunar/keyboard.ts": {
+      "sha256": "31d1e1318ad8ebb150f2858f07aaf73f0d55760931cb8bb090e45ffd1db61ace"
+    },
+    "frontend/src/lunar/loading.test.ts": {
+      "sha256": "c3e2b30a28fc65b2200d11625cc4c64c21beaebd4a32ec2b285829b3958ccff2"
+    },
+    "frontend/src/lunar/lunar.css": {
+      "sha256": "305333117c097439b5eaad6c2245d5d7f6ddd5e77ef00fbe49bf8b6cfa6a0437"
+    },
+    "frontend/src/lunar/matchedHorizon.audit.test.ts": {
+      "sha256": "7b7e7ffaea1a852dc69d6c2d88a157af6beb4a1656a003b12e00cf08790a3292"
+    },
+    "frontend/src/lunar/meshFocus.test.ts": {
+      "sha256": "7a5dae751ca817382880ddd4aa0bd71deab75ace4c32324ec0b419c896596342"
+    },
+    "frontend/src/lunar/meshFocus.ts": {
+      "sha256": "084026113542461c81d88057c3d0eb54e1095ddc3f4d943f7efd63932342425d"
+    },
+    "frontend/src/lunar/missionNotes.ts": {
+      "sha256": "1aafb9eba32e99a4742e67844e994d0f1203bf59eb012be2e1dfe92c30386a13"
+    },
+    "frontend/src/lunar/modelAssumptions.test.ts": {
+      "sha256": "59ceba33dff72da2a537657b083d62ef8480c399ede659b0102aac106b0b69f0"
+    },
+    "frontend/src/lunar/modelAssumptions.ts": {
+      "sha256": "b72adebdf9b108169825a97456157a01e2c43c873a4164c9fcb0dc65c513d888"
+    },
+    "frontend/src/lunar/navigation.ui.test.tsx": {
+      "sha256": "67061cf4d8b7636e279a1f384eb2a71d13eafcbe2628c28af3dcc63d7be471b1"
+    },
+    "frontend/src/lunar/nearField.audit.test.ts": {
+      "sha256": "cb894f05b3bff6fb7f1b3947b325d8d1db766c4b7803fb8957ca8e81916ab30e"
+    },
+    "frontend/src/lunar/nearFieldAudit.test.ts": {
+      "sha256": "37c9b3c091f4bcf7c4b987d7c880c3d6b2c5e9c6a86102126103794a30d092e6"
+    },
+    "frontend/src/lunar/nearFieldAudit.ts": {
+      "sha256": "02b46a008544294e0dc7f456cec0f33f033c7503defa973c86dbd1c3548d2cb7"
+    },
+    "frontend/src/lunar/network.test.ts": {
+      "sha256": "09917468868ea4cea3cc7b831840cc9d62ca6e94710b1d3ed6a21a95a6f61962"
+    },
+    "frontend/src/lunar/network.ts": {
+      "sha256": "8ca2fa21f395045daa95aaba6ab64c47fe18bf5aee2a2790f7f931a9d2e8485c"
+    },
+    "frontend/src/lunar/observerHorizon.css": {
+      "sha256": "e87feffa16dc7e5f8ed917789c997531d76a456f4782a7594e8bb02fad66940c"
+    },
+    "frontend/src/lunar/planner.integration.test.ts": {
+      "sha256": "21b22df6a204ead437db848e40a52f17aed97bc4b2cd2333d4a4e2c68d1506ad"
+    },
+    "frontend/src/lunar/planner.worker.ts": {
+      "sha256": "9a207ae7074ae3b45888684ed8b2cd22e01e30227a98cf5c7d2d63b09902bf2e"
+    },
+    "frontend/src/lunar/polarIllumination.audit.test.ts": {
+      "sha256": "3ecfee443a2e77e8225e3d72f36cb2c3b0f851f67facd3868eeb4a4c48655af1"
+    },
+    "frontend/src/lunar/portable.ui.test.tsx": {
+      "sha256": "ca94e1990e3f2f3b829f4971473f8ba17de68add858967f551b02fbb7651c2aa"
+    },
+    "frontend/src/lunar/project.test.ts": {
+      "sha256": "6de4bfea96f2ac024e9e988149b4da928a34caa520c562985b6a1f8cf6dc0a27"
+    },
+    "frontend/src/lunar/project.ts": {
+      "sha256": "8c080b1d5291d1c2b6f21d158ec29741563e1ae47681b1e40ec5d9ef0a7f8996"
+    },
+    "frontend/src/lunar/qol.ui.test.tsx": {
+      "sha256": "73a64568841788ffe003e33674f89809c20662fd3bfc208c0f349d99155d09fa"
+    },
+    "frontend/src/lunar/radio.ts": {
+      "sha256": "0073b8a508695b3b9d48fb7c565723c5650cda9dcff51068408031ac4538ab69"
+    },
+    "frontend/src/lunar/readiness.test.ts": {
+      "sha256": "9a2fe73b60fbb1791fedf076175163aba68a34cd102bebbcc46dd1948bee30b0"
+    },
+    "frontend/src/lunar/readinessModel.ts": {
+      "sha256": "5bf9302fde39682746facc33f3d46d1fb08fe50287cad01dc41765b47d039b04"
+    },
+    "frontend/src/lunar/recharge.integration.test.ts": {
+      "sha256": "3b1c60b33f62204b344bf6183374318748e1002058cefa931c6b8204ac2e5030"
+    },
+    "frontend/src/lunar/rechargeEpisodeBudget.test.ts": {
+      "sha256": "6ef0dd14625184c2c1f3854e7b89dd1d5c77e5dc2c053058302130d91c403539"
+    },
+    "frontend/src/lunar/rechargeEpisodeBudget.ts": {
+      "sha256": "bdc24e2b9078d6dce545c7c1177c81288579ae62e0d49d57c45428ef34ff5916"
+    },
+    "frontend/src/lunar/rechargeEpisodes.test.ts": {
+      "sha256": "09212a552f63dfd8a22e65acbbfed7a16a04ea4c3bf3c1a166b79898d43357ed"
+    },
+    "frontend/src/lunar/rechargeEpisodes.ts": {
+      "sha256": "90f43a1eb46b8524c8cb70b3659d636c28bab7df6bbca13297f0adea76201362"
+    },
+    "frontend/src/lunar/rechargeEvidence.css": {
+      "sha256": "e82012b20a4c763852f8a946b5433d3e12dd3c3e4181154140e2355d274c290d"
+    },
+    "frontend/src/lunar/rechargeEvidence.ui.test.tsx": {
+      "sha256": "b3506525fa36a0cf3caef9c45f9b4efd7a7ae6bcade3b664a00d4752c145ea78"
+    },
+    "frontend/src/lunar/rechargePower.ui.test.tsx": {
+      "sha256": "9e0433c89ea1a07716de97033aedd90b0ea97ba255db32cdaaf8bacf59bdae1e"
+    },
+    "frontend/src/lunar/rechargeReport.ts": {
+      "sha256": "0aaba02709c6c8b0e9c6bc4a329f5d20fdd954a1826459d71422a46090b4cd73"
+    },
+    "frontend/src/lunar/rewriteReference.test.ts": {
+      "sha256": "529b994d8c76fa924a0b6bd7522e8d4c94a2d6a719dc8ae7e45a4d4a25aa54b3"
+    },
+    "frontend/src/lunar/science.test.ts": {
+      "sha256": "e6ce776c1306a1c18e54c4c1f5233029460239a271c400b6344a12b8ac4eeb70"
+    },
+    "frontend/src/lunar/science.ts": {
+      "sha256": "7bba192ca07cc03f0f2df1c056558b5d527d297f7fab1803ceaccb406a1bfced"
+    },
+    "frontend/src/lunar/scienceChecks.test.ts": {
+      "sha256": "386588ee2821b71590fb026d04e6b639e73e6263ad6154ca0f5a0142a972b328"
+    },
+    "frontend/src/lunar/skylineEvidence.test.ts": {
+      "sha256": "c7bfa024b164fda98e35656ba88dfe4b7fdd31ff0182ab5a9fdb7eed50b64020"
+    },
+    "frontend/src/lunar/skylineEvidence.ts": {
+      "sha256": "25d5862a012c914497c40866065577af46b586dc5ed10b5fdfa55c808d1aa498"
+    },
+    "frontend/src/lunar/skylineInspector.css": {
+      "sha256": "0242fafef9b2ba61b2ae716a52a2d05af1e34abf497485f04bec90c3c7efe11f"
+    },
+    "frontend/src/lunar/skylineView.test.ts": {
+      "sha256": "7bda34d0420d8927b82d2979e153073e80dd56352fe9ed05f23584b1bd02c4ae"
+    },
+    "frontend/src/lunar/skylineView.ts": {
+      "sha256": "93b3b9bc2d554489c3105237361c953ed24a24a79fb6038f159edc9b5e3428d4"
+    },
+    "frontend/src/lunar/staging.test.ts": {
+      "sha256": "c060dfcb9c72c3b6cb94d8ec65b08331573cf224775312bde32249fb940757b0"
+    },
+    "frontend/src/lunar/studyEvidence.test.ts": {
+      "sha256": "09cac0aa0a48b5e6e3ac17113e7598eb3bbfacf91ab5b2c1a5ec18f0afe634ba"
+    },
+    "frontend/src/lunar/studyEvidence.ts": {
+      "sha256": "56d006293054bace2f1c4df74a7ed2d8d57205c6a2f0d8866f57d45fce5d2dd6"
+    },
+    "frontend/src/lunar/studySamples.ts": {
+      "sha256": "1db3bc3385bf5e512ad7ca39847f5b61dcf7aa812da626d52673380f3e8abcf9"
+    },
+    "frontend/src/lunar/studyTime.test.ts": {
+      "sha256": "49539086be3d7538a2841f742fa87d2083bd446bb74d8e836cb65d73520f4146"
+    },
+    "frontend/src/lunar/studyTime.ts": {
+      "sha256": "244d76884eb468d55d7a7ab41105c17f40080291855d9bd11824484c8cacb1d4"
+    },
+    "frontend/src/lunar/taskWindowModel.ts": {
+      "sha256": "95d99f6586209da10e193134b847db591f51ff336aa1f04af1b52a86e3e82c75"
+    },
+    "frontend/src/lunar/terrainEvidence.css": {
+      "sha256": "0af2a3f4319e67d9f90f8dc7815df783cbd8fe659db0edf9a7096489e7a72008"
+    },
+    "frontend/src/lunar/terrainEvidence.ui.test.tsx": {
+      "sha256": "d4b4b5857e88ab41560ac697d731dc2078adecbae0d4ac9dc9f71af740631c71"
+    },
+    "frontend/src/lunar/terrainIdentity.test.ts": {
+      "sha256": "6412933d5e4e611bbfeeda9a57d641dea5e403ec51f6f5f6f1c7d556d9a14a72",
+      "longest_token_run": 32,
+      "reference": "web/src/lib/terrain.ts"
+    },
+    "frontend/src/lunar/terrainIdentity.ts": {
+      "sha256": "ebaaea8e903607b2e389cb90d2afac661c16be0de9cd38e469a03006733857df"
+    },
+    "frontend/src/lunar/timeline.ui.test.tsx": {
+      "sha256": "c8827b973d82ee269c953c94f59a6ae961e952ecb72418c34d70fa7486f03ec4"
+    },
+    "frontend/src/lunar/tracks.css": {
+      "sha256": "e48578ed889badb71efc6b81f141232ab06e76f296fb3ecaf5fa70c499c9bdae"
+    },
+    "frontend/src/lunar/transition.audit.test.ts": {
+      "sha256": "07233a0cf2aa08d94f6024cb2bec17d1ff85429e5adcc61b5e6caf05d2f8d01f"
+    },
+    "frontend/src/lunar/transitionScan.test.ts": {
+      "sha256": "5a17b2d0e554a582c89e8959159105c29ac933a9583f75804680c8d96b86ea1b"
+    },
+    "frontend/src/lunar/transitionScan.ts": {
+      "sha256": "99673113b567ad9aeed6244968ad116e1b93032cca65976afc214ebb44bda86b"
+    },
+    "frontend/src/lunar/v1.css": {
+      "sha256": "8f487a3f289c804df71a35f0108f8daf944a982456b3c085d0d75ed6cb3fc990"
+    },
+    "frontend/src/lunar/viewingClock.test.ts": {
+      "sha256": "244b32ff0e62ae41dccc892304a949d13cfbeaa9cfacef5d8f0ee2d4036b8d90"
+    },
+    "frontend/src/lunar/viewingClock.ts": {
+      "sha256": "2049d72dc815185bc29ba886314f810a7114792671e4fe0645e1a07781e26502"
+    },
+    "frontend/src/main.tsx": {
+      "sha256": "f3b3809216f62682ba4650777345a607a5cd8a345ab4193e0777beec52a14028",
+      "longest_token_run": 29,
+      "reference": "web/src/main.tsx"
+    },
+    "frontend/src/scene/FlatAtlas.tsx": {
+      "sha256": "acbf269fc5d405f427a1ff08025ced837207113f3c5a80b0cf3c8daddc66a7cb"
+    },
+    "frontend/src/scene/Globe.tsx": {
+      "sha256": "edc3371d6d5ef2c73ca79d9f677ed9842d7ed0903d2ca4448d0e12a89a43b28e"
+    },
+    "frontend/src/scene/LunarCamera.test.ts": {
+      "sha256": "e6268350e76e3a214b9c7cb9e223e28145e5cf64848188531a1095dbbedcb6d9"
+    },
+    "frontend/src/scene/LunarCamera.tsx": {
+      "sha256": "0da9b54f1ec877c21e7f6535e3e61fa37eb84208a7fc06ff08f5ed5679ae5432",
+      "longest_token_run": 26,
+      "reference": "web/src/ui/Showcase.tsx"
+    },
+    "frontend/src/scene/LunarGlobe.tsx": {
+      "sha256": "0b12065ed97789ec69075d9e05db891faf1193fe4754ccdd806093c67e30b49b"
+    },
+    "frontend/src/scene/LunarSurface.tsx": {
+      "sha256": "964868f2096bac0fe273fd575d45e844856a9b6a6aba2eb59e08e0ad4c2cc23d",
+      "longest_token_run": 35,
+      "reference": "web/src/scene/MoonTerrain.tsx"
+    },
+    "frontend/src/scene/Missions.tsx": {
+      "sha256": "92b8bb887871459fcf09806d892e5b0b35d42a1397205746f99e7a701b4d4a2d",
+      "longest_token_run": 42,
+      "reference": "web/src/scene/Missions.tsx"
+    },
+    "frontend/src/scene/MoonCanvas.tsx": {
+      "sha256": "178621aa2cbc2a7a9dd31c150eddd0dc55c2d90164061985d82dedcd4daa1939",
+      "longest_token_run": 24,
+      "reference": "web/src/App.tsx"
+    },
+    "frontend/src/scene/MoonTerrain.tsx": {
+      "sha256": "d138ecbd77bc7d1c1d900e44323700112351d4a524caf85f912efce5d533f17a"
+    },
+    "frontend/src/scene/MovingDetail.tsx": {
+      "sha256": "c1849573b63d0e7e907840550213b84dfb6272a159c72b84901d33b865f68b9a"
+    },
+    "frontend/src/scene/ObserverMarkers.tsx": {
+      "sha256": "d1d19607081ac51d07c69d5d0f39b78095f43bd9fe36ed1a1971e18088420ec2"
+    },
+    "frontend/src/scene/SkyBodies.tsx": {
+      "sha256": "1ec57ac11f0a275ff2cc41f5e37093c3ac4912a750227e4307bd741f8acec216"
+    },
+    "frontend/src/scene/flatAtlas.css": {
+      "sha256": "eb6087f4505527071d6d1c75c5a3bd3a14f787477ca873486f735ef709b698f3"
+    },
+    "frontend/src/scene/flatCoordinates.ts": {
+      "sha256": "b30dc8ba0179941ce2e35b6fbb16bca35c563b6a8706095f946a721ab1cab750"
+    },
+    "frontend/src/scene/markers.test.ts": {
+      "sha256": "2c7cb7a433a2510d38e0683a912e729d10f9261129be859560a1fd9f36730d36"
+    },
+    "frontend/src/scene/markers.ts": {
+      "sha256": "03c68157fac744bf189f0e3ab9d42594c917158bea9ff5b420ab00df7ff59f17",
+      "longest_token_run": 46,
+      "reference": "web/src/scene/markers.ts"
+    },
+    "frontend/src/scene/pickRay.test.ts": {
+      "sha256": "3155d56ef61bfd3fafa0c6ac01c1e7cfbb28a6a4370601cc3176d471d1959c81"
+    },
+    "frontend/src/scene/pickRay.ts": {
+      "sha256": "9994456a26abdd37fb2a07d12791d6369995d479df3a44170d519808bcf81ccc"
+    },
+    "frontend/src/scene/shading.ts": {
+      "sha256": "8ae431cd8307a8d52a05e576b9d106957b3254ce3ef6718c43d239cc93be57c7"
+    },
+    "frontend/src/scene/skyProjection.test.ts": {
+      "sha256": "570467dd88a8d775118b332b9e7008ace436b1f6948fae068d396bea2a2bc8f3"
+    },
+    "frontend/src/scene/skyProjection.ts": {
+      "sha256": "151bf00e0bfb7e81f46fda47c66b1d692e0c08d3fe49f4cf0b9bf223a304db40"
+    },
+    "frontend/src/store.test.ts": {
+      "sha256": "d3c0591d540a8a79cb10ec92e107e141322048c3efd85a55bf1730245929ecfd"
+    },
+    "frontend/src/store.ts": {
+      "sha256": "114b21620cdce2465bec5d606f70a0cda64faf2ac5e9aac7143e6bd35e615204",
+      "longest_token_run": 115,
+      "reference": "web/src/store.ts"
+    },
+    "frontend/src/ui/useSiteAnalysis.ts": {
+      "sha256": "e05c675d7015b3b40d454de78c4729028f0768a8a0c9f73e0c0eff0a19f6b731",
+      "longest_token_run": 74,
+      "reference": "web/src/ui/useSiteAnalysis.ts"
+    },
+    "frontend/vite.config.ts": {
+      "sha256": "d6b71490f88454f0b7a327abab44c2e46ed035dfd01bfe65b93115788967df38"
+    },
+    "qa/api_smoke.py": {
+      "sha256": "bfe82c0d42d46e9c2b42abf8b3fff36584b361283d322d23bdc8889d97e6d397"
+    },
+    "qa/check_real_eclipse.py": {
+      "sha256": "a31fd88b5b18362de90c5199f8f4a066abceeaafada9885cc492e1b25a24dbeb"
+    },
+    "qa/reference/historical_moon_dem_4k.png": {
+      "sha256": "958d352d08a4ede3dc6726043e203b1ee345cecc18f386ad2c86d5c2b2f1fc14",
+      "byte_match": [
+        "web/public/data/globe/moon_dem_4k.png"
+      ]
+    },
+    "qa/render_shaders.py": {
+      "sha256": "239638dd93820d1f8d935ae3f9a195c95b009a373f99e74a186acb6195351326"
+    },
+    "run_atlas.py": {
+      "sha256": "20fd1bbef69a87ef7f5220b5a03051a22931be6e13fa43dfc93f6a59da21443c"
+    },
+    "tools/audit_ephemeris_records.py": {
+      "sha256": "19d20c0732e28e2749bda27ed8a9c29bd10bf7c6204b01f3a4dbbcb45cbd62fb"
+    },
+    "tools/audit_frame_alias.py": {
+      "sha256": "4fb1661e856daf6c572a4f77c4cb1caa2ee1d334b4500cb22256e142ce93eeca"
+    },
+    "tools/audit_native_registration.py": {
+      "sha256": "892e22eb5be5770d20d620b0e2ece2260a668e8f2ffc383d5993604076fc1483"
+    },
+    "tools/build_release.py": {
+      "sha256": "0bc224547c24227b54794a692ef8dd530fcd03730cac7a1b4b7a4bf2976dd0af"
+    },
+    "tools/check_earth_holdout.py": {
+      "sha256": "61a31359ac0267c176b473f7f9b6686d0c937e64f0d24f12f2834e3137834105"
+    },
+    "tools/check_matched_horizon.py": {
+      "sha256": "4f8fe049176b5bce836b5a29def352a05a5a0b34d133bb2ecdac29fbe195b164"
+    },
+    "tools/check_portable.py": {
+      "sha256": "96c661b9e3f32ada83527450ea242b51d0d5d2639c987540afaca553fa2e2767"
+    },
+    "tools/check_site_assets.py": {
+      "sha256": "3633299b0a698f1075f5418800fc1fd1fcb1035dae949239a5a318d264196e8a"
+    },
+    "tools/compare_model_assumptions.py": {
+      "sha256": "4601eec1b18ddeace55fb6e2ad667ce67a3a75fbe2fc8f20dca8c31c287f2382"
+    },
+    "tools/earth_reference_neighborhood.py": {
+      "sha256": "9a5f79c681c31e71b0dc2845bdf94365342d63cb555a58d6d495ebdb016f6db0"
+    },
+    "tools/outlier_visibility_diagnostic.py": {
+      "sha256": "06bc1588947bc347e63f3a9af96e9a5d43c07edf978efcbeeb94bbce82f208ac",
+      "longest_token_run": 42,
+      "reference": "pipeline/ephem/common.py"
+    },
+    "tools/package_portable.py": {
+      "sha256": "9a8717f3c428ee0cb43299e446ab47dadbce7641e9517a685961154710aebc5f"
+    },
+    "tools/polar_horizon_diagnostic.py": {
+      "sha256": "c1ad164a9856f592aa7b27b72f9c7f88cd84a62e2e3d7ab22cb5a45c55063d54"
+    },
+    "tools/prepare_global_lola.py": {
+      "sha256": "83a22485593ee185aa9541106f9252da77ff65d0dbe0c562d61b54a751da16aa"
+    },
+    "tools/prepare_globe_images.py": {
+      "sha256": "5f485ab52dd477a8ab30b71dd87097ef7a9153a4158247e287e5b0fa8d4d0d9c"
+    },
+    "tools/prepare_pointing_checks.py": {
+      "sha256": "eaa4df979c3af200b8dde72065ac6154bd2946ab72600377eb53b23f3297bb14"
+    },
+    "tools/prepare_polar_products.py": {
+      "sha256": "1c64c0e035ebd870e4b924d328711114c9c3cc07332aacd90380c80578bcef13"
+    },
+    "tools/prepare_site_patches.py": {
+      "sha256": "86e5e1eedeb826b376e57018656100a00afeaf60291902a28febc6d5154ea034",
+      "longest_token_run": 45,
+      "reference": "pipeline/ephem/common.py"
+    },
+    "tools/test_earth_holdout_contract.py": {
+      "sha256": "5cd15156c5bbff2b09f741785acad9ca1b82d0807de6efcc478e1eecf5e792fe"
+    },
+    "tools/test_ephemeris_record_audit.py": {
+      "sha256": "5e3d60a8071afc2c84526fa83e3d133dfee2dc63cfcc9e8df2bba040f6310625"
+    },
+    "tools/test_frame_alias_audit.py": {
+      "sha256": "a84233fa1335a1efb03809b1532ae8cee61b9d96fcc46bf054a0201aca7357bb"
+    },
+    "tools/test_matched_horizon.py": {
+      "sha256": "50139991ad1a62a4e5d2f12ebe9b1cc7414dece261133339a7814d9e2fc34900"
+    },
+    "tools/test_model_assumption_comparison.py": {
+      "sha256": "7e10e2ace271e82f7cd0059b022844976964067a9769efcc2799a8a47d260891",
+      "longest_token_run": 26,
+      "reference": "pipeline/terrain/test_terrain.py"
+    },
+    "tools/test_outlier_visibility_diagnostic.py": {
+      "sha256": "b5c110d512b2576917c88ccc20ded406723ea8f286ce887e379221cdc7ecf339"
+    },
+    "tools/test_polar_horizon_diagnostic.py": {
+      "sha256": "169ace6d5ff29e5d4f9d5486a01235ffe31b1a1a53e5fde70eafd9e868ca5a39"
+    },
+    "tools/test_primary_products.py": {
+      "sha256": "93f4a24c18ac0969c3f45eba153ac92651a79461292ba9b7d7e7527cc6e89b74"
+    },
+    "tools/test_site_assets.py": {
+      "sha256": "c53fb3735b1ca0d710ab4e562cfa01d38874036128c335e2189e35357395b1a7"
+    }
+  }
+}

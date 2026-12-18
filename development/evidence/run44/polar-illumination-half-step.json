@@ -1,0 +1,609 @@
+{
+  "reference": "https://doi.org/10.1016/j.pss.2017.07.006",
+  "hours": 175320,
+  "startUtc": "2017-01-01T00:00:00.000Z",
+  "endExclusiveUtc": "2037-01-01T00:00:00.000Z",
+  "columns": [
+    "mean visible solar disc (%)",
+    "hourly samples with any visible Sun (%)",
+    "longest run of fully terrain-hidden hourly samples (h)"
+  ],
+  "options": {
+    "observerHeightM": 2,
+    "azStepDeg": 0.25,
+    "maxRangeKm": 300
+  },
+  "frame": "MOON_ME_DE440_ME421",
+  "abcorr": "LT+S",
+  "kernelSha256": {
+    "naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+    "pck00011.tpc": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1",
+    "de440s.bsp": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2",
+    "moon_pa_de440_200625.bpc": "60cd55aa401ea2ea97360636f567554bfe4e37bb829f901b4460a455dfaf783f",
+    "moon_de440_250416.tf": "a47c71e9c9f33796bdafb2c9d69a7ee447b6016ecad80f71cd6f3e479f9cf768"
+  },
+  "ephemSha256": "234df1ce379b7be243ebfce83a61e13f4b81982aec1a5a578fd19da1953fdc04",
+  "rows": [
+    {
+      "name": "Connecting Ridge C1",
+      "lat": -89.4398,
+      "lon": 222.83,
+      "contactSamples": [
+        {
+          "utc": "2019-10-07T15:00:00.000Z",
+          "sunAzDeg": 210.74009872657632,
+          "sunElDeg": -2.0464657474020425,
+          "sunRadiusDeg": 0.26632364660660796,
+          "visibleFraction": 0.007451183464712523,
+          "knots": [
+            {
+              "azDeg": 210.25,
+              "horizonDeg": -1.7657066583633423,
+              "limitingRangeKm": 0.41999998688697815
+            },
+            {
+              "azDeg": 210.5,
+              "horizonDeg": -1.781575083732605,
+              "limitingRangeKm": 0.4399999976158142
+            },
+            {
+              "azDeg": 210.75,
+              "horizonDeg": -1.7946126461029053,
+              "limitingRangeKm": 0.4399999976158142
+            },
+            {
+              "azDeg": 211,
+              "horizonDeg": -1.811328411102295,
+              "limitingRangeKm": 0.4399999976158142
+            },
+            {
+              "azDeg": 211.25,
+              "horizonDeg": -1.827974796295166,
+              "limitingRangeKm": 0.4399999976158142
+            }
+          ]
+        },
+        {
+          "utc": "2019-10-07T16:00:00.000Z",
+          "sunAzDeg": 210.23245026343798,
+          "sunElDeg": -2.0493349069671862,
+          "sunRadiusDeg": 0.2663215396452077,
+          "visibleFraction": 0,
+          "knots": [
+            {
+              "azDeg": 209.75,
+              "horizonDeg": -1.733871340751648,
+              "limitingRangeKm": 0.41999998688697815
+            },
+            {
+              "azDeg": 210,
+              "horizonDeg": -1.7497997283935547,
+              "limitingRangeKm": 0.41999998688697815
+            },
+            {
+              "azDeg": 210.25,
+              "horizonDeg": -1.7657066583633423,
+              "limitingRangeKm": 0.41999998688697815
+            },
+            {
+              "azDeg": 210.5,
+              "horizonDeg": -1.781575083732605,
+              "limitingRangeKm": 0.4399999976158142
+            }
+          ]
+        },
+        {
+          "utc": "2019-10-12T08:00:00.000Z",
+          "sunAzDeg": 153.4275550948901,
+          "sunElDeg": -2.0847908802784634,
+          "sunRadiusDeg": 0.2662666017096479,
+          "visibleFraction": 0,
+          "knots": [
+            {
+              "azDeg": 153,
+              "horizonDeg": -1.8406803607940674,
+              "limitingRangeKm": 0.3799999952316284
+            },
+            {
+              "azDeg": 153.25,
+              "horizonDeg": -1.8269520998001099,
+              "limitingRangeKm": 0.3799999952316284
+            },
+            {
+              "azDeg": 153.5,
+              "horizonDeg": -1.8126894235610962,
+              "limitingRangeKm": 0.3799999952316284
+            },
+            {
+              "azDeg": 153.75,
+              "horizonDeg": -1.7913939952850342,
+              "limitingRangeKm": 0.46000000834465027
+            }
+          ]
+        },
+        {
+          "utc": "2019-10-12T09:00:00.000Z",
+          "sunAzDeg": 152.92074874155907,
+          "sunElDeg": -2.0824679501225902,
+          "sunRadiusDeg": 0.2662682524317494,
+          "visibleFraction": 0.020941071158425098,
+          "knots": [
+            {
+              "azDeg": 152.5,
+              "horizonDeg": -1.86687171459198,
+              "limitingRangeKm": 0.3799999952316284
+            },
+            {
+              "azDeg": 152.75,
+              "horizonDeg": -1.8538693189620972,
+              "limitingRangeKm": 0.3799999952316284
+            },
+            {
+              "azDeg": 153,
+              "horizonDeg": -1.8406803607940674,
+              "limitingRangeKm": 0.3799999952316284
+            },
+            {
+              "azDeg": 153.25,
+              "horizonDeg": -1.8269520998001099,
+              "limitingRangeKm": 0.3799999952316284
+            }
+          ]
+        }
+      ],
+      "groundM": 1958.6091909815354,
+      "patches": [
+        "connecting-ridge"
+      ],
+      "published": [
+        88,
+        92.1,
+        112
+      ],
+      "modeled": [
+        87.62948802493655,
+        91.94558521560575,
+        113
+      ],
+      "difference": [
+        -0.3705119750634509,
+        -0.15441478439424827,
+        1
+      ],
+      "longestDarkStartUtc": "2019-10-07T16:00:00.000Z"
+    },
+    {
+      "name": "Connecting Ridge C2",
+      "lat": -89.313,
+      "lon": 245.98,
+      "contactSamples": [
+        {
+          "utc": "2018-10-12T13:00:00.000Z",
+          "sunAzDeg": 257.3354318148885,
+          "sunElDeg": -1.6579364155201848,
+          "sunRadiusDeg": 0.26749061473264335,
+          "visibleFraction": 0.10100210310945518,
+          "knots": [
+            {
+              "azDeg": 257,
+              "horizonDeg": -1.3830454349517822,
+              "limitingRangeKm": 9.779999732971191
+            },
+            {
+              "azDeg": 257.25,
+              "horizonDeg": -1.4472179412841797,
+              "limitingRangeKm": 9.739999771118164
+            },
+            {
+              "azDeg": 257.5,
+              "horizonDeg": -1.5125479698181152,
+              "limitingRangeKm": 9.739999771118164
+            },
+            {
+              "azDeg": 257.75,
+              "horizonDeg": -1.5514593124389648,
+              "limitingRangeKm": 0.05999999865889549
+            }
+          ]
+        },
+        {
+          "utc": "2018-10-12T14:00:00.000Z",
+          "sunAzDeg": 256.82665570471227,
+          "sunElDeg": -1.6642960741307375,
+          "sunRadiusDeg": 0.26749003997484094,
+          "visibleFraction": 0,
+          "knots": [
+            {
+              "azDeg": 256.5,
+              "horizonDeg": -1.261532187461853,
+              "limitingRangeKm": 9.84000015258789
+            },
+            {
+              "azDeg": 256.75,
+              "horizonDeg": -1.3213785886764526,
+              "limitingRangeKm": 9.800000190734863
+            },
+            {
+              "azDeg": 257,
+              "horizonDeg": -1.3830454349517822,
+              "limitingRangeKm": 9.779999732971191
+            },
+            {
+              "azDeg": 257.25,
+              "horizonDeg": -1.4472179412841797,
+              "limitingRangeKm": 9.739999771118164
+            }
+          ]
+        },
+        {
+          "utc": "2018-10-22T03:00:00.000Z",
+          "sunAzDeg": 140.5571805301131,
+          "sunElDeg": -2.098334867201078,
+          "sunRadiusDeg": 0.2671125591540693,
+          "visibleFraction": 0,
+          "knots": [
+            {
+              "azDeg": 140.25,
+              "horizonDeg": -1.852767825126648,
+              "limitingRangeKm": 172.04238891601562
+            },
+            {
+              "azDeg": 140.5,
+              "horizonDeg": -1.822900652885437,
+              "limitingRangeKm": 172.04238891601562
+            },
+            {
+              "azDeg": 140.75,
+              "horizonDeg": -1.8174901008605957,
+              "limitingRangeKm": 172.386474609375
+            },
+            {
+              "azDeg": 141,
+              "horizonDeg": -1.811899185180664,
+              "limitingRangeKm": 172.386474609375
+            }
+          ]
+        },
+        {
+          "utc": "2018-10-22T04:00:00.000Z",
+          "sunAzDeg": 140.05058759071554,
+          "sunElDeg": -2.0944699162897833,
+          "sunRadiusDeg": 0.2671129603176139,
+          "visibleFraction": 0.03152305428022793,
+          "knots": [
+            {
+              "azDeg": 139.75,
+              "horizonDeg": -1.8663491010665894,
+              "limitingRangeKm": 173.42286682128906
+            },
+            {
+              "azDeg": 140,
+              "horizonDeg": -1.8700647354125977,
+              "limitingRangeKm": 173.0767059326172
+            },
+            {
+              "azDeg": 140.25,
+              "horizonDeg": -1.852767825126648,
+              "limitingRangeKm": 172.04238891601562
+            },
+            {
+              "azDeg": 140.5,
+              "horizonDeg": -1.822900652885437,
+              "limitingRangeKm": 172.04238891601562
+            }
+          ]
+        }
+      ],
+      "groundM": 1689.0243869454382,
+      "patches": [],
+      "published": [
+        78.1,
+        82,
+        165
+      ],
+      "modeled": [
+        76.63097721737783,
+        80.58407483458818,
+        230
+      ],
+      "difference": [
+        -1.4690227826221616,
+        -1.4159251654118208,
+        65
+      ],
+      "longestDarkStartUtc": "2018-10-12T14:00:00.000Z"
+    },
+    {
+      "name": "Shackleton, first Table 2 row",
+      "lat": -89.6866,
+      "lon": 197.19,
+      "contactSamples": [
+        {
+          "utc": "2021-08-30T22:00:00.000Z",
+          "sunAzDeg": 65.2439470142931,
+          "sunElDeg": -1.430358873276126,
+          "sunRadiusDeg": 0.264019618964911,
+          "visibleFraction": 0.16289533765616432,
+          "knots": [
+            {
+              "azDeg": 64.75,
+              "horizonDeg": -1.109202265739441,
+              "limitingRangeKm": 8.199999809265137
+            },
+            {
+              "azDeg": 65,
+              "horizonDeg": -1.1933406591415405,
+              "limitingRangeKm": 8.199999809265137
+            },
+            {
+              "azDeg": 65.25,
+              "horizonDeg": -1.277589201927185,
+              "limitingRangeKm": 8.180000305175781
+            },
+            {
+              "azDeg": 65.5,
+              "horizonDeg": -1.3581123352050781,
+              "limitingRangeKm": 8.100000381469727
+            },
+            {
+              "azDeg": 65.75,
+              "horizonDeg": -1.439380168914795,
+              "limitingRangeKm": 8.100000381469727
+            }
+          ]
+        },
+        {
+          "utc": "2021-08-30T23:00:00.000Z",
+          "sunAzDeg": 64.73510187496653,
+          "sunElDeg": -1.4276777793098632,
+          "sunRadiusDeg": 0.2640276216587404,
+          "visibleFraction": 0,
+          "knots": [
+            {
+              "azDeg": 64.25,
+              "horizonDeg": -0.9465470314025879,
+              "limitingRangeKm": 8.199999809265137
+            },
+            {
+              "azDeg": 64.5,
+              "horizonDeg": -1.026070237159729,
+              "limitingRangeKm": 8.199999809265137
+            },
+            {
+              "azDeg": 64.75,
+              "horizonDeg": -1.109202265739441,
+              "limitingRangeKm": 8.199999809265137
+            },
+            {
+              "azDeg": 65,
+              "horizonDeg": -1.1933406591415405,
+              "limitingRangeKm": 8.199999809265137
+            }
+          ]
+        },
+        {
+          "utc": "2021-09-02T16:00:00.000Z",
+          "sunAzDeg": 31.64155109829609,
+          "sunElDeg": -1.2817232376099632,
+          "sunRadiusDeg": 0.26452324824354373,
+          "visibleFraction": 0,
+          "knots": [
+            {
+              "azDeg": 31.25,
+              "horizonDeg": -1.0268101692199707,
+              "limitingRangeKm": 8.180000305175781
+            },
+            {
+              "azDeg": 31.5,
+              "horizonDeg": -1.0201129913330078,
+              "limitingRangeKm": 8.979999542236328
+            },
+            {
+              "azDeg": 31.75,
+              "horizonDeg": -0.9954160451889038,
+              "limitingRangeKm": 9
+            },
+            {
+              "azDeg": 32,
+              "horizonDeg": -0.9662712216377258,
+              "limitingRangeKm": 9.079999923706055
+            }
+          ]
+        },
+        {
+          "utc": "2021-09-02T17:00:00.000Z",
+          "sunAzDeg": 31.132150773122717,
+          "sunElDeg": -1.2800359113187423,
+          "sunRadiusDeg": 0.26453021408050253,
+          "visibleFraction": 0.008619802867442218,
+          "knots": [
+            {
+              "azDeg": 30.75,
+              "horizonDeg": -1.0560448169708252,
+              "limitingRangeKm": 8.140000343322754
+            },
+            {
+              "azDeg": 31,
+              "horizonDeg": -1.0358766317367554,
+              "limitingRangeKm": 8.15999984741211
+            },
+            {
+              "azDeg": 31.25,
+              "horizonDeg": -1.0268101692199707,
+              "limitingRangeKm": 8.180000305175781
+            },
+            {
+              "azDeg": 31.5,
+              "horizonDeg": -1.0201129913330078,
+              "limitingRangeKm": 8.979999542236328
+            }
+          ]
+        }
+      ],
+      "groundM": 1729.7387648402541,
+      "patches": [
+        "shackleton-rim"
+      ],
+      "published": [
+        85.5,
+        89.4,
+        66
+      ],
+      "modeled": [
+        85.2132767475928,
+        89.44729637234771,
+        66
+      ],
+      "difference": [
+        -0.2867232524071994,
+        0.04729637234770223,
+        0
+      ],
+      "longestDarkStartUtc": "2021-08-30T23:00:00.000Z"
+    },
+    {
+      "name": "Shackleton, second Table 2 row",
+      "lat": -89.7815,
+      "lon": 204.7,
+      "contactSamples": [
+        {
+          "utc": "2023-07-19T16:00:00.000Z",
+          "sunAzDeg": 314.4657715185345,
+          "sunElDeg": -1.41567504408556,
+          "sunRadiusDeg": 0.26283992922428484,
+          "visibleFraction": 0.00577344872815838,
+          "knots": [
+            {
+              "azDeg": 314,
+              "horizonDeg": -1.149621605873108,
+              "limitingRangeKm": 0.20000000298023224
+            },
+            {
+              "azDeg": 314.25,
+              "horizonDeg": -1.157842755317688,
+              "limitingRangeKm": 0.20000000298023224
+            },
+            {
+              "azDeg": 314.5,
+              "horizonDeg": -1.1658750772476196,
+              "limitingRangeKm": 0.20000000298023224
+            },
+            {
+              "azDeg": 314.75,
+              "horizonDeg": -1.1737184524536133,
+              "limitingRangeKm": 0.20000000298023224
+            }
+          ]
+        },
+        {
+          "utc": "2023-07-19T17:00:00.000Z",
+          "sunAzDeg": 313.95540482193076,
+          "sunElDeg": -1.4170816993260082,
+          "sunRadiusDeg": 0.2628387090087648,
+          "visibleFraction": 0,
+          "knots": [
+            {
+              "azDeg": 313.5,
+              "horizonDeg": -1.1326136589050293,
+              "limitingRangeKm": 0.20000000298023224
+            },
+            {
+              "azDeg": 313.75,
+              "horizonDeg": -1.1412118673324585,
+              "limitingRangeKm": 0.20000000298023224
+            },
+            {
+              "azDeg": 314,
+              "horizonDeg": -1.149621605873108,
+              "limitingRangeKm": 0.20000000298023224
+            },
+            {
+              "azDeg": 314.25,
+              "horizonDeg": -1.157842755317688,
+              "limitingRangeKm": 0.20000000298023224
+            }
+          ]
+        },
+        {
+          "utc": "2023-07-23T19:00:00.000Z",
+          "sunAzDeg": 263.96828873429854,
+          "sunElDeg": -1.5804216166116472,
+          "sunRadiusDeg": 0.2625528620341088,
+          "visibleFraction": 0,
+          "knots": [
+            {
+              "azDeg": 263.5,
+              "horizonDeg": -1.3502618074417114,
+              "limitingRangeKm": 33.76310729980469
+            },
+            {
+              "azDeg": 263.75,
+              "horizonDeg": -1.3251303434371948,
+              "limitingRangeKm": 33.96609115600586
+            },
+            {
+              "azDeg": 264,
+              "horizonDeg": -1.2936511039733887,
+              "limitingRangeKm": 34.03402328491211
+            },
+            {
+              "azDeg": 264.25,
+              "horizonDeg": -1.2682241201400757,
+              "limitingRangeKm": 34.10209274291992
+            }
+          ]
+        },
+        {
+          "utc": "2023-07-23T20:00:00.000Z",
+          "sunAzDeg": 263.45861061749395,
+          "sunElDeg": -1.582147702883606,
+          "sunRadiusDeg": 0.26254862848989546,
+          "visibleFraction": 0.030751887892534323,
+          "knots": [
+            {
+              "azDeg": 263,
+              "horizonDeg": -1.4083337783813477,
+              "limitingRangeKm": 33.76310729980469
+            },
+            {
+              "azDeg": 263.25,
+              "horizonDeg": -1.3783085346221924,
+              "limitingRangeKm": 33.695716857910156
+            },
+            {
+              "azDeg": 263.5,
+              "horizonDeg": -1.3502618074417114,
+              "limitingRangeKm": 33.76310729980469
+            },
+            {
+              "azDeg": 263.75,
+              "horizonDeg": -1.3251303434371948,
+              "limitingRangeKm": 33.96609115600586
+            }
+          ]
+        }
+      ],
+      "groundM": 1737.400985476963,
+      "patches": [
+        "shackleton-rim"
+      ],
+      "published": [
+        82.1,
+        89.8,
+        65
+      ],
+      "modeled": [
+        80.52405100563192,
+        87.53194159251655,
+        99
+      ],
+      "difference": [
+        -1.5759489943680762,
+        -2.2680584074834513,
+        34
+      ],
+      "longestDarkStartUtc": "2023-07-19T17:00:00.000Z"
+    }
+  ],
+  "scope": "Current shipped terrain. Terrain-only solar geometry without Earth eclipses. Rounded published coordinates, different terrain processing. Hourly runs are sampled durations; no sub-hour event solving. No location search or acceptance tolerance."
+}

@@ -1,11 +1,16 @@
 {
-  "version": "1.10.0",
-  "scope": "Incremental cleanup; see PROVENANCE_PROGRESS.md",
+  "version": "2.0.0-rc.1",
+  "scope": "Run 49 Git source ZIP before Git line-ending normalization. Excludes this manifest and generated builds.",
   "files": [
     {
       "path": ".gitattributes",
-      "bytes": 66,
-      "sha256": "1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b"
+      "bytes": 379,
+      "sha256": "a0890a8520f517d569040041b51e5ca150e46141ec62bcebb81bdbdc914c290b"
+    },
+    {
+      "path": ".github/workflows/earth-agreement.yml",
+      "bytes": 815,
+      "sha256": "22c63aaefb0d50d024489949c40109182c1437b6d59236a3c977624ccc7dd16e"
     },
     {
       "path": ".github/workflows/pages.yml",
@@ -14,8 +19,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 703,
-      "sha256": "640716326855567407a0f1ee64f3a8043c2c9f3a3238263b694e0d38c903bce5"
+      "bytes": 979,
+      "sha256": "2b44ee04829e8c1dedc35916163a9ee8a197d5a5d5e4182c4ba41cd45189d3b8"
     },
     {
       "path": "ARCHITECTURE.md",
@@ -24,8 +29,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 493,
-      "sha256": "c529c77a3e232c89eb6711a46bd2e8dbfcd3dc67eb633c2662895b47f1e695cf"
+      "bytes": 954,
+      "sha256": "033167d48a72018b9780d56b6867c14f4f1231dcee7de8b7bcc4e354009a63e5"
     },
     {
       "path": "CHECK_ATLAS.bat",
@@ -44,13 +49,13 @@
     },
     {
       "path": "ENGINEERING.md",
-      "bytes": 1782,
-      "sha256": "e9b83898d5fc7b1d3a6522616ab20688452d48f24a77b5c6bf4dc61a41417bea"
+      "bytes": 24448,
+      "sha256": "9b45e972c2c627b5f212306eadb9ee8e0b4d5e081c0cf5a5013656adf365b0e0"
     },
     {
       "path": "GITHUB_DESKTOP_START.md",
-      "bytes": 398,
-      "sha256": "cdea043f4d9d017649a57a320453046afd788751d86aa79ddb25c5e7838f0d64"
+      "bytes": 1172,
+      "sha256": "42436ad48da53cbafd1a3cbe272c39286f05550a0e3f60ce2ad19d44c9b29167"
     },
     {
       "path": "HORIZON_WHEEL_AUDIT.md",
@@ -64,28 +69,28 @@
     },
     {
       "path": "NOTICE",
-      "bytes": 1131,
-      "sha256": "c02954340b8176d4edf5318154ab027c2d17c1804c94cdb95a6fa01b4601cb05"
+      "bytes": 2111,
+      "sha256": "91fea73aac04bf9f0989600890b41fdd1715a14d39ebb62891787c057d22d92e"
     },
     {
       "path": "PROVENANCE_PROGRESS.md",
-      "bytes": 5253,
-      "sha256": "e8d718de85224f8947ca9efb735276aaacd6984984a0b31469b1eac701f3a9b3"
+      "bytes": 5429,
+      "sha256": "f6a06913ce5d6cb7bbdfdd5c0c7472d2285e7dca084cf3ab696c77f039036a73"
     },
     {
       "path": "README.md",
-      "bytes": 2289,
-      "sha256": "902a3f0fb7ab4c191f513a07f1f69a79f85556f293d9f9deec67b878410a2658"
+      "bytes": 2160,
+      "sha256": "acc18044c0799192a40dcf24a751b328df9f7cb3873c0a28268c1ec6df38bf98"
     },
     {
       "path": "RESTORE_FIRST.txt",
-      "bytes": 264,
-      "sha256": "9b4a86871f6bc3248bc3af4c33fb37daf38819a0a973ae9e347b3a4709ade85e"
+      "bytes": 250,
+      "sha256": "94725cd2099946aa3229512333e8375387822944bfc382864c409add51a652db"
     },
     {
       "path": "SCIENCE_STATUS.md",
-      "bytes": 2223,
-      "sha256": "7bfa3158f0c8f2a69731762c86c37bc4124af8280d1ab67c08892f1fe06f362f"
+      "bytes": 28809,
+      "sha256": "15f5bb38e85a150407ebdc4a9b1c78bb7449ef861cf2153bed88a7418e834bb6"
     },
     {
       "path": "SETUP_SCIENCE.bat",
@@ -99,8 +104,8 @@
     },
     {
       "path": "START_HERE.md",
-      "bytes": 1193,
-      "sha256": "a8690fb3e58101f8b9de9d648b59faaa92f081745024275e02c7f8c80f1a2450"
+      "bytes": 1770,
+      "sha256": "9237f762eeaa0cf5f743474556712f8eef782b9c42cb9dbba728bc2a42d0707f"
     },
     {
       "path": "START_LUNAR_ATLAS.bat",
@@ -119,8 +124,8 @@
     },
     {
       "path": "TESTING.md",
-      "bytes": 1295,
-      "sha256": "2012f6a428f921838040ef30f47ad976ccf3439ab348ed8284e3485398884a21"
+      "bytes": 33000,
+      "sha256": "9fe307c72d6d0d0f4107a45e609f7430d4af506653f5798493d70c628c99f6c8"
     },
     {
       "path": "THIRD_PARTY_LICENSES.txt",
@@ -141,6 +146,341 @@
       "path": "V1_7_SCIENCE.md",
       "bytes": 2411,
       "sha256": "fb2cabfab679dc810db1c7491b5f023cf28a94e1683e9ab27b841bf49e12a627"
+    },
+    {
+      "path": "development/evidence/run05/matched-input.json",
+      "bytes": 3458257,
+      "sha256": "e0ca7b65d8b9755422ee0fbb53521f0c39dcc4da7c798d2581da700c7b4843d1"
+    },
+    {
+      "path": "development/evidence/run10/browser-worker-report.json",
+      "bytes": 115384,
+      "sha256": "ffffedf374ddb4e84278fd2c214ffb47b277e8edce87d38d95d878f1466db753"
+    },
+    {
+      "path": "development/evidence/run14/alternate-window/report-10min.json",
+      "bytes": 1518201,
+      "sha256": "f133593a72a03fbbbb95f98c153b235eec8579ff61798f29c25e87ae490025b3"
+    },
+    {
+      "path": "development/evidence/run14/alternate-window/report-20min.json",
+      "bytes": 770081,
+      "sha256": "faba49ebbfe06b0e7f5dd8e028dd2675bc2b7119faf29cd5b3c0ce18ac924c4a"
+    },
+    {
+      "path": "development/evidence/run14/alternate-window/report-5min.json",
+      "bytes": 3014126,
+      "sha256": "60d12b9242e4b4a3cc25575541e78bfe2183ba033cd818788d5418a99caa35b5"
+    },
+    {
+      "path": "development/evidence/run14/alternate-window/report-60min.json",
+      "bytes": 271442,
+      "sha256": "ff8b748a6c6b331d73909cd0d91c5697a2970002500795ba883a43a8e15efb8f"
+    },
+    {
+      "path": "development/evidence/run14/report-10min.json",
+      "bytes": 1415868,
+      "sha256": "b6533441ea3b03cd52142e29186688fb8b41c323388bacdb46e7cd224cd96e51"
+    },
+    {
+      "path": "development/evidence/run14/report-20min.json",
+      "bytes": 719064,
+      "sha256": "634f4b9a8f1e875c7fcc27671caff91f26359f57d9e600a744b15b4357482d57"
+    },
+    {
+      "path": "development/evidence/run14/report-5min.json",
+      "bytes": 2809433,
+      "sha256": "33c8f337b28d859e4133c3db355ad911c7faa6329c489c20a41aa3a12d8e1413"
+    },
+    {
+      "path": "development/evidence/run14/report-60min.json",
+      "bytes": 254466,
+      "sha256": "af3b86ac43c7ef83057ad5bd7da4aea892d66c9f56732abb23c05245c5bbadc6"
+    },
+    {
+      "path": "development/evidence/run15/missed-window.json",
+      "bytes": 889,
+      "sha256": "8001c5e76cbb29fb5f53d1b1526d7b59a7b04f652ebbcf4103e3367802f1db00"
+    },
+    {
+      "path": "development/evidence/run17/recharge-summary.json",
+      "bytes": 71057,
+      "sha256": "2c040a122a2cbd823d7d65b08cc8deccaefec136e33fd12c0e8349053fff1228"
+    },
+    {
+      "path": "development/evidence/run21/browser-worker-report.json",
+      "bytes": 116585,
+      "sha256": "0bbafae02b61d10dd7958321c46f62369f1028332c0aa1e44b7234942545631e"
+    },
+    {
+      "path": "development/evidence/run38/height-0m-report.json",
+      "bytes": 1402502,
+      "sha256": "6e5f11c1c6f66406fa6916f5d8f756b87f6c8312bf5536a0162ce6c072bc9b42"
+    },
+    {
+      "path": "development/evidence/run38/height-2m-report.json",
+      "bytes": 1521154,
+      "sha256": "9421c87d02ac9a836606af5dbc7dcab1291fba08c8dc0b9d068e9c1beabe9989"
+    },
+    {
+      "path": "development/evidence/run38/height-summary.json",
+      "bytes": 18962,
+      "sha256": "155d1df5ef285bffa65a9208b96cc588bf9550fa26e1ddf26d93a0bafdce45cd"
+    },
+    {
+      "path": "development/evidence/run38/pilot-both-heights/height-0m-report.json",
+      "bytes": 1350627,
+      "sha256": "97de475324b18328472fd487bddc91e2fd80e3edc781cbd533a00cdb1b12953a"
+    },
+    {
+      "path": "development/evidence/run38/pilot-both-heights/height-2m-report.json",
+      "bytes": 1418677,
+      "sha256": "4a545bd9a62371750183d924352c478d6a9a03f3ac5314e504ef7e677a0aa04a"
+    },
+    {
+      "path": "development/evidence/run38/pilot-both-heights/height-summary.json",
+      "bytes": 18842,
+      "sha256": "581ca2f50e4b64906a4c83fec901241b42cf9f5e365d2fde0a06acbcdedb8752"
+    },
+    {
+      "path": "development/evidence/run42/partial-worker-report.json",
+      "bytes": 269343,
+      "sha256": "af574bfb0a83ab288a3de63dca3207af498212ca190216ed593e2f619cee5f18"
+    },
+    {
+      "path": "development/evidence/run44/VALIDATION.md",
+      "bytes": 11473,
+      "sha256": "7cffa84a10930a69f4f1bc7d6aaa5fbbe08d477ae302b14c3592ca4378e5dcae"
+    },
+    {
+      "path": "development/evidence/run44/compare_projection.py",
+      "bytes": 1361,
+      "sha256": "a4bcf29288e5052d81fe2db99c7bd2644dd513ddb96c232669104228d55895aa"
+    },
+    {
+      "path": "development/evidence/run44/fresh-earth-gate.json",
+      "bytes": 2450,
+      "sha256": "24eedb0eca7d3f48741574f9fc7f5ef81577766158ef03e8b43dd9e1c2092cc3"
+    },
+    {
+      "path": "development/evidence/run44/fresh-earth-report.json",
+      "bytes": 102215,
+      "sha256": "0588e662e51242bbb2991711ccb7cdc55dc7d4495fb862d0c57904af80b0559f"
+    },
+    {
+      "path": "development/evidence/run44/polar-illumination-half-step.json",
+      "bytes": 18252,
+      "sha256": "ba9851c6fe05d6a1b1755c0c673cfad91a3cfdd8070e19c037442c91f6a04e92"
+    },
+    {
+      "path": "development/evidence/run44/polar-illumination.json",
+      "bytes": 15668,
+      "sha256": "ca09ac4f1ed0abe958b34ba4359ef8793cd3db9c4fa1e78af1220e8a4867bab1"
+    },
+    {
+      "path": "development/evidence/run44/verify_ephemeris.py",
+      "bytes": 1998,
+      "sha256": "3ca8e71d6c77ce698fc365062e0b84d1a7e6a5bd82a7ed181dda67076c7c64f5"
+    },
+    {
+      "path": "development/rc1/START_HERE.txt",
+      "bytes": 2149,
+      "sha256": "db80fa47610f3d9e2be84c611eefd421b96afc0a420d07f7500b055fc6595c05"
+    },
+    {
+      "path": "development/rc1/VERIFICATION.md",
+      "bytes": 5058,
+      "sha256": "796ce5675d2c2a81b4c9b3acd004ad2b6ceca99d56c9a2511ab149e650a3be00"
+    },
+    {
+      "path": "development/rc1/catalog/README.md",
+      "bytes": 5030,
+      "sha256": "910c87510505d96ec5da00521a34125f7cabda5b5a60d38fe1da1f3f5a2ee266"
+    },
+    {
+      "path": "development/rc1/catalog/SOURCES.md",
+      "bytes": 14692,
+      "sha256": "bbaac0d5e06b5a4e2aae2cf10dd8ad2720f60fa1e1eb98fb8f87156daa7e9987"
+    },
+    {
+      "path": "development/rc1/catalog/build_catalog.py",
+      "bytes": 8724,
+      "sha256": "01e02723671cc363ce996b557c320a53d784bc8d8e43c5020c39cd7433713c43"
+    },
+    {
+      "path": "development/rc1/catalog/editorial.py",
+      "bytes": 13066,
+      "sha256": "c5466ac526d7fc913d9b0c16526311c85c86b051f6856f109460968196ece39c"
+    },
+    {
+      "path": "development/rc1/catalog/locations.json",
+      "bytes": 6513,
+      "sha256": "1b617d62368f83e645b354906431f3ec125fbcbfeb3735900692436bf5390474"
+    },
+    {
+      "path": "development/rc1/catalog/sources.tsv",
+      "bytes": 4767,
+      "sha256": "25bbeb17db6f0b599862eb7179db1b265b5ad0ea18baee81419c6be7ba2a1e0b"
+    },
+    {
+      "path": "development/rc1/design/REVIEW.md",
+      "bytes": 3654,
+      "sha256": "8f80662bcb971f54e2880cdfcc9863aae17c02c5111f582c0bf075688985365d"
+    },
+    {
+      "path": "development/rc1/design/check_layout.py",
+      "bytes": 3293,
+      "sha256": "9658b79286c0935e92798500ecbe700a93e264ed19cfca48ff6e698496d39d2f"
+    },
+    {
+      "path": "development/rc1/design/check_map.py",
+      "bytes": 1078,
+      "sha256": "84589eea14f5b985108b39126765e741c91a9edf31ec3785c92b3b5ef58197e7"
+    },
+    {
+      "path": "development/rc1/design/layout-check.txt",
+      "bytes": 178,
+      "sha256": "9080def0f9ceaf0c9680bd0c3f258f2c72d5a1dceddebf8c69daecb438910500"
+    },
+    {
+      "path": "development/rc1/independence/README.md",
+      "bytes": 12126,
+      "sha256": "6849dae3932d7e383df3ab0de8c86d1a152856127197f3f400a9d2e2ffa82896"
+    },
+    {
+      "path": "development/rc1/independence/audit_origins.py",
+      "bytes": 4987,
+      "sha256": "6010f72e2e93ad3c2aeb6ebcb1a9ca65cba5e1654980d8564751b8f78f4f7663"
+    },
+    {
+      "path": "development/rc1/independence/compare_skylines.py",
+      "bytes": 2335,
+      "sha256": "c8c903014e026122621cb062c33f5664b606bfc1799beea715256b9d304457ef"
+    },
+    {
+      "path": "development/rc1/independence/earth-gate.json",
+      "bytes": 2450,
+      "sha256": "2e537939747cc9bc9b0b984fdd8572b8ea55105e6e678d7d9907cb3d033e836b"
+    },
+    {
+      "path": "development/rc1/independence/earth-report.json",
+      "bytes": 102374,
+      "sha256": "b2eef01b6f840cd8cfa132ef37959b2bf22d43465bb3454fb07253f787746a5b"
+    },
+    {
+      "path": "development/rc1/independence/inventory.json",
+      "bytes": 60376,
+      "sha256": "31f84954cd8981ee0e44c6cce076d1ac90a8dddd50b3d9eea6c895978d3deef1"
+    },
+    {
+      "path": "development/rc1/independence/regenerate_skylines.py",
+      "bytes": 9823,
+      "sha256": "02846e561af861a1a1ba2347f40912b3c411d1e280b32bb733e07e4f4d7b21c0"
+    },
+    {
+      "path": "development/rc1/independence/skyline-deltas.json",
+      "bytes": 6892,
+      "sha256": "1f398255d36756276199e11cebd8e2022f127122eac3fa976c5e9b3607efa024"
+    },
+    {
+      "path": "development/rc1/scene/README.md",
+      "bytes": 4612,
+      "sha256": "562bbd51e200595de76a754ace312b7792a377d96d796c4c7374870c7f754571"
+    },
+    {
+      "path": "development/rc1/scene/check_scene.py",
+      "bytes": 5173,
+      "sha256": "9288afe8e5b239d7512438f7caafa68603cf767be783fb2b06f0924c52791ee4"
+    },
+    {
+      "path": "development/rc1/scene/scene.json",
+      "bytes": 2271,
+      "sha256": "168a1bde87463436cfb49788fed62874c5cdf088894f5ba38f8ba6e198e9a1f6"
+    },
+    {
+      "path": "development/rc1/science/README.md",
+      "bytes": 9230,
+      "sha256": "814149b18ee6a1e239f00fc2e308effd42f8ecc4f2a356dab3738b182c8da4ef"
+    },
+    {
+      "path": "development/rc1/science/browser.json",
+      "bytes": 113081,
+      "sha256": "f74f53c3813aa963721dac6ad0bbab424c80f23db6fcce4b7b70f45b422c3c45"
+    },
+    {
+      "path": "development/rc1/science/check_numerics.py",
+      "bytes": 1030,
+      "sha256": "6d42f6b14947439fe2323030d5fca5386d44dc01362a05aa06ed5027d378c06e"
+    },
+    {
+      "path": "development/rc1/science/compare.py",
+      "bytes": 14428,
+      "sha256": "a93393d9965a9107ec626399a3c80908a3aab50187fef35cb652ac3fe73a787e"
+    },
+    {
+      "path": "development/rc1/science/comparison.json",
+      "bytes": 54754,
+      "sha256": "d3e7774eacd456eab3cbe7ed5ec5a5682349db8c016173fef3da1d2cae737909"
+    },
+    {
+      "path": "development/rc1/science/extract_skyline.mjs",
+      "bytes": 6105,
+      "sha256": "725fa1e8ac739744ddfd3fd2ae68633a5b8cc35862b0d5592874b3d397a7a69e"
+    },
+    {
+      "path": "development/rc1/science/fetch_windows.py",
+      "bytes": 4273,
+      "sha256": "1e0dc9748df0bc36fcd9bfbcda48331a2644d9b2969a3a9f2a6026ee9316d57e"
+    },
+    {
+      "path": "development/rc1/science/ranges/LDEC_80S_20MPP_ADJ.TIF.json",
+      "bytes": 2594,
+      "sha256": "9a794873dc60b2efbc8602bc3d327ff1941173b698f44a21e377d7fb032d6e02"
+    },
+    {
+      "path": "development/rc1/science/ranges/LDEM_80S_20MPP_ADJ.TIF.json",
+      "bytes": 4514,
+      "sha256": "a2c59a5f22c5f95196b0e600e43f9071a387c095475aadc172cfbb30d023799c"
+    },
+    {
+      "path": "development/rc1/science/ranges/LDEM_80S_20MPP_ADJ_ERR.TIF.json",
+      "bytes": 5478,
+      "sha256": "057fc7baa07d44442efd52aa0288defa08a3a4080427d0921a5dec2f52e712e2"
+    },
+    {
+      "path": "development/rc1/science/verify.py",
+      "bytes": 3354,
+      "sha256": "ed466b1c3fa2aaaaee5e80e9d2ebea071506c25e544a666aa1a85b17d297c1ec"
+    },
+    {
+      "path": "development/rc1/terrain/README.md",
+      "bytes": 8016,
+      "sha256": "5e09474c7ce111d9b0c5cd5b6523e4c58f25240796eab77561d4be22b6d94ba9"
+    },
+    {
+      "path": "development/rc1/terrain/globe_images.json",
+      "bytes": 1361,
+      "sha256": "3e30e4c9416bbaebb4af3f73d39c5f3ea65c6715fcf94796b11e89470bd51e2b"
+    },
+    {
+      "path": "development/rc1/terrain/site_patch_build.json",
+      "bytes": 356723,
+      "sha256": "d97637a90262b955ae45ee932d15a8b9fbc7806072ba4f046ea73bf9f55300b1"
+    },
+    {
+      "path": "development/rc1/terrain/verification.json",
+      "bytes": 22776,
+      "sha256": "8b52401fd5aa3ccafe7031da7f552eded30fece758ee23efdcd8c9697e114afa"
+    },
+    {
+      "path": "development/run46/shadows/window.json",
+      "bytes": 3553,
+      "sha256": "090c19eadaf58d2de947479f39aace97bc2bb6bfe50e94dce91997e5b25bcdc9"
+    },
+    {
+      "path": "docs/LUNAR-Validation-Run49.html",
+      "bytes": 97861,
+      "sha256": "6c4a0fd95668baf7b45ac50c2eaaa77f2e9096d8e95ad015e82dc08cf6b332ff"
     },
     {
       "path": "engine/data/dems/LDEM_20M_connecting_ridge_crop.TIF",
@@ -174,13 +514,18 @@
     },
     {
       "path": "engine/lunar/mission_analysis.py",
-      "bytes": 18143,
-      "sha256": "23b318315559971b09ba060ac5b9c800a0ee2c89767723b2454f8bfdecadb4fb"
+      "bytes": 19555,
+      "sha256": "95e64abdc004fc18b3931a09e9fd378ba5d55601483e52daad152ade69313c50"
+    },
+    {
+      "path": "engine/lunar/model_assumptions.py",
+      "bytes": 3557,
+      "sha256": "be628400476bbe60634d17078012b24a2449085668239e43ade2969b6f1ae56d"
     },
     {
       "path": "engine/lunar/precision.py",
-      "bytes": 10597,
-      "sha256": "22ed428dc7bf28a779abc878b133ee521f0ff76b6328f6e0cca589493c3df58c"
+      "bytes": 10721,
+      "sha256": "b5330f906d01bcbe28cd2ddf0543ea210a8a24191af31366fcdc382cc51004ef"
     },
     {
       "path": "engine/lunar/survey.py",
@@ -189,8 +534,13 @@
     },
     {
       "path": "engine/lunar/terrain.py",
-      "bytes": 4477,
-      "sha256": "0628be4b5db217de19b3ea603b8896567834edf8a3c933f9550b39b7a2eac26b"
+      "bytes": 8020,
+      "sha256": "43c962be51de157d8c1d8c9acad0582924aadd6b4d7b58455db56b14ec5efc3b"
+    },
+    {
+      "path": "engine/lunar/terrain_identity.py",
+      "bytes": 4669,
+      "sha256": "b67a673622c67e702abcbc230bdf84121575fdc02bdb09f0e03329e4d71315f9"
     },
     {
       "path": "engine/lunar/terrain_screen.py",
@@ -253,6 +603,11 @@
       "sha256": "cb0373deb38c5755296d124649d5d2a3dca2263556f295930b80bcc63227fa24"
     },
     {
+      "path": "engine/scripts/audit_horizon_coverage.py",
+      "bytes": 6453,
+      "sha256": "074e18839e63dfa2d6388d3772f5ec3d8f5ef3ea8b7cdb41b890f59d53f81f1a"
+    },
+    {
       "path": "engine/scripts/audit_reference_registration.py",
       "bytes": 1829,
       "sha256": "7dac0c6d60ea39d01bfd0a157a3689bceefb77a0675e1f52e2dcddd66597012c"
@@ -264,8 +619,8 @@
     },
     {
       "path": "engine/scripts/build_browser_ephemeris.py",
-      "bytes": 2551,
-      "sha256": "8073adbfb36443c6c093239a49ef7046a5408bb36aa2fa097929abf496225fcf"
+      "bytes": 2946,
+      "sha256": "d9cc2e179096f9da442dbefe5a465a36d462d6b3c9f2c777f3ded135ce3544c1"
     },
     {
       "path": "engine/scripts/build_data.py",
@@ -383,6 +738,11 @@
       "sha256": "aac465611d2a102275f62f16264e8cbc2b505c5aaaca82195de34019b23e892c"
     },
     {
+      "path": "engine/tests/test_audit_horizon_coverage_cli.py",
+      "bytes": 5309,
+      "sha256": "51bbbf370142a2e54c3a28daea42a17c2bedbb5a322d310f5c75099c3f26eb67"
+    },
+    {
       "path": "engine/tests/test_auto_lola.py",
       "bytes": 5807,
       "sha256": "5b0de4ffe66623878aa574eef97f8887ec7bdad7200fcf13dfebb30c1133bd61"
@@ -418,9 +778,19 @@
       "sha256": "5111f3e94759017846a6223bc2dc39a87162f4cfedd5cd6f266c4ac635c6526c"
     },
     {
+      "path": "engine/tests/test_horizon_sampling_coverage.py",
+      "bytes": 4983,
+      "sha256": "4346ee0556f484516419d42f378482bb318d53e1fa395c1d50c4aa96b2c2f8dc"
+    },
+    {
       "path": "engine/tests/test_mission_analysis.py",
-      "bytes": 6104,
-      "sha256": "3642d25feedc8071561cce1457484749f5a080840054fb0fb7577ac6aafcd0c0"
+      "bytes": 7919,
+      "sha256": "7ba2d94956c63c7f652e1323789845f075b47b8d0ddf0ec71ae24618879c0fcf"
+    },
+    {
+      "path": "engine/tests/test_model_assumptions.py",
+      "bytes": 4600,
+      "sha256": "c7f5970d78049bd3a13220fc1fa13741f4ae77f701970a038fb8c206334f0550"
     },
     {
       "path": "engine/tests/test_polar_cap.py",
@@ -453,6 +823,16 @@
       "sha256": "f7cf0326754013c047a0514ce7cd5053e351e8d6d7d7645067f4035aa5ab88c9"
     },
     {
+      "path": "engine/tests/test_terrain_identity.py",
+      "bytes": 6284,
+      "sha256": "87884a5dae6738cdfc430f9b34ad46fb902a3e440063620c7bc88bab4b054487"
+    },
+    {
+      "path": "engine/tests/test_terrain_nodata.py",
+      "bytes": 5173,
+      "sha256": "2d272737be386d5d24e3575865b50faaa554b58a652f78a1828b2b150afa6a1c"
+    },
+    {
       "path": "engine/tests/test_terrain_screen.py",
       "bytes": 2121,
       "sha256": "e7fdd902af5ddacb9aad7eb911d2d2eb8643b15fb47ab66dcf21d93ec8889e61"
@@ -464,28 +844,28 @@
     },
     {
       "path": "frontend/.gitignore",
-      "bytes": 253,
-      "sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8"
+      "bytes": 306,
+      "sha256": "1ff4fc78be56b22f290ae79a0769a194f9517391030a8b8eeae0452f9ed921ba"
     },
     {
       "path": "frontend/.oxlintrc.json",
-      "bytes": 245,
-      "sha256": "b4d344818a1e1bf43997e4744a9153c8eef770c98b58229cd86363dabb85ded4"
+      "bytes": 376,
+      "sha256": "514342bf2ddde9b26fbadb9bda23333326297f0a059864972212e2e92e748ee5"
     },
     {
       "path": "frontend/index.html",
-      "bytes": 688,
-      "sha256": "f17645e4131db8468b2554979752b20bf349030a47f36b4f340c52f897a45022"
+      "bytes": 723,
+      "sha256": "5eb9506453db91dfe03b20e383f53b3896d6437fc10f09317f50ef0d0d27ef85"
     },
     {
       "path": "frontend/package-lock.json",
-      "bytes": 103328,
-      "sha256": "c46f7a74a9d215cbbd683d90075021f8fad254067a6011b6024abe92585e18f6"
+      "bytes": 103336,
+      "sha256": "9633f6d45e61f391d34fe243e6160f982b0b68684cde72c098d676c282215d89"
     },
     {
       "path": "frontend/package.json",
-      "bytes": 878,
-      "sha256": "e0d4f17c7ed4c8936292d00b03d5101e87303e3c654ae2112cc2df85e6b7cd0d"
+      "bytes": 882,
+      "sha256": "bfe436a8181beaa5d20e0aa37f65f10eb8fa08ce179535fd27ece9a1a10e18be"
     },
     {
       "path": "frontend/public/data/dsn/stations.bin",
@@ -514,13 +894,13 @@
     },
     {
       "path": "frontend/public/data/globe/earth_2k.jpg",
-      "bytes": 285433,
-      "sha256": "92f34660ca739649ddb8f5ee4353bf835cc1d813793dfc37604c388b826c17e2"
+      "bytes": 266599,
+      "sha256": "d4dc80a6ef571939d0abe04a9bed3d3d1e6cd63e59514be1c5e43a6b069e6f1e"
     },
     {
       "path": "frontend/public/data/globe/globe.json",
-      "bytes": 1668,
-      "sha256": "e855f7cd089ddfba6c82c6425b5a1ab63ea1decdabb1a57ecd02fb1ee8d4e926"
+      "bytes": 1780,
+      "sha256": "0a5cfdc7193262f789d6613f6c9c2fb9d652facd9eee23b8f9472f246a2ac516"
     },
     {
       "path": "frontend/public/data/globe/lunar-provenance.json",
@@ -529,18 +909,13 @@
     },
     {
       "path": "frontend/public/data/globe/moon_color_2k.jpg",
-      "bytes": 363497,
-      "sha256": "883430c8bc71c240c24426f26d37a0fd17b3d47301c8b618ce37fba674e21bb9"
+      "bytes": 726379,
+      "sha256": "896bb9b4be116754bf9e9eaae4cf65921da7e2097b7025d5ea20f2b39916518f"
     },
     {
       "path": "frontend/public/data/globe/moon_color_4k.jpg",
-      "bytes": 1445667,
-      "sha256": "479afcc22301f3994da3bd1bfb32fc42d4429cbb5c92b8570eec63f29f0fbfbe"
-    },
-    {
-      "path": "frontend/public/data/globe/moon_dem_4k.png",
-      "bytes": 8011778,
-      "sha256": "958d352d08a4ede3dc6726043e203b1ee345cecc18f386ad2c86d5c2b2f1fc14"
+      "bytes": 3036150,
+      "sha256": "38bb00f9521188bb6c6e29aacd82e71736a0c589edbb8eadd3f929d4bd174606"
     },
     {
       "path": "frontend/public/data/globe/moon_dem_native16.png",
@@ -569,23 +944,23 @@
     },
     {
       "path": "frontend/public/data/missions.json",
-      "bytes": 14191,
-      "sha256": "9cffa4e3a2361ee55a287dbb168ab7afd73d2191c253c5b2a5fe0b5ebad016fc"
+      "bytes": 28755,
+      "sha256": "3478704e0a871218bdb8027aff1cc079e8bf21a8be95da10e51fb3d94c68a418"
     },
     {
       "path": "frontend/public/data/patches/apex-cp-12.outer.png",
-      "bytes": 657795,
-      "sha256": "6ce88830bff9e5cca0cee0dd1dbbf399186d002407a0fc67aacb9b3ac613534f"
+      "bytes": 669861,
+      "sha256": "f390b8c6f88f85ccbaa3aa2c2c1de14046c40dcaf4918a93002c377615fca5f0"
     },
     {
       "path": "frontend/public/data/patches/apex-cp-12.png",
-      "bytes": 470407,
-      "sha256": "1afe23f783e55378424b7eb44675394ee9fd3ed0189953a4ff96f9bb80cb9f9e"
+      "bytes": 490785,
+      "sha256": "8257b5e007aebbb35fd9195e47c775ed2ae82cd7f99fa11b917b3c9b1bd24f00"
     },
     {
       "path": "frontend/public/data/patches/apollo-11.outer.png",
-      "bytes": 594486,
-      "sha256": "48a9ec523ea53c34b4ee2db2a0c07167ea01530c06fab77f21e33b5330fae331"
+      "bytes": 563699,
+      "sha256": "90d8a9e44c4479091966f0695b5bd9fbf8f7d15dccbee771743e56c4de8342f1"
     },
     {
       "path": "frontend/public/data/patches/apollo-11.png",
@@ -594,133 +969,133 @@
     },
     {
       "path": "frontend/public/data/patches/apollo-14.outer.png",
-      "bytes": 627424,
-      "sha256": "258ed3da74628fbf95c72574e7c45ceccebd6c6f86fd71e0caed80f0f444aa31"
+      "bytes": 636346,
+      "sha256": "2fc531819ef11e37b8ecb65b28ada0fb79426447988bc3e8be92dc0faf023f5c"
     },
     {
       "path": "frontend/public/data/patches/apollo-14.png",
-      "bytes": 522709,
-      "sha256": "6811059fc4245a0f6ef3684cce20096f7fa149585dc7fa3e3b9b4f98ff0a7148"
+      "bytes": 538423,
+      "sha256": "bab7b059a2298a6691cdf5b420a70d21451a36d4dd55274954d575c149072d3e"
     },
     {
       "path": "frontend/public/data/patches/apollo-15.outer.png",
-      "bytes": 720699,
-      "sha256": "f7bfdf022f4a153670a5f00170f5206a468e294bee1d8a8840f856e535384847"
+      "bytes": 728810,
+      "sha256": "e2d9546a49537446cf0b32f467bd6fdb576fa763dbe1294cfd3d0696fc06ddbd"
     },
     {
       "path": "frontend/public/data/patches/apollo-15.png",
-      "bytes": 615397,
-      "sha256": "4d34d03a7015fe750241e22edb73505f67f6b3eaad3ec7482d37a60f122f3404"
+      "bytes": 629127,
+      "sha256": "d54ce284eff099b6067e39d9237d16c762d329b1e25b92363f186ed7e72d0819"
     },
     {
       "path": "frontend/public/data/patches/apollo-16.outer.png",
-      "bytes": 687487,
-      "sha256": "b5a12334ca4b987c8c3aaa8056427173d5864a17c94670197716cf66b0843021"
+      "bytes": 694775,
+      "sha256": "271add84f130d3fd9654817818b899ef96dc7cf0b2694e5d78eff897a5f821bd"
     },
     {
       "path": "frontend/public/data/patches/apollo-16.png",
-      "bytes": 552839,
-      "sha256": "c387c6ed269560dcb9e89b485860c07b550479e90034b578c03840d5b4fc0788"
+      "bytes": 566347,
+      "sha256": "16fc41ae5d6ab546833d9b549a9e0d9f0e5bd8300466202460d2d355135e5558"
     },
     {
       "path": "frontend/public/data/patches/apollo-17.outer.png",
-      "bytes": 705111,
-      "sha256": "264c2bbfb658a0a986b9c24675169513345ee256a141e34fc025cc05110dad4a"
+      "bytes": 712854,
+      "sha256": "7e9e921a18abf948dac4797fdb44e7b429ae33862d268322ae5f1fc16f810cfc"
     },
     {
       "path": "frontend/public/data/patches/apollo-17.png",
-      "bytes": 606417,
-      "sha256": "4c2bb6765563f3e0c50e752c04c6cd67637022ca8c9aa5d1060df7e177942227"
+      "bytes": 618822,
+      "sha256": "b00313e447ad2bac3036c60d79d41da0a207b8ba6707e71c08e72ab4625782c4"
     },
     {
       "path": "frontend/public/data/patches/beresheet.outer.png",
-      "bytes": 472933,
-      "sha256": "1e34506e41b1b6a745f768bd733cc188290fbbd76974fea683f49610dba170f1"
+      "bytes": 495822,
+      "sha256": "88cfe294060a55d6fae5d5bf2f3b060d2b481355e62af967360d1c68a2cc803e"
     },
     {
       "path": "frontend/public/data/patches/beresheet.png",
-      "bytes": 435536,
-      "sha256": "e050c1d5e9d9941011fee068fcb3d5c4343ada441cf42873ffc3b820f4030e93"
+      "bytes": 458798,
+      "sha256": "40b523cbef98eb89e8fb4be2e6d54bc15a86b92e3121a91b43dd6dd4dc6f2778"
     },
     {
       "path": "frontend/public/data/patches/blue-ghost-m1.outer.png",
-      "bytes": 503217,
-      "sha256": "57ccd7438e432d77c2d49236124f9d5da893ce432b3f5f7279e32da91982152e"
+      "bytes": 521607,
+      "sha256": "13eae65a71f2c2fc083e06132c5475e9527b87274f9c3d5214d640ca3d2ed8cd"
     },
     {
       "path": "frontend/public/data/patches/blue-ghost-m1.png",
-      "bytes": 452792,
-      "sha256": "9f0b605618e1af9e87cb1f1bf5bcb06cf127f87159895822524e4e6c6baf6684"
+      "bytes": 473096,
+      "sha256": "bdcbdb98fae48428027af88541b0041dc43038713a793289d432408c41b61659"
     },
     {
       "path": "frontend/public/data/patches/blue-ghost-m2.outer.png",
-      "bytes": 712966,
-      "sha256": "a3c4a3609d1d5b2550004ef0d2ce745aaa3b3deae033276e384981a938e949c8"
+      "bytes": 720185,
+      "sha256": "52311eb79e85e61627a4a9f99aa8259303696904ff3eedd33ba9321333b6c71b"
     },
     {
       "path": "frontend/public/data/patches/blue-ghost-m2.png",
-      "bytes": 559605,
-      "sha256": "9049b6d17882ec63c96771fcf0b94301d4ac711c2d5ce39e8ebd140369992175"
+      "bytes": 574117,
+      "sha256": "9ad551a7a1b307ec65fae4bdfa422029b72807153329e49e6fa95919757b286e"
     },
     {
       "path": "frontend/public/data/patches/blue-ghost-m3.outer.png",
-      "bytes": 642602,
-      "sha256": "e32bf7a1dff48c084a955299cae9555e6756f108baaa72ec8022bc34f952356e"
+      "bytes": 654311,
+      "sha256": "2cc5b225725885bdf12cd9d8c016d587b363ea8ca2c336341025b94dd1c16eb1"
     },
     {
       "path": "frontend/public/data/patches/blue-ghost-m3.png",
-      "bytes": 557695,
-      "sha256": "c48c24e9e3cb7887a47964192ff6fd852e2981ef6f15cb9a34a77145415297df"
+      "bytes": 572482,
+      "sha256": "b9b5d6ebf02d565caa6d3310e9b625c04dacee9650c928b2c5557e5af83dea02"
     },
     {
       "path": "frontend/public/data/patches/chandrayaan-3.outer.png",
-      "bytes": 673916,
-      "sha256": "1d371ed7cca3d1a45a7f8fca7bbb8cd544ad5d95c32301d628f3627cd4ad429b"
+      "bytes": 682111,
+      "sha256": "b6fc6096f7efa88185459337278aced979350a7f966417750ffb8eefb50b4639"
     },
     {
       "path": "frontend/public/data/patches/chandrayaan-3.png",
-      "bytes": 509708,
-      "sha256": "a22a9af4c5c0d59752f8b5ba924213ec8241b8831239ad44320ab0e016cda591"
+      "bytes": 528604,
+      "sha256": "9b46fcff0f8707a114caa4abcf4d553e8d683dccf909e83cfe426ec3697ae1a3"
     },
     {
       "path": "frontend/public/data/patches/change-3.outer.png",
-      "bytes": 498443,
-      "sha256": "8e0f92750d562f7d41b4f96d3fb70f0dc645ced75b2dced289cb8d02e47a10e4"
+      "bytes": 520326,
+      "sha256": "f0355b69109686919161acf7ad2aef6701d9c85cdd59c07d118991e1f480f1a9"
     },
     {
       "path": "frontend/public/data/patches/change-3.png",
-      "bytes": 461898,
-      "sha256": "8ec05664fd23515263df4d09005710a1d51a65e6ace1acf1be90789173658418"
+      "bytes": 482547,
+      "sha256": "0db163c70a580dc0b6fe07ceac76261ff8aa8e42c4433a1b5c02e4dd3c9775b3"
     },
     {
       "path": "frontend/public/data/patches/change-4.outer.png",
-      "bytes": 620009,
-      "sha256": "983f74c257be1319ba7615d9785d78d344f1e98ca406a129669cd9baa702419e"
+      "bytes": 633701,
+      "sha256": "1e62132859e58ea5444ccda7f1250946f1a53376cbaee992048763f7b0eb91a0"
     },
     {
       "path": "frontend/public/data/patches/change-4.png",
-      "bytes": 457318,
-      "sha256": "430cb8ef2326678e9227a95daf0e1955199da2fcbf46798bdbe54502e5587623"
+      "bytes": 477717,
+      "sha256": "9afd372bda8526940b709034b85d164edab7b9c14f99e86cf9981041381ba9ea"
     },
     {
       "path": "frontend/public/data/patches/change-5.outer.png",
-      "bytes": 493249,
-      "sha256": "2e71f65888998133c1514e5e2f1cfebe2e4f153d33a3caf3f3fd11e0609681cf"
+      "bytes": 514135,
+      "sha256": "d172c6f9a5a40be4ff15b61e71311201fc19b000c439f6fdb3e6cc8715dce9eb"
     },
     {
       "path": "frontend/public/data/patches/change-5.png",
-      "bytes": 454531,
-      "sha256": "03449160a7c821f82a4743603929e2a7df238335da90fcb18e983311a9983984"
+      "bytes": 475161,
+      "sha256": "cc193f120a997f1a7cee429f714395bb248f161ac647cca711e8baac5c5a0974"
     },
     {
       "path": "frontend/public/data/patches/change-6.outer.png",
-      "bytes": 607159,
-      "sha256": "852cb1b7cbee0ffdd6ed7fcf106855bbb90a83754b0524b00b242c0b0d965355"
+      "bytes": 620391,
+      "sha256": "1f2d46f9cb834089e1beaea56f6e0f1215ac77e01d33e4fe6fb43923c0a3f9ac"
     },
     {
       "path": "frontend/public/data/patches/change-6.png",
-      "bytes": 477021,
-      "sha256": "a2795a3b697e6bbe0fabd77b093d2f8c66386d1fe96efe6f2e08346ffbf0cdee"
+      "bytes": 496406,
+      "sha256": "feb6a028bc154b8c7448d1f622361348f9bd1887cb362dfcf094e8d6806084db"
     },
     {
       "path": "frontend/public/data/patches/connecting-ridge.png",
@@ -728,249 +1103,234 @@
       "sha256": "56d3051c32bb106f5e4eb8665ec13f26860b06dd643ab8d5402181110a517782"
     },
     {
-      "path": "frontend/public/data/patches/crest_reference.json",
-      "bytes": 1731,
-      "sha256": "72847e0b9b3f5324d331ba4f8ad6dc5e62f6ce903317f98313d49f260ad1de88"
-    },
-    {
       "path": "frontend/public/data/patches/de-gerlache-rim.png",
-      "bytes": 269992,
-      "sha256": "6c0857816ad660e4e3e33b40cdd2a811e7fd04e4c9a637e2317cc1b4fc58d87e"
+      "bytes": 277169,
+      "sha256": "b05f583499416ea2e2a0ce90078cdef3783fa4bfbf154a0739e8a5115475aa04"
     },
     {
       "path": "frontend/public/data/patches/griffin-1-20m.png",
-      "bytes": 260025,
-      "sha256": "0aef6a1b07b8f3b49f458f09c2e24336aaad8e226f0707aa426453b84f2aa766"
+      "bytes": 267138,
+      "sha256": "a6886449974315df55637051c8512b57420ae5de7ff2dbd99450db16cb46d841"
     },
     {
       "path": "frontend/public/data/patches/hakuto-r-m1.outer.png",
-      "bytes": 686916,
-      "sha256": "90b3dd2de7c53d402ee5d40a331ae96bc149de668ac7b83dfcb932a9dee3910f"
+      "bytes": 694497,
+      "sha256": "cbf70ebb0a1eae4834ea30adb4ce6b3e3fad3bfeac0ed3f7c770489bc64cdaef"
     },
     {
       "path": "frontend/public/data/patches/hakuto-r-m1.png",
-      "bytes": 564872,
-      "sha256": "c69caa3b633a6af0eff1280a36fc1918ca1641b3f75aca4605d64dcd1ba6aace"
+      "bytes": 580192,
+      "sha256": "b4166c973703c0a12c7f01d90b0f39e63be3f4c5d9891d00a43ce4f369908653"
     },
     {
       "path": "frontend/public/data/patches/hakuto-r-m2.outer.png",
-      "bytes": 538275,
-      "sha256": "8cad72862dd556e4f73e1d94e311222ec98058719fe59d8c92c6c5d6166cbcea"
+      "bytes": 556195,
+      "sha256": "aaa0aa2f04f241438552fab79c779ab6c406ed958193a25f989f38797f0b0867"
     },
     {
       "path": "frontend/public/data/patches/hakuto-r-m2.png",
-      "bytes": 388497,
-      "sha256": "99cd7894a575b00b34c677baaeff1756bd06318d4a97306677ecc616b9277e26"
+      "bytes": 412872,
+      "sha256": "53bfd6c4879334e5b4556e97f8773ed2195a5448a86687208f61b205b1b9800d"
     },
     {
       "path": "frontend/public/data/patches/im-1-odysseus-20m.png",
-      "bytes": 200031,
-      "sha256": "d1613c9c814e417910f3cfbd428a1e791809d0f07e7a7ebefc1ff0753a0a48de"
+      "bytes": 207588,
+      "sha256": "abe54e1d07fa37c75af2b6054274cf65035c314d1f8caacba544e6e0b552ce2d"
     },
     {
       "path": "frontend/public/data/patches/im-1-odysseus.outer.png",
-      "bytes": 732283,
-      "sha256": "96b5d5dc1e004b1ef078ac85e65d2093de60fd3eac9abc30a4e5b172fb7dc6b0"
+      "bytes": 739400,
+      "sha256": "ccf9461f94b3989d85d80e816ed05857f0d25b0cfcc0517bda8f5737f40cfc51"
     },
     {
       "path": "frontend/public/data/patches/im-1-odysseus.png",
-      "bytes": 537035,
-      "sha256": "1b144cd0670c4c5adc317d6eb8ea18b717113264dba6a73b3820351ce3c744a2"
+      "bytes": 556113,
+      "sha256": "fc93096aed2d9e6fdd755d327a4fa5cc7f7e13c9955eda0f80813fefa98a8978"
     },
     {
       "path": "frontend/public/data/patches/im-2-athena-20m.png",
-      "bytes": 228950,
-      "sha256": "ce1fb31f8914f3dcd67e916fec3026b0185ad904e747783148b0f4819ef584b4"
+      "bytes": 237356,
+      "sha256": "9a94fb3b92b87f879a6b9f48bc5a8e8279ae97d1640d1aff9a1cf7740b16ae49"
     },
     {
       "path": "frontend/public/data/patches/im-3.outer.png",
-      "bytes": 511835,
-      "sha256": "424231096f81ac787e280eac2dabbc9ec4161bf3e46fff7601e17e59ddcbfb1c"
+      "bytes": 532162,
+      "sha256": "236d52fc5a6d6b0b98bea98c57f94e4a394ce8882fa05f8ad668f49842ec1977"
     },
     {
       "path": "frontend/public/data/patches/im-3.png",
-      "bytes": 455812,
-      "sha256": "6cac2567515dcd39fe99404e8f1a22711cdccd070a0a453a27a614db66741c91"
+      "bytes": 476857,
+      "sha256": "af92ae070ebe3247fd82c3538561c3c60675acf7a32115c60c7339cccf9bbfc9"
     },
     {
       "path": "frontend/public/data/patches/lcross-centaur-20m.png",
-      "bytes": 221636,
-      "sha256": "086ece4dbb632b689ed975091de03983f31f3168b831dfba324b3192aa335bcc"
+      "bytes": 230079,
+      "sha256": "35c7ba5285fd56bb7b5ba99fe2ffa6cf790a365020509736463ebeb0361737b7"
     },
     {
       "path": "frontend/public/data/patches/luna-13.outer.png",
-      "bytes": 482127,
-      "sha256": "c91c6eca42a44554130eea1adc8ac338a174af5d09f6e7df84f0bc1e7331df10"
+      "bytes": 503701,
+      "sha256": "1d710c3db42592ee5691d257f1888e8de55d19e9e8f9fd6c399040eafd43fe80"
     },
     {
       "path": "frontend/public/data/patches/luna-13.png",
-      "bytes": 440321,
-      "sha256": "8952e771c96bfeafcdf72c635dd7884ab1f620a595678c82d7207d771c386741"
+      "bytes": 462135,
+      "sha256": "546716ea29366451c49108ea98a63f3668a660ff71bbec02aab07961a586cbd0"
     },
     {
       "path": "frontend/public/data/patches/luna-16.outer.png",
-      "bytes": 535589,
-      "sha256": "a7c75e0754e15382b937785c179d37589b84544528f942dc4c86f873b21aea04"
+      "bytes": 550933,
+      "sha256": "60921222b286a5fa509921a2e1c24332638894c16f66883e94ac5742e3687c28"
     },
     {
       "path": "frontend/public/data/patches/luna-16.png",
-      "bytes": 462236,
-      "sha256": "c56f642b8d664d8cb5f0fa99c5cabefb2be5296a16c5ccbe81bb3923f98bb9ef"
+      "bytes": 482549,
+      "sha256": "b98b67719c925e1858fc9cff796af3d6387c45f09d5b9da00a477edbd1afd566"
     },
     {
       "path": "frontend/public/data/patches/luna-17.outer.png",
-      "bytes": 533453,
-      "sha256": "1c52323b135f997a4f50843f35b9610ca9ac12e28ef7a4f3695979eeb83463b5"
+      "bytes": 552015,
+      "sha256": "68560d0bff5c0b7162755c3663fba5503d9a4735b37daa676afc2a873d3c6482"
     },
     {
       "path": "frontend/public/data/patches/luna-17.png",
-      "bytes": 456921,
-      "sha256": "7980c666af2a69c589707610f037323c1be13d03f8410939bc4c4e63374cae7d"
+      "bytes": 478047,
+      "sha256": "34edeed201888624ac1dc9f47b1db48df549b2a752eaf5870bea83e2c341662b"
     },
     {
       "path": "frontend/public/data/patches/luna-20.outer.png",
-      "bytes": 680125,
-      "sha256": "20fea6fa8fae1f6f504fd90e4dc90fde4a698811ab86e452c8f0862b5a470393"
+      "bytes": 688960,
+      "sha256": "21e92d13a157a573c12041501580b8413dca5571df500565538e8f9ad35cd0bc"
     },
     {
       "path": "frontend/public/data/patches/luna-20.png",
-      "bytes": 583953,
-      "sha256": "7e5ac73c60ae4da23c6627666a4fc4ba8cea3cea0906018048b21d052639589f"
+      "bytes": 597301,
+      "sha256": "493615e8f5b1942a2e6b4164eaafe560cf741c052e41979fd02562ee514722c0"
     },
     {
       "path": "frontend/public/data/patches/luna-21.outer.png",
-      "bytes": 634177,
-      "sha256": "2f0a9f6ef78a1d36008b5bbc57c3791e174a2afadd3df8502588f2db70af10cb"
+      "bytes": 645577,
+      "sha256": "c12ee378922a5ebe279e21c423f3aaef0442795f14e3fde5db4eff5e60ba369c"
     },
     {
       "path": "frontend/public/data/patches/luna-21.png",
-      "bytes": 525664,
-      "sha256": "ece563774a8a25bc86d872cc09fe2edb77c3c6efc4e42af35857069a860f60ec"
+      "bytes": 542036,
+      "sha256": "9573d2d962a36584f5dae1336b87d11bab8b5b2ffe2c365480674eeb9c0dfb68"
     },
     {
       "path": "frontend/public/data/patches/luna-23.outer.png",
-      "bytes": 572186,
-      "sha256": "506196222fdbeb4b8736fdadda96de4d73db77e4eb6937f85a264406ab8db0b6"
+      "bytes": 587749,
+      "sha256": "26385a679430dd6b3634fcc35cab5d20927b526e013969614584c58f2a5c3d89"
     },
     {
       "path": "frontend/public/data/patches/luna-23.png",
-      "bytes": 476491,
-      "sha256": "cc1aea221056e9d53ed7c96b01b52d6b9b96508d0beaf12a46877767604cb452"
+      "bytes": 495587,
+      "sha256": "9786f18e6f908d80c8cf75b7d89c249d1457050775fa4340e1a927d5f866c538"
     },
     {
       "path": "frontend/public/data/patches/luna-25.outer.png",
-      "bytes": 697719,
-      "sha256": "62acf3ad9ce55a3603fb89fdf9be9de95969538f63320bbbfa128904ee606fcf"
+      "bytes": 705864,
+      "sha256": "5bda4bb9697e9a029e05ef6bd5f5cd52a59c54a3ce209feded8d3eff489e2a67"
     },
     {
       "path": "frontend/public/data/patches/luna-25.png",
-      "bytes": 576891,
-      "sha256": "365b532beab58ecb88cd1c7a45e8e65d429b788e9a6a9662b5e5301461fee505"
+      "bytes": 590354,
+      "sha256": "b362729427a6471412164623a1dadeef7c5f19815b82b8420600eb31b557d877"
     },
     {
       "path": "frontend/public/data/patches/luna-9.outer.png",
-      "bytes": 595807,
-      "sha256": "88c5e3b2af87fdaa49bb1c5a38ff8f6c1605ca993a4ffdfeb07bc3506074979a"
+      "bytes": 609170,
+      "sha256": "54ad6f88832f34c82033094f25c21c7059212059960492f723faa81bf3f9d941"
     },
     {
       "path": "frontend/public/data/patches/luna-9.png",
-      "bytes": 501751,
-      "sha256": "f03337416f89bba5a3b3a519143cdde80b5b4c45209ead6b2d6a70f749abcdb0"
+      "bytes": 519903,
+      "sha256": "40f7567da65351db1b2bd9560dff683dde1f80164530ada4ecca150fe1c8db66"
     },
     {
       "path": "frontend/public/data/patches/malapert-massif.png",
-      "bytes": 260403,
-      "sha256": "288a06b391a0cc20142b2a3cc8b14e7339bc13bbc52c3f4915e70c9dd5a2e796"
-    },
-    {
-      "path": "frontend/public/data/patches/patch_testvectors.json",
-      "bytes": 102493,
-      "sha256": "ba6d871be8858a24f182232435839acd0fb18e1e473f990f6c82b85dea0cb30d"
+      "bytes": 267421,
+      "sha256": "6231b8e6de8656ca12fee86cdd2f445d63189d834995dbc08b9e1dd854533a5e"
     },
     {
       "path": "frontend/public/data/patches/patches.json",
-      "bytes": 33634,
-      "sha256": "e5e0d4c6df0fb73b91e21f48441ccdfa626b4dd86fd132340d2ec351e7be999e"
+      "bytes": 31998,
+      "sha256": "25e00da0b27c933cecf4c7f484ed7ab25fa43ff30b7bb050240b5d09cdc42cb4"
     },
     {
       "path": "frontend/public/data/patches/shackleton-rim.png",
-      "bytes": 280318,
-      "sha256": "c29f6f255c696bf4e915324fa9b542e0d0f198151ff7fa36d91ab777609e3a5b"
+      "bytes": 287030,
+      "sha256": "f33a240ecbb7a4bc4e2208db32c237f937eaf56722adcb766a4dd1b8d9e0b160"
     },
     {
       "path": "frontend/public/data/patches/slim.outer.png",
-      "bytes": 742170,
-      "sha256": "9c1412839bec8e79749d50c4b8b8c64e8883c4a3fe8e7b9e04f7d05fd4c0849d"
+      "bytes": 747794,
+      "sha256": "f08e2a77b01e0344e4e06dab244821f5b574b7fac171f8aa95078dfacbabf297"
     },
     {
       "path": "frontend/public/data/patches/slim.png",
-      "bytes": 608491,
-      "sha256": "242d1ebbaea2feeb35b62c16a7cb98d833c604caad8737f2365fa6e4d9a3abe0"
+      "bytes": 619744,
+      "sha256": "d5014dbfa82da078aa2fb5ce05cb44b502c342870cc195a94c08578b527cbfaa"
     },
     {
       "path": "frontend/public/data/patches/surveyor-1.outer.png",
-      "bytes": 506450,
-      "sha256": "d9708da2847f9370081632043bf5362d5d75eae523d827723b27aa1ee0f5bd59"
+      "bytes": 525698,
+      "sha256": "d6d13231a9f74f4d976d122b02127d5381398e6159cb598d63013a33b4428d4d"
     },
     {
       "path": "frontend/public/data/patches/surveyor-1.png",
-      "bytes": 457608,
-      "sha256": "f79bc73b75c2051f51120cd2d4bc3e7ca21f14bda30ce95dfc5005b1d2a93708"
+      "bytes": 478358,
+      "sha256": "82b669fddb8aba31390f75a686b4f7a11dc2234115a8cc883ccff907a5507bb3"
     },
     {
       "path": "frontend/public/data/patches/surveyor-3.outer.png",
-      "bytes": 525608,
-      "sha256": "ca5948140f1f560d4e59eae83010ab97e27d1801f565d501cf33f0f58685fb12"
+      "bytes": 544878,
+      "sha256": "6dbc8761e40972d03cac2726a27e323081f57ce24af5f00346c70175e0315f07"
     },
     {
       "path": "frontend/public/data/patches/surveyor-3.png",
-      "bytes": 439046,
-      "sha256": "a761dac8712e8a5f4dce2d9745a2dd9ed2eb313666b3cb884c0451b7032ac5b6"
+      "bytes": 461063,
+      "sha256": "af55c188d06009e6241e09e3b6795bdde26074e7a5855aab419b4ad2fb660fb1"
     },
     {
       "path": "frontend/public/data/patches/surveyor-5.outer.png",
-      "bytes": 534590,
-      "sha256": "81f2525ff6eb555fa600e7e6fff5b1f6e1672147601ae7b37c983408210ff958"
+      "bytes": 551389,
+      "sha256": "3a93c6c67a2fe22aab127021450c9d794ee08c18f53184ea9fef4a96fc4f9a44"
     },
     {
       "path": "frontend/public/data/patches/surveyor-5.png",
-      "bytes": 453634,
-      "sha256": "1727a0b7b42846b9141e1f24629fbd56bb6bab9d12a1004823d167fd8dd780f4"
+      "bytes": 474801,
+      "sha256": "cc09555dba06bb0ef3b3e4b7ed62bacbc2862a82e36f3eedd89fe18136cf0671"
     },
     {
       "path": "frontend/public/data/patches/surveyor-6.outer.png",
-      "bytes": 560561,
-      "sha256": "80f80e1c6a0caa3adb07cef1b5aa49cc97c2f74bb83d6ad6fecacf23d77fd40d"
+      "bytes": 576072,
+      "sha256": "4bfa3036aa24727b03be1c350fba9c65382378ec95c4f631c2ddfb4eef87d9fd"
     },
     {
       "path": "frontend/public/data/patches/surveyor-6.png",
-      "bytes": 462678,
-      "sha256": "2005fc748c3623740af2e68ee512582520052ff3e3a2c344d6ba2493032bed89"
+      "bytes": 483570,
+      "sha256": "b28a92fd77b9c59592321c614e15e22aa66c20c3bea00db1699e469c8414b87c"
     },
     {
       "path": "frontend/public/data/patches/surveyor-7.outer.png",
-      "bytes": 744725,
-      "sha256": "ac9ec8984825ac240204786171f22ee25e9f28ae9f3948528bb7edda046bec3b"
+      "bytes": 749371,
+      "sha256": "8608ac0317ef6a48c4a7f6ac6a65915c5e0f5f1aca175cb05c8a53133970fcbe"
     },
     {
       "path": "frontend/public/data/patches/surveyor-7.png",
-      "bytes": 608260,
-      "sha256": "5162c9f7461c271f6816ef32257ee083ae0cc01a65b5f79588d4423a8aa32d97"
+      "bytes": 617882,
+      "sha256": "c81118daa24c58e50213588c3af7ed3978b2055ceb64ca9a35ee6137db1ec842"
     },
     {
       "path": "frontend/public/data/patches/vikram-chandrayaan-2.outer.png",
-      "bytes": 702977,
-      "sha256": "2b689ed2543d2ed439fec4cff0ac153a145e93a0c034d4266307cb8df689d75e"
+      "bytes": 711103,
+      "sha256": "3e2565cf5552b389b97224fd191201d5d673aa6c0a12e45b2ad27d9bb03eaa4a"
     },
     {
       "path": "frontend/public/data/patches/vikram-chandrayaan-2.png",
-      "bytes": 523789,
-      "sha256": "bcf88f1dc6011bcf78d341472178174b7aad54f6197b01cf8b318214f22be6cc"
-    },
-    {
-      "path": "frontend/public/data/terrain/horizon_testvectors.json",
-      "bytes": 41866,
-      "sha256": "7a02db5ba753db025549d6321963a2c8d2adaa66214cf7321158aa033728f505"
+      "bytes": 542408,
+      "sha256": "3893b54d33445e097076eee4dfaed7f1f30b1f7c84b1b1c6b83495b2c7d21b50"
     },
     {
       "path": "frontend/public/data/terrain/sp_dem_L0.png",
@@ -999,13 +1359,8 @@
     },
     {
       "path": "frontend/public/favicon.svg",
-      "bytes": 246,
-      "sha256": "4107af5ea7518e6de7cef98fc4294f36419c256547880c4daaee7d5bf6a0f290"
-    },
-    {
-      "path": "frontend/public/lunar-build.json",
-      "bytes": 152,
-      "sha256": "c5195b149328b4306369a47da44ae5c9022e7746f6aca3ccd44c68b01dd390fc"
+      "bytes": 493,
+      "sha256": "7e393c25e6f0743e4ae1a93182c7d142946913f70badb67d21b84847192894ff"
     },
     {
       "path": "frontend/public/lunar/data/dem/earth-control-local-80m.png",
@@ -1074,13 +1429,13 @@
     },
     {
       "path": "frontend/public/lunar/evidence/NOTICE",
-      "bytes": 1131,
-      "sha256": "c02954340b8176d4edf5318154ab027c2d17c1804c94cdb95a6fa01b4601cb05"
+      "bytes": 2111,
+      "sha256": "91fea73aac04bf9f0989600890b41fdd1715a14d39ebb62891787c057d22d92e"
     },
     {
       "path": "frontend/public/lunar/evidence/SCIENCE_STATUS.md",
-      "bytes": 2223,
-      "sha256": "7bfa3158f0c8f2a69731762c86c37bc4124af8280d1ab67c08892f1fe06f362f"
+      "bytes": 1785,
+      "sha256": "13525dd24735a30914826e68e8d4a9be05389fbfe9e53b256a9e4d26a61d9cea"
     },
     {
       "path": "frontend/public/lunar/evidence/V1_5_VALIDATION.md",
@@ -1099,8 +1454,8 @@
     },
     {
       "path": "frontend/public/lunar/evidence/reports/VALIDATION_STATUS.md",
-      "bytes": 15019,
-      "sha256": "5b4af213458297e8ecc2b384a50677278d9ab4a9a98b079201e385d0279504d9"
+      "bytes": 15093,
+      "sha256": "0560aacc5771423c9fd8b1f226201c1cad15b2e925c25760f920dd07d6aae3ba"
     },
     {
       "path": "frontend/public/lunar/evidence/reports/validation_v091/common_benchmark.json",
@@ -1124,13 +1479,13 @@
     },
     {
       "path": "frontend/public/lunar/examples/spatial-after.json",
-      "bytes": 1809,
-      "sha256": "965e100ccddcd12b3eda99a270d31ee303eb5dfd5c15cbf7ffe0b5bd4277272d"
+      "bytes": 1781,
+      "sha256": "7239d02ffedd564a02c9111fef0771254616abcabb094e6e5766c692d391a077"
     },
     {
       "path": "frontend/public/lunar/examples/spatial-before.json",
-      "bytes": 1808,
-      "sha256": "32a1bfce6a796ccf0cff367e1eff6153838ec18c8ae86a6f2cc934b1f5e40cd1"
+      "bytes": 1780,
+      "sha256": "de77960e05fd7af6052b617688af32d2b102ce233dd8cece622fe04848b7db92"
     },
     {
       "path": "frontend/public/lunar/history/apollo-11.jpg",
@@ -1153,29 +1508,104 @@
       "sha256": "0dfea553ca97736159606dc68137f2cb61fc1351121e10cd214b372cfc9dc00c"
     },
     {
+      "path": "frontend/public/lunar-build.json",
+      "bytes": 152,
+      "sha256": "c5195b149328b4306369a47da44ae5c9022e7746f6aca3ccd44c68b01dd390fc"
+    },
+    {
       "path": "frontend/src/App.tsx",
-      "bytes": 53299,
-      "sha256": "621c0150a9fa720d7bb8f00fd62ad669cb7af078ac197925120066303733507b"
+      "bytes": 54014,
+      "sha256": "853e6cdd88a4cd423c8aba0f4165fedc8aafbadc405f9970a2de09b0b8442dbd"
+    },
+    {
+      "path": "frontend/src/fonts/barlow-LICENSE.txt",
+      "bytes": 6014,
+      "sha256": "4877e0c1b66f0b16cc3ebc4801c4def24c06252f618b9229428b20c7387aa0c0"
+    },
+    {
+      "path": "frontend/src/fonts/barlow-latin-400-normal.woff2",
+      "bytes": 22196,
+      "sha256": "b0a8ad37ac45f5fb22ced461576db72e44e295107aad7a9c8a7a4bad728fd03b"
+    },
+    {
+      "path": "frontend/src/fonts/barlow-latin-500-normal.woff2",
+      "bytes": 22008,
+      "sha256": "cd759df8ef9efc98fee14307b4eb5ba27f08b1f8f2f3ad2872432e25c89907a8"
+    },
+    {
+      "path": "frontend/src/fonts/barlow-latin-600-normal.woff2",
+      "bytes": 22772,
+      "sha256": "4b52ddd4836b592df0e4832b8286956883cdc651b015126bdd18f184b7f90cc3"
+    },
+    {
+      "path": "frontend/src/fonts/barlow-semi-condensed-LICENSE.txt",
+      "bytes": 6235,
+      "sha256": "56027070a748db90a33c074bf7b9b7f0df66dd38a8a0d3e3a951f79035f9c4a0"
+    },
+    {
+      "path": "frontend/src/fonts/barlow-semi-condensed-latin-600-normal.woff2",
+      "bytes": 22984,
+      "sha256": "f158417e9207b5362f9b71a2fe779ce5bb836ad972f38445c3163af39d2c998d"
+    },
+    {
+      "path": "frontend/src/fonts/ibm-plex-mono-LICENSE.txt",
+      "bytes": 5299,
+      "sha256": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f"
+    },
+    {
+      "path": "frontend/src/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "bytes": 14648,
+      "sha256": "7ced53420784c93cecccb7c27237594f0e41e5a7990581565f0aef8eda9e9d2f"
+    },
+    {
+      "path": "frontend/src/fonts/noto-sans-symbols-LICENSE.txt",
+      "bytes": 4381,
+      "sha256": "83c38c8ecdf62ac46a0e2f940df20d8ac5984fdb55a88451bff94f78c3767e23"
+    },
+    {
+      "path": "frontend/src/fonts/noto-sans-symbols-symbols-400-normal.woff2",
+      "bytes": 57708,
+      "sha256": "2386dfba50e3a0df9efebd63f5774e4a455bc4c86f47b03eed82fea92ad86e3b"
     },
     {
       "path": "frontend/src/index.css",
-      "bytes": 147,
-      "sha256": "8925ba970cb4a864d981a1daf438dfc932dee4b83eb55621742cabd6652354b0"
+      "bytes": 369,
+      "sha256": "e6f0cc6d84ebb154133ffcb7a353693c293a9a3922bebe091687224c5a35b3ce"
+    },
+    {
+      "path": "frontend/src/lib/assets.ts",
+      "bytes": 1971,
+      "sha256": "c1dcf65375da0dd5dedb256d51e6497d4fb36aa4c3e4f13ce8262f4afbb6671d"
+    },
+    {
+      "path": "frontend/src/lib/assumptions.test.ts",
+      "bytes": 1329,
+      "sha256": "50ccacfa9b44bb277787e873fc4f4a3d08992483c9fe11c915e75e594ca1d53a"
     },
     {
       "path": "frontend/src/lib/assumptions.ts",
-      "bytes": 2128,
-      "sha256": "5ef44b7f9b37e263b52b197949a3976616495253753653a68bad07ed51b5c714"
+      "bytes": 2317,
+      "sha256": "7910838825cb1604ff538aedaa9c873e44db2e8de94100d2567668fc3c4d5e43"
+    },
+    {
+      "path": "frontend/src/lib/earthSampling.test.ts",
+      "bytes": 2003,
+      "sha256": "50aa47ba2f50c002a94e2768e2fdb4515c55a4086f1d642beee94173e1fb4e43"
     },
     {
       "path": "frontend/src/lib/ephem.ts",
-      "bytes": 2764,
-      "sha256": "60a21e1bee41049cf32568bb1111063accb1e6c239b23e33137a4597c505e071"
+      "bytes": 6297,
+      "sha256": "bc402f1198233dd66e551881a5cec0ebe7ae61ee244399e5a8b536570652e692"
+    },
+    {
+      "path": "frontend/src/lib/ephemLoader.test.ts",
+      "bytes": 7416,
+      "sha256": "1cf185ed39e647243597c11a48caacd6dc585ce8ff3fd335af20a4f231913a59"
     },
     {
       "path": "frontend/src/lib/finder.ts",
-      "bytes": 8849,
-      "sha256": "56cdc6c90d4a512bb38f1300a913ebbe6ae10bb1885a2746749a3bdfc3c7272d"
+      "bytes": 8893,
+      "sha256": "03284444a1671dd1d0b3049795987618da56cbe2c59f7adb33525a90608d2ffb"
     },
     {
       "path": "frontend/src/lib/geo.ts",
@@ -1184,13 +1614,13 @@
     },
     {
       "path": "frontend/src/lib/globalDem.ts",
-      "bytes": 1284,
-      "sha256": "b2231b0f46e6090f43ebb84589b1388f5ce0fbcea23b39e25722866c2d4f46ed"
+      "bytes": 1328,
+      "sha256": "cf07492bf449b625a27dfecc7eb01e7812f79bf1dc746112d623efbe26cbc144"
     },
     {
       "path": "frontend/src/lib/horizon.ts",
-      "bytes": 4212,
-      "sha256": "ff7061992bb51ef77987df08557213b0948bcb8038b769bb51674cf0e6e98e53"
+      "bytes": 4461,
+      "sha256": "66af428e4e07c0fb295d8cca7e242c066de08f806d0fdee6c134de8abbca3f67"
     },
     {
       "path": "frontend/src/lib/landing.ts",
@@ -1198,39 +1628,74 @@
       "sha256": "7b949bb277770453dbeea08562cda5ad4e88517c019b47d30e74ecd8b69de621"
     },
     {
+      "path": "frontend/src/lib/observationSummary.test.ts",
+      "bytes": 5026,
+      "sha256": "abf9cf99eb48065e62a9880c8c195c6cca729973c27af21c776f04c7e8e3c9e5"
+    },
+    {
       "path": "frontend/src/lib/terrain.ts",
-      "bytes": 8720,
-      "sha256": "2dd30b7afa9b5131cca96c126eb672000b780ab79fb07dd56d9a0ed7381ecaea"
+      "bytes": 8758,
+      "sha256": "cfba888ac4c492a1d580c8d5aef7d11f24529de5aab5aa1b5f1d13e7293b483c"
     },
     {
       "path": "frontend/src/lib/testData.ts",
-      "bytes": 2901,
-      "sha256": "c6715f349e0ea462d8a25b98837219159095e14bf193d39a94708d1f7499bafd"
+      "bytes": 3552,
+      "sha256": "ed4c2c3633190994344ad3d21eb01a741d086d2ffd4b79a27254aecb2bf69360"
     },
     {
       "path": "frontend/src/lib/windows.ts",
-      "bytes": 5305,
-      "sha256": "ba611e7d64921dcf2ef6e86f86c72dccf643d10cb380400d5a221972961a8a36"
+      "bytes": 9655,
+      "sha256": "5d8c38a918dc55af0a46f10594277daa521f9651b7dea0897b2af25b12fc747b"
     },
     {
       "path": "frontend/src/lunar/BaseComparison.tsx",
-      "bytes": 3590,
-      "sha256": "3f74fa37aa456af652b778c13a5681ae8d7c23f9eac7ba395a05dafeabfaaed9"
+      "bytes": 3558,
+      "sha256": "16c3d7bd6b3a3d966fe63de5c44e07fed66badb4cd91b027ed8a5aed260d92d9"
     },
     {
       "path": "frontend/src/lunar/BaseOverlay.tsx",
       "bytes": 2775,
-      "sha256": "4658ffdf1db4afc41a69d1a505b4c9093d9cd33591b54209365b27eb7fd62148"
+      "sha256": "4adae2fc151e3685caafb54d9853fa448724ad356bcf042dab9f048621b9783d"
     },
     {
       "path": "frontend/src/lunar/BasePlanner.tsx",
-      "bytes": 57114,
-      "sha256": "64ad171e009013f44847e3ebf42439a97a00e74c8db989c868dcaa522a03b204"
+      "bytes": 57021,
+      "sha256": "bcf1d057caececfaadcc0f01406ea55df35a8bd9ebe133e49a2140d6b19ce627"
     },
     {
       "path": "frontend/src/lunar/BasePlanner.ui.test.tsx",
-      "bytes": 9518,
-      "sha256": "cd5618627bf0e4c541d5303c7ae372a541fbf71fa482c1d2cdbeffc08f7da6b3"
+      "bytes": 25299,
+      "sha256": "74dad9549e89434fd9b91b50469647173d05976db1f967257214f9f2fa12aefb"
+    },
+    {
+      "path": "frontend/src/lunar/CoverageEvidence.tsx",
+      "bytes": 4200,
+      "sha256": "67e51e7006bcacfe0d836a30ed6d4c8db39700b064037fe5d78b9b55abae5d19"
+    },
+    {
+      "path": "frontend/src/lunar/EpisodeBudgetEvidence.tsx",
+      "bytes": 2856,
+      "sha256": "ec49bdd0ee31d0c30efcf14db516c1e8b8b738aa7e263386bb3301c3050f1d70"
+    },
+    {
+      "path": "frontend/src/lunar/GenerationChart.tsx",
+      "bytes": 2879,
+      "sha256": "548a8a4b14ca3b8c92803169d958c687b197ab08233781d1128b0aeeb0eb4445"
+    },
+    {
+      "path": "frontend/src/lunar/GenerationChart.ui.test.tsx",
+      "bytes": 2949,
+      "sha256": "f37706d650115ffc150176029bfd0273fca9bc7a7d9c77086103643b96f0bf54"
+    },
+    {
+      "path": "frontend/src/lunar/HeightInspector.tsx",
+      "bytes": 5136,
+      "sha256": "d9b41a0e7b70643f716a556f3e6818a712d6c36d0284a70a32aac7bae9fe553d"
+    },
+    {
+      "path": "frontend/src/lunar/HeightInspector.ui.test.tsx",
+      "bytes": 2633,
+      "sha256": "3e60818e532a895eff614b557c8b5c7e2e7734ff24b6ed29655fd93bc7550e38"
     },
     {
       "path": "frontend/src/lunar/Help.tsx",
@@ -1244,13 +1709,13 @@
     },
     {
       "path": "frontend/src/lunar/LunarCompass.tsx",
-      "bytes": 1101,
-      "sha256": "f4efeb20eaeb2a16ec33c3767fff304f7b58ba644e404859831e9ca739348035"
+      "bytes": 1177,
+      "sha256": "9d1f909675e196e90fd9dfde3d2cf0b4ce4c2d7c4a3f6f5cf694d4de25a95d5e"
     },
     {
       "path": "frontend/src/lunar/MissionEducation.tsx",
-      "bytes": 5867,
-      "sha256": "79cf172520ddd22d8ea57ae4875bdc9df809b113b9a0b9e216c272762f2b3968"
+      "bytes": 5361,
+      "sha256": "356cd51b991f931d755730ca0c83b3a33dc7a002a3399dc3f8e29162d51afcfe"
     },
     {
       "path": "frontend/src/lunar/MissionInfoPanel.tsx",
@@ -1259,8 +1724,38 @@
     },
     {
       "path": "frontend/src/lunar/MissionScene.tsx",
-      "bytes": 13403,
-      "sha256": "a1ee2ad005806233502b6d1f4de44f7839f820e34684c4f1d1dbdba96cda2631"
+      "bytes": 13537,
+      "sha256": "9ee6ffee05eeb2a4ab0866159812a87961b44534ac63ab38e37aaed08b6ce478"
+    },
+    {
+      "path": "frontend/src/lunar/ObserverHorizon.tsx",
+      "bytes": 5043,
+      "sha256": "2a240240e40e8d72727c190630c6f919c817ed9001f74e3bffb6440015fee793"
+    },
+    {
+      "path": "frontend/src/lunar/OperatingChanges.tsx",
+      "bytes": 4378,
+      "sha256": "4cc14758997d27b978206faa10b009e065c8fe8e59fec1f46b66b14fa5227300"
+    },
+    {
+      "path": "frontend/src/lunar/OperatingChanges.ui.test.tsx",
+      "bytes": 4884,
+      "sha256": "e696ecad48f419186349e2b89234fca7249b3c1d282bf4ff1a55b0df1606d37d"
+    },
+    {
+      "path": "frontend/src/lunar/OperatingScreenDetails.tsx",
+      "bytes": 3753,
+      "sha256": "04568ddde4529b85a5cab74fc7cf712d18682df361ac05a41e532db9aa8b779b"
+    },
+    {
+      "path": "frontend/src/lunar/OperatingScreenDetails.ui.test.tsx",
+      "bytes": 4771,
+      "sha256": "20394f0c2fd6a58e859bcc96aabb9c0c18a5d2fa0f85be777ffaa64304887a58"
+    },
+    {
+      "path": "frontend/src/lunar/PowerChart.tsx",
+      "bytes": 3425,
+      "sha256": "9400373dbd136a323d4ad13032edd29915a606472b33db341e236678be0ed87e"
     },
     {
       "path": "frontend/src/lunar/ProjectFileInput.tsx",
@@ -1269,18 +1764,88 @@
     },
     {
       "path": "frontend/src/lunar/Readiness.tsx",
-      "bytes": 3367,
-      "sha256": "1c4c23110914847b82bce1da6c9063308481c2da9f4e98ef08632a85791397d3"
+      "bytes": 3213,
+      "sha256": "dd9bf48c69ae4040521124d38b2eccc26b5c34e37f96412a73b84926f80d614c"
+    },
+    {
+      "path": "frontend/src/lunar/RechargeEvidence.tsx",
+      "bytes": 3843,
+      "sha256": "b2a522ba896bd807d93eaa56e034b02890f99834b0876b972218f36f680dc342"
+    },
+    {
+      "path": "frontend/src/lunar/RechargePowerView.tsx",
+      "bytes": 2584,
+      "sha256": "db3ff600ea94e1e2ed52a8fd37020e60359e9a2c52d166921735f170a654bede"
     },
     {
       "path": "frontend/src/lunar/ScienceWorkspace.tsx",
-      "bytes": 19397,
-      "sha256": "099c80b20b1d172615edaa9d7bb5d97b8e8f7ce8e4d1829bb0d5a861cbd3e3e8"
+      "bytes": 19624,
+      "sha256": "78641111a8e1ca2fb521ee72a88de4d1d467bedf01640053d372cfb4815c89e0"
+    },
+    {
+      "path": "frontend/src/lunar/SkylineInspector.tsx",
+      "bytes": 4692,
+      "sha256": "f64eae5f9ce02ed11b1bf8a10868bfc5ea09d0e282bbe62029bf28892d1b225e"
+    },
+    {
+      "path": "frontend/src/lunar/SkylineInspector.ui.test.tsx",
+      "bytes": 3004,
+      "sha256": "8f2c387349425f08a5b95f9b2cf63043e6eac13fa748c14120fff23733423189"
+    },
+    {
+      "path": "frontend/src/lunar/TaskWindowComparison.tsx",
+      "bytes": 4495,
+      "sha256": "6242b9d9da5e43a6cea49ffcd4ce5143d904d62346d6bc9ed5ddcf8d1806d20e"
+    },
+    {
+      "path": "frontend/src/lunar/TaskWindowComparison.ui.test.tsx",
+      "bytes": 3323,
+      "sha256": "5002aa8ad0c364bbc804b37cc20a40f483c5965ada541c3ae3a592fcd1d4d5e5"
+    },
+    {
+      "path": "frontend/src/lunar/TaskWindows.tsx",
+      "bytes": 2772,
+      "sha256": "07db75b06f2ac03b3d175da28c377d4b38505bf08ca86e5d57fce4f0b30dad64"
+    },
+    {
+      "path": "frontend/src/lunar/TaskWindows.ui.test.tsx",
+      "bytes": 1455,
+      "sha256": "3463af26f4b791369409fa84ad7d0ec27c4635b78ab885728ee33c72f4486757"
+    },
+    {
+      "path": "frontend/src/lunar/TerrainEvidence.tsx",
+      "bytes": 6320,
+      "sha256": "db6bbd43cca6f23b29b936a09622ec328fe7c7d2f9eb51d0716c20b79e1e774a"
     },
     {
       "path": "frontend/src/lunar/TimelineControls.tsx",
       "bytes": 2542,
       "sha256": "f4ae6a0905090de85e1ecc31ba5d131a8d40447a306db17f823571a3c9022af9"
+    },
+    {
+      "path": "frontend/src/lunar/Tracks.tsx",
+      "bytes": 5779,
+      "sha256": "2b3d502b5a322efc08d6d901c747e3cab5d4ae816cd0a4292b7f63cd2685e1d5"
+    },
+    {
+      "path": "frontend/src/lunar/availability.audit.test.ts",
+      "bytes": 6502,
+      "sha256": "d9cc67cde31efbe87ffc08eab9e123ac4e9d2e4be5f5006fbec42d34f5a8b8c2"
+    },
+    {
+      "path": "frontend/src/lunar/availabilityPredicates.test.ts",
+      "bytes": 2007,
+      "sha256": "a4108bbb43ced9448403a9a35e3e6f28dddfc425363f9eee7e8d60bfa59a42bd"
+    },
+    {
+      "path": "frontend/src/lunar/availabilityPredicates.ts",
+      "bytes": 1107,
+      "sha256": "4fccd23fdcc820071bd4dfe8a4b971204583287d031e9b357fa589f88c8c35d6"
+    },
+    {
+      "path": "frontend/src/lunar/baseImport.ui.test.tsx",
+      "bytes": 4718,
+      "sha256": "e0aa11fe904588c88c95622e529238f6ea78deaeb1a0c9b1bd5b30ab96224f94"
     },
     {
       "path": "frontend/src/lunar/baseLesson.ts",
@@ -1289,13 +1854,43 @@
     },
     {
       "path": "frontend/src/lunar/baseline.test.ts",
-      "bytes": 2836,
-      "sha256": "932cf6480ef89e450f44adaad8588280a488887fc00dfdbc107752b88085e145"
+      "bytes": 2888,
+      "sha256": "e98da237be35ac71e72517b76a93d41a704165d701dcdff7b48170125fc88253"
+    },
+    {
+      "path": "frontend/src/lunar/cadence.audit.test.ts",
+      "bytes": 6724,
+      "sha256": "3bed455f6a87421434be8e1b92240f0c76b815a7cb8bf7824bf57d17faf27586"
     },
     {
       "path": "frontend/src/lunar/cameraStability.ui.test.tsx",
       "bytes": 1033,
       "sha256": "e49cbb50657db1dac90327e7a58abac95754069d518ac22936ffd5d0886610ed"
+    },
+    {
+      "path": "frontend/src/lunar/catalog.ui.test.tsx",
+      "bytes": 3377,
+      "sha256": "86c12db2e27b44f7d3192e2179ba374663ed4ed491d61200cac12b9daff2b584"
+    },
+    {
+      "path": "frontend/src/lunar/coincidentLinks.test.ts",
+      "bytes": 3041,
+      "sha256": "4571b83beaf263294e444b1362873c263b011e350858ee61cbe356e325c21bb4"
+    },
+    {
+      "path": "frontend/src/lunar/coincidentPlanner.audit.test.ts",
+      "bytes": 3792,
+      "sha256": "88021fdb5478097788c7801445555d67112e7faac17085702fff98a7dba4ef12"
+    },
+    {
+      "path": "frontend/src/lunar/coverageEvidence.css",
+      "bytes": 271,
+      "sha256": "82c4aae3c2f3e8eca40338414355bdc5eddb93d530526d314c3472bffd823953"
+    },
+    {
+      "path": "frontend/src/lunar/coverageEvidence.ui.test.tsx",
+      "bytes": 3382,
+      "sha256": "ad14a224ae6749f17daf699f42a8a17fff31ae0de05eb7de1cea27c0019eed14"
     },
     {
       "path": "frontend/src/lunar/daylight.ts",
@@ -1309,8 +1904,8 @@
     },
     {
       "path": "frontend/src/lunar/dsn.ts",
-      "bytes": 1511,
-      "sha256": "f07a8d7d27d1a83b0d4c3f0ca0fdcc3d556736bc931760a4285162ef525ea9f6"
+      "bytes": 1559,
+      "sha256": "41a5db317aa6f30b729fe03757bdab18830a3ad66e0615d91cbf81310f181a14"
     },
     {
       "path": "frontend/src/lunar/earthSensitivity.audit.test.ts",
@@ -1319,18 +1914,53 @@
     },
     {
       "path": "frontend/src/lunar/eclipse.reference.test.ts",
-      "bytes": 1936,
-      "sha256": "ede2eb77e030bd257d39879141fa9b0fa9801f3f901dd4d10aa02c64d370c558"
+      "bytes": 1986,
+      "sha256": "e7d2d36299f1be3bfd404f2252f21dc74887af3f5d5c692e29e37f1033a14870"
     },
     {
       "path": "frontend/src/lunar/engineering.test.ts",
-      "bytes": 7326,
-      "sha256": "41f8ee3a48d68a34040d501990a4d7e9d4a033a9a6bfaa1f9db699ff48fd0f11"
+      "bytes": 10750,
+      "sha256": "e60c9670281625abf81e2e8cf188507691aa6dbd2bb55a8e7fa1d1b9264a320e"
     },
     {
       "path": "frontend/src/lunar/engineering.ts",
-      "bytes": 16398,
-      "sha256": "87be7c26605e1d4e96e8f28eed1768847e78018e474ca2e06d025d450221f1c0"
+      "bytes": 17227,
+      "sha256": "ccce06be6ac50d3410eeb18c258b830ea074b4e5bd2445c82fe183f01e645782"
+    },
+    {
+      "path": "frontend/src/lunar/ephemerisCoverage.test.ts",
+      "bytes": 2865,
+      "sha256": "814e22f8f227fe1913325029d46cf61f97996a2c2df69fedeeec1736fc9c7357"
+    },
+    {
+      "path": "frontend/src/lunar/ephemerisCoverage.ts",
+      "bytes": 1979,
+      "sha256": "35df7dcc3ba7298a53f938b43656509d9fdf2d58084369d735bba764919ebea2"
+    },
+    {
+      "path": "frontend/src/lunar/episodeBudgetEvidence.css",
+      "bytes": 319,
+      "sha256": "73005e8067afc8f5b66905540900610365920471b24fe73de80765255e697422"
+    },
+    {
+      "path": "frontend/src/lunar/episodeBudgetEvidence.ui.test.tsx",
+      "bytes": 5077,
+      "sha256": "3c8c67719b3f4a90321ed7cfcf45bd6eca9b612ee3b0805fa8a50ac3b8a82479"
+    },
+    {
+      "path": "frontend/src/lunar/episodeBudgetReceipt.test.ts",
+      "bytes": 3858,
+      "sha256": "ffc224fe15ec0605d2e00f6fc6ffdae25450b0c18f8042bffb710ed06639de6c"
+    },
+    {
+      "path": "frontend/src/lunar/episodeBudgetReceipt.ts",
+      "bytes": 1311,
+      "sha256": "6cc1311e7a23c9e2301a4faf8d736d7cb3c0610fe2f6553b02984e35b67607da"
+    },
+    {
+      "path": "frontend/src/lunar/episodeBudgetReceipt.ui.test.tsx",
+      "bytes": 3223,
+      "sha256": "263cf5391676dd747522829e35f340cf8404f6da0e581bfae0024deda31eaab9"
     },
     {
       "path": "frontend/src/lunar/focusTerrain.test.ts",
@@ -1343,9 +1973,39 @@
       "sha256": "d5345c09df00296a6d44c42e0048e07a8c72c40c880e1ea7ac31bf2f32f32234"
     },
     {
+      "path": "frontend/src/lunar/generationChartData.test.ts",
+      "bytes": 3812,
+      "sha256": "d6611855d496abd58f2f29c9890f4d02dd28ff62aea1a751b855db3e27df9c77"
+    },
+    {
+      "path": "frontend/src/lunar/generationChartData.ts",
+      "bytes": 2601,
+      "sha256": "080d4708cdcb6dc2baaa3422a061552646dcc0f72590d244987e6a6a1bab72b9"
+    },
+    {
       "path": "frontend/src/lunar/global.test.ts",
       "bytes": 546,
       "sha256": "c11cfbd2584d897cb083f19347b159ae8836435a5390aa39d9b21d7bb876545c"
+    },
+    {
+      "path": "frontend/src/lunar/heightComparison.audit.test.ts",
+      "bytes": 5239,
+      "sha256": "76961ddafc4382de0a21d2d7e3d17bc40713eea36a862803f5c5fa45b9a11c8c"
+    },
+    {
+      "path": "frontend/src/lunar/heightInspector.css",
+      "bytes": 362,
+      "sha256": "5750957cdc489e7e05a0ed4f6422ef0e611f1f3a2f0b4629a36f545aabd4db83"
+    },
+    {
+      "path": "frontend/src/lunar/heightInspector.test.ts",
+      "bytes": 2226,
+      "sha256": "fdf95f4e8ebeab9ca28c7e7d8dc80dd11764e59830d1c741438db663888fbca5"
+    },
+    {
+      "path": "frontend/src/lunar/heightInspector.ts",
+      "bytes": 3796,
+      "sha256": "2086ea60091974bb1578bb377a31cd80fe7470c48bd0f4c04e0133aeacf14b1d"
     },
     {
       "path": "frontend/src/lunar/historical.ui.test.tsx",
@@ -1364,8 +2024,23 @@
     },
     {
       "path": "frontend/src/lunar/holdout.audit.test.ts",
-      "bytes": 3356,
-      "sha256": "e7bbab917cd2edb257793c47ed3053904aea36d59c35243bd739446566c9ea5a"
+      "bytes": 4434,
+      "sha256": "3c8b8b82e7fe76e57adca058afcd84afa3d4075a49e93efbb0d9f544429ff89b"
+    },
+    {
+      "path": "frontend/src/lunar/holdoutHorizons.audit.test.ts",
+      "bytes": 1725,
+      "sha256": "86b65d7f1fb8d5fe64b1e9286b1e84f880e24e93e8759225f302b246d4136de5"
+    },
+    {
+      "path": "frontend/src/lunar/illuminationMetrics.test.ts",
+      "bytes": 3586,
+      "sha256": "65809d7988fa05539c08838a485be9b4b17f37c630cc5f41b191de780cc3179c"
+    },
+    {
+      "path": "frontend/src/lunar/illuminationMetrics.ts",
+      "bytes": 1999,
+      "sha256": "f787a0a0d2d827cdfa836bbf043a24efc3c9c9b0eb71c6f1eedc19e4f18eecf3"
     },
     {
       "path": "frontend/src/lunar/keyboard.test.ts",
@@ -1374,8 +2049,8 @@
     },
     {
       "path": "frontend/src/lunar/keyboard.ts",
-      "bytes": 1128,
-      "sha256": "6016ce6b1e7a28129804c43f8150ab26fd589f5ca723bd04a30d7dda32d90d16"
+      "bytes": 1250,
+      "sha256": "31d1e1318ad8ebb150f2858f07aaf73f0d55760931cb8bb090e45ffd1db61ace"
     },
     {
       "path": "frontend/src/lunar/loading.test.ts",
@@ -1384,8 +2059,13 @@
     },
     {
       "path": "frontend/src/lunar/lunar.css",
-      "bytes": 4879,
-      "sha256": "afd3acb97095d6cf7d5a504eab586d0d0de1715eedb5d935d37fdab291072fb5"
+      "bytes": 6938,
+      "sha256": "305333117c097439b5eaad6c2245d5d7f6ddd5e77ef00fbe49bf8b6cfa6a0437"
+    },
+    {
+      "path": "frontend/src/lunar/matchedHorizon.audit.test.ts",
+      "bytes": 3285,
+      "sha256": "7b7e7ffaea1a852dc69d6c2d88a157af6beb4a1656a003b12e00cf08790a3292"
     },
     {
       "path": "frontend/src/lunar/meshFocus.test.ts",
@@ -1399,13 +2079,38 @@
     },
     {
       "path": "frontend/src/lunar/missionNotes.ts",
-      "bytes": 3087,
-      "sha256": "ddef8db9a1799d8a307715ea1b27650fa16415fb515323049dccbea429b71981"
+      "bytes": 1186,
+      "sha256": "1aafb9eba32e99a4742e67844e994d0f1203bf59eb012be2e1dfe92c30386a13"
+    },
+    {
+      "path": "frontend/src/lunar/modelAssumptions.test.ts",
+      "bytes": 2398,
+      "sha256": "59ceba33dff72da2a537657b083d62ef8480c399ede659b0102aac106b0b69f0"
+    },
+    {
+      "path": "frontend/src/lunar/modelAssumptions.ts",
+      "bytes": 1577,
+      "sha256": "b72adebdf9b108169825a97456157a01e2c43c873a4164c9fcb0dc65c513d888"
     },
     {
       "path": "frontend/src/lunar/navigation.ui.test.tsx",
-      "bytes": 3255,
-      "sha256": "96789e217ea3e303f80110b5939b740ea1e2e366da749b28ba4ad08dfcdb1eb4"
+      "bytes": 3243,
+      "sha256": "67061cf4d8b7636e279a1f384eb2a71d13eafcbe2628c28af3dcc63d7be471b1"
+    },
+    {
+      "path": "frontend/src/lunar/nearField.audit.test.ts",
+      "bytes": 3892,
+      "sha256": "cb894f05b3bff6fb7f1b3947b325d8d1db766c4b7803fb8957ca8e81916ab30e"
+    },
+    {
+      "path": "frontend/src/lunar/nearFieldAudit.test.ts",
+      "bytes": 2123,
+      "sha256": "37c9b3c091f4bcf7c4b987d7c880c3d6b2c5e9c6a86102126103794a30d092e6"
+    },
+    {
+      "path": "frontend/src/lunar/nearFieldAudit.ts",
+      "bytes": 2906,
+      "sha256": "02b46a008544294e0dc7f456cec0f33f033c7503defa973c86dbd1c3548d2cb7"
     },
     {
       "path": "frontend/src/lunar/network.test.ts",
@@ -1414,28 +2119,43 @@
     },
     {
       "path": "frontend/src/lunar/network.ts",
-      "bytes": 3714,
-      "sha256": "9a6f98d991d6a37d9fd2eb4cbad8cfc6f491292eb7fb24d90869aae7ec9ad55f"
+      "bytes": 4862,
+      "sha256": "df02491a709a9bc6180d05f5423a96b2700bdc3ac75cda67ef58612a9732d9e1"
+    },
+    {
+      "path": "frontend/src/lunar/observerHorizon.css",
+      "bytes": 914,
+      "sha256": "e87feffa16dc7e5f8ed917789c997531d76a456f4782a7594e8bb02fad66940c"
     },
     {
       "path": "frontend/src/lunar/planner.integration.test.ts",
-      "bytes": 15785,
-      "sha256": "1761749d54471075306079257d32845ea5648d0f9fd8e061423082a660021655"
+      "bytes": 22943,
+      "sha256": "434b7342ba8f99fbbc1c4c8939330e4a9431b805f5595dba460e4d2230fef9ee"
     },
     {
       "path": "frontend/src/lunar/planner.worker.ts",
-      "bytes": 13766,
-      "sha256": "96b6fb0a56470e48d047508363a63f48d1ca965333fc4d67d15bb615e5e06ff9"
+      "bytes": 15287,
+      "sha256": "4470f05fd0854dfa9e4085a368a9a74c46521aa56add845b9b7004d5f54f4470"
+    },
+    {
+      "path": "frontend/src/lunar/polarIllumination.audit.test.ts",
+      "bytes": 5593,
+      "sha256": "3ecfee443a2e77e8225e3d72f36cb2c3b0f851f67facd3868eeb4a4c48655af1"
+    },
+    {
+      "path": "frontend/src/lunar/portable.ui.test.tsx",
+      "bytes": 4225,
+      "sha256": "ca94e1990e3f2f3b829f4971473f8ba17de68add858967f551b02fbb7651c2aa"
     },
     {
       "path": "frontend/src/lunar/project.test.ts",
-      "bytes": 964,
-      "sha256": "10cc890e68d08a8c6dba7347223a85ceb7fa64af5571ee89e613f605c6d099b2"
+      "bytes": 1910,
+      "sha256": "e52b52fdeaa8f143650743f48ca73696f19aa3f1b0169a4b0284443b3043828b"
     },
     {
       "path": "frontend/src/lunar/project.ts",
-      "bytes": 1743,
-      "sha256": "99ddfbbc8eb8b84e37771c31ca48cd8b4d82d71b4c0a1ba909c9ce63695bbcd1"
+      "bytes": 3279,
+      "sha256": "b383d0a5ff56bc3dba94d8924a9e6c6599b751384d769f17369fddf07a4d472b"
     },
     {
       "path": "frontend/src/lunar/qol.ui.test.tsx",
@@ -1453,9 +2173,59 @@
       "sha256": "9a2fe73b60fbb1791fedf076175163aba68a34cd102bebbcc46dd1948bee30b0"
     },
     {
+      "path": "frontend/src/lunar/readinessModel.ts",
+      "bytes": 710,
+      "sha256": "5bf9302fde39682746facc33f3d46d1fb08fe50287cad01dc41765b47d039b04"
+    },
+    {
+      "path": "frontend/src/lunar/recharge.integration.test.ts",
+      "bytes": 2627,
+      "sha256": "3b1c60b33f62204b344bf6183374318748e1002058cefa931c6b8204ac2e5030"
+    },
+    {
+      "path": "frontend/src/lunar/rechargeEpisodeBudget.test.ts",
+      "bytes": 6209,
+      "sha256": "6ef0dd14625184c2c1f3854e7b89dd1d5c77e5dc2c053058302130d91c403539"
+    },
+    {
+      "path": "frontend/src/lunar/rechargeEpisodeBudget.ts",
+      "bytes": 4234,
+      "sha256": "bdc24e2b9078d6dce545c7c1177c81288579ae62e0d49d57c45428ef34ff5916"
+    },
+    {
+      "path": "frontend/src/lunar/rechargeEpisodes.test.ts",
+      "bytes": 3543,
+      "sha256": "09212a552f63dfd8a22e65acbbfed7a16a04ea4c3bf3c1a166b79898d43357ed"
+    },
+    {
+      "path": "frontend/src/lunar/rechargeEpisodes.ts",
+      "bytes": 2984,
+      "sha256": "90f43a1eb46b8524c8cb70b3659d636c28bab7df6bbca13297f0adea76201362"
+    },
+    {
+      "path": "frontend/src/lunar/rechargeEvidence.css",
+      "bytes": 306,
+      "sha256": "e82012b20a4c763852f8a946b5433d3e12dd3c3e4181154140e2355d274c290d"
+    },
+    {
+      "path": "frontend/src/lunar/rechargeEvidence.ui.test.tsx",
+      "bytes": 5376,
+      "sha256": "b3506525fa36a0cf3caef9c45f9b4efd7a7ae6bcade3b664a00d4752c145ea78"
+    },
+    {
+      "path": "frontend/src/lunar/rechargePower.ui.test.tsx",
+      "bytes": 6326,
+      "sha256": "9e0433c89ea1a07716de97033aedd90b0ea97ba255db32cdaaf8bacf59bdae1e"
+    },
+    {
+      "path": "frontend/src/lunar/rechargeReport.ts",
+      "bytes": 2019,
+      "sha256": "0aaba02709c6c8b0e9c6bc4a329f5d20fdd954a1826459d71422a46090b4cd73"
+    },
+    {
       "path": "frontend/src/lunar/rewriteReference.test.ts",
-      "bytes": 4475,
-      "sha256": "d938072e3e47636bb7e0b7ec10ea42f7c032f3f022960907c5eab7b125377340"
+      "bytes": 6124,
+      "sha256": "529b994d8c76fa924a0b6bd7522e8d4c94a2d6a719dc8ae7e45a4d4a25aa54b3"
     },
     {
       "path": "frontend/src/lunar/science.test.ts",
@@ -1473,9 +2243,84 @@
       "sha256": "386588ee2821b71590fb026d04e6b639e73e6263ad6154ca0f5a0142a972b328"
     },
     {
+      "path": "frontend/src/lunar/skylineEvidence.test.ts",
+      "bytes": 3085,
+      "sha256": "c7bfa024b164fda98e35656ba88dfe4b7fdd31ff0182ab5a9fdb7eed50b64020"
+    },
+    {
+      "path": "frontend/src/lunar/skylineEvidence.ts",
+      "bytes": 4675,
+      "sha256": "25d5862a012c914497c40866065577af46b586dc5ed10b5fdfa55c808d1aa498"
+    },
+    {
+      "path": "frontend/src/lunar/skylineInspector.css",
+      "bytes": 371,
+      "sha256": "0242fafef9b2ba61b2ae716a52a2d05af1e34abf497485f04bec90c3c7efe11f"
+    },
+    {
+      "path": "frontend/src/lunar/skylineView.test.ts",
+      "bytes": 1607,
+      "sha256": "7bda34d0420d8927b82d2979e153073e80dd56352fe9ed05f23584b1bd02c4ae"
+    },
+    {
+      "path": "frontend/src/lunar/skylineView.ts",
+      "bytes": 1727,
+      "sha256": "93b3b9bc2d554489c3105237361c953ed24a24a79fb6038f159edc9b5e3428d4"
+    },
+    {
       "path": "frontend/src/lunar/staging.test.ts",
       "bytes": 2507,
       "sha256": "c060dfcb9c72c3b6cb94d8ec65b08331573cf224775312bde32249fb940757b0"
+    },
+    {
+      "path": "frontend/src/lunar/studyEvidence.test.ts",
+      "bytes": 5418,
+      "sha256": "09cac0aa0a48b5e6e3ac17113e7598eb3bbfacf91ab5b2c1a5ec18f0afe634ba"
+    },
+    {
+      "path": "frontend/src/lunar/studyEvidence.ts",
+      "bytes": 5395,
+      "sha256": "56d006293054bace2f1c4df74a7ed2d8d57205c6a2f0d8866f57d45fce5d2dd6"
+    },
+    {
+      "path": "frontend/src/lunar/studySamples.ts",
+      "bytes": 561,
+      "sha256": "1db3bc3385bf5e512ad7ca39847f5b61dcf7aa812da626d52673380f3e8abcf9"
+    },
+    {
+      "path": "frontend/src/lunar/studyTime.test.ts",
+      "bytes": 1166,
+      "sha256": "49539086be3d7538a2841f742fa87d2083bd446bb74d8e836cb65d73520f4146"
+    },
+    {
+      "path": "frontend/src/lunar/studyTime.ts",
+      "bytes": 1086,
+      "sha256": "244d76884eb468d55d7a7ab41105c17f40080291855d9bd11824484c8cacb1d4"
+    },
+    {
+      "path": "frontend/src/lunar/taskWindowModel.ts",
+      "bytes": 629,
+      "sha256": "95d99f6586209da10e193134b847db591f51ff336aa1f04af1b52a86e3e82c75"
+    },
+    {
+      "path": "frontend/src/lunar/terrainEvidence.css",
+      "bytes": 688,
+      "sha256": "0af2a3f4319e67d9f90f8dc7815df783cbd8fe659db0edf9a7096489e7a72008"
+    },
+    {
+      "path": "frontend/src/lunar/terrainEvidence.ui.test.tsx",
+      "bytes": 3734,
+      "sha256": "d4b4b5857e88ab41560ac697d731dc2078adecbae0d4ac9dc9f71af740631c71"
+    },
+    {
+      "path": "frontend/src/lunar/terrainIdentity.test.ts",
+      "bytes": 5439,
+      "sha256": "6412933d5e4e611bbfeeda9a57d641dea5e403ec51f6f5f6f1c7d556d9a14a72"
+    },
+    {
+      "path": "frontend/src/lunar/terrainIdentity.ts",
+      "bytes": 4378,
+      "sha256": "ebaaea8e903607b2e389cb90d2afac661c16be0de9cd38e469a03006733857df"
     },
     {
       "path": "frontend/src/lunar/timeline.ui.test.tsx",
@@ -1483,14 +2328,49 @@
       "sha256": "c8827b973d82ee269c953c94f59a6ae961e952ecb72418c34d70fa7486f03ec4"
     },
     {
+      "path": "frontend/src/lunar/tracks.css",
+      "bytes": 2635,
+      "sha256": "e48578ed889badb71efc6b81f141232ab06e76f296fb3ecaf5fa70c499c9bdae"
+    },
+    {
+      "path": "frontend/src/lunar/transition.audit.test.ts",
+      "bytes": 4909,
+      "sha256": "07233a0cf2aa08d94f6024cb2bec17d1ff85429e5adcc61b5e6caf05d2f8d01f"
+    },
+    {
+      "path": "frontend/src/lunar/transitionScan.test.ts",
+      "bytes": 2431,
+      "sha256": "5a17b2d0e554a582c89e8959159105c29ac933a9583f75804680c8d96b86ea1b"
+    },
+    {
+      "path": "frontend/src/lunar/transitionScan.ts",
+      "bytes": 2161,
+      "sha256": "99673113b567ad9aeed6244968ad116e1b93032cca65976afc214ebb44bda86b"
+    },
+    {
       "path": "frontend/src/lunar/v1.css",
-      "bytes": 22822,
-      "sha256": "5a9d1d60b1b828705f901204f1ab58d35c491b0c9c2a9e7564e6c204a2de6baf"
+      "bytes": 35923,
+      "sha256": "8f487a3f289c804df71a35f0108f8daf944a982456b3c085d0d75ed6cb3fc990"
+    },
+    {
+      "path": "frontend/src/lunar/viewingClock.test.ts",
+      "bytes": 1336,
+      "sha256": "244b32ff0e62ae41dccc892304a949d13cfbeaa9cfacef5d8f0ee2d4036b8d90"
+    },
+    {
+      "path": "frontend/src/lunar/viewingClock.ts",
+      "bytes": 795,
+      "sha256": "2049d72dc815185bc29ba886314f810a7114792671e4fe0645e1a07781e26502"
     },
     {
       "path": "frontend/src/main.tsx",
-      "bytes": 347,
-      "sha256": "5c36daccb91ba48ccb83ad6458f9f7cdda7ebad017344e80a3a5edb91f2000b7"
+      "bytes": 672,
+      "sha256": "f3b3809216f62682ba4650777345a607a5cd8a345ab4193e0777beec52a14028"
+    },
+    {
+      "path": "frontend/src/scene/FlatAtlas.tsx",
+      "bytes": 2892,
+      "sha256": "acbf269fc5d405f427a1ff08025ced837207113f3c5a80b0cf3c8daddc66a7cb"
     },
     {
       "path": "frontend/src/scene/Globe.tsx",
@@ -1499,18 +2379,18 @@
     },
     {
       "path": "frontend/src/scene/LunarCamera.test.ts",
-      "bytes": 1214,
-      "sha256": "3d8ee7929e441ef203603cbcbd48b889de29d085ce451e4e40ea646f40ae6924"
+      "bytes": 3268,
+      "sha256": "e6268350e76e3a214b9c7cb9e223e28145e5cf64848188531a1095dbbedcb6d9"
     },
     {
       "path": "frontend/src/scene/LunarCamera.tsx",
-      "bytes": 4253,
-      "sha256": "897769745c186ba6c1a251e145ed0fa0f15a2a5e8551ac4d177ecadba8b9cd97"
+      "bytes": 9538,
+      "sha256": "0da9b54f1ec877c21e7f6535e3e61fa37eb84208a7fc06ff08f5ed5679ae5432"
     },
     {
       "path": "frontend/src/scene/LunarGlobe.tsx",
-      "bytes": 5854,
-      "sha256": "7c94cfaa86e775deb6a13e31739a50fe85781ab189095d44b5d0a6ed05d2e194"
+      "bytes": 6468,
+      "sha256": "0b12065ed97789ec69075d9e05db891faf1193fe4754ccdd806093c67e30b49b"
     },
     {
       "path": "frontend/src/scene/LunarSurface.tsx",
@@ -1519,13 +2399,13 @@
     },
     {
       "path": "frontend/src/scene/Missions.tsx",
-      "bytes": 722,
-      "sha256": "a1cd811132bd78fe1a3b02d265e9be928fb09c40c6f64b657b468627775beaef"
+      "bytes": 598,
+      "sha256": "92b8bb887871459fcf09806d892e5b0b35d42a1397205746f99e7a701b4d4a2d"
     },
     {
       "path": "frontend/src/scene/MoonCanvas.tsx",
-      "bytes": 1412,
-      "sha256": "582f97df8e7ec0f5e116d1bfb048adf6497d5eb83431e8ea4e6706f19788308a"
+      "bytes": 1518,
+      "sha256": "178621aa2cbc2a7a9dd31c150eddd0dc55c2d90164061985d82dedcd4daa1939"
     },
     {
       "path": "frontend/src/scene/MoonTerrain.tsx",
@@ -1538,24 +2418,39 @@
       "sha256": "c1849573b63d0e7e907840550213b84dfb6272a159c72b84901d33b865f68b9a"
     },
     {
+      "path": "frontend/src/scene/ObserverMarkers.tsx",
+      "bytes": 3258,
+      "sha256": "d1d19607081ac51d07c69d5d0f39b78095f43bd9fe36ed1a1971e18088420ec2"
+    },
+    {
       "path": "frontend/src/scene/SkyBodies.tsx",
-      "bytes": 2564,
-      "sha256": "d4adf0e82633a0a27fbb74473cde8bc52622e995eac9ba6b1969189e40463aeb"
+      "bytes": 2934,
+      "sha256": "1ec57ac11f0a275ff2cc41f5e37093c3ac4912a750227e4307bd741f8acec216"
+    },
+    {
+      "path": "frontend/src/scene/flatAtlas.css",
+      "bytes": 1079,
+      "sha256": "eb6087f4505527071d6d1c75c5a3bd3a14f787477ca873486f735ef709b698f3"
+    },
+    {
+      "path": "frontend/src/scene/flatCoordinates.ts",
+      "bytes": 818,
+      "sha256": "b30dc8ba0179941ce2e35b6fbb16bca35c563b6a8706095f946a721ab1cab750"
     },
     {
       "path": "frontend/src/scene/markers.test.ts",
-      "bytes": 626,
-      "sha256": "006d28b4af7450ccee1cd2fd6a37731da204e450a14bf6ccc452856997cc5c3a"
+      "bytes": 1569,
+      "sha256": "2c7cb7a433a2510d38e0683a912e729d10f9261129be859560a1fd9f36730d36"
     },
     {
       "path": "frontend/src/scene/markers.ts",
-      "bytes": 556,
-      "sha256": "847ce6a14d4576418a233e08519ca5d5905fa9d84f6ec1a87feff9053d331b7b"
+      "bytes": 730,
+      "sha256": "03c68157fac744bf189f0e3ab9d42594c917158bea9ff5b420ab00df7ff59f17"
     },
     {
       "path": "frontend/src/scene/pickRay.test.ts",
-      "bytes": 2220,
-      "sha256": "a7ab4cd7e2476d3544b8e3b9953bfb0a22c48c2fc1aa571bf39554c5ca23edd1"
+      "bytes": 2754,
+      "sha256": "3155d56ef61bfd3fafa0c6ac01c1e7cfbb28a6a4370601cc3176d471d1959c81"
     },
     {
       "path": "frontend/src/scene/pickRay.ts",
@@ -1564,43 +2459,93 @@
     },
     {
       "path": "frontend/src/scene/shading.ts",
-      "bytes": 2260,
-      "sha256": "ab4bc997975027a841bde99aa034518a70ba1169a18d76d46d817731f24ce203"
+      "bytes": 2304,
+      "sha256": "8ae431cd8307a8d52a05e576b9d106957b3254ce3ef6718c43d239cc93be57c7"
+    },
+    {
+      "path": "frontend/src/scene/skyProjection.test.ts",
+      "bytes": 2638,
+      "sha256": "570467dd88a8d775118b332b9e7008ace436b1f6948fae068d396bea2a2bc8f3"
+    },
+    {
+      "path": "frontend/src/scene/skyProjection.ts",
+      "bytes": 1860,
+      "sha256": "151bf00e0bfb7e81f46fda47c66b1d692e0c08d3fe49f4cf0b9bf223a304db40"
     },
     {
       "path": "frontend/src/store.test.ts",
-      "bytes": 1196,
-      "sha256": "abe2bbfb6acbe43572af97e85e4230ad591a6dfc6894e2b12b0cc9e3812d2094"
+      "bytes": 1279,
+      "sha256": "d3c0591d540a8a79cb10ec92e107e141322048c3efd85a55bf1730245929ecfd"
     },
     {
       "path": "frontend/src/store.ts",
       "bytes": 10543,
-      "sha256": "1f792d432cf12a11e0af66869b4099f0edf13398ad2d67855f2bfaa0b198f612"
+      "sha256": "114b21620cdce2465bec5d606f70a0cda64faf2ac5e9aac7143e6bd35e615204"
+    },
+    {
+      "path": "frontend/src/ui/NearbyTerrain.tsx",
+      "bytes": 2778,
+      "sha256": "6270cf0d1cc31ded838c841a4e7db1f351525262d976901138d5c94cbf01cade"
+    },
+    {
+      "path": "frontend/src/ui/ObservationMetrics.test.tsx",
+      "bytes": 5451,
+      "sha256": "e5556026519f5be49889c29089873a03d46042d8bbe243fbfa10243c5fd407b8"
+    },
+    {
+      "path": "frontend/src/ui/ObservationMetrics.tsx",
+      "bytes": 3380,
+      "sha256": "ef51d76042746d014ca59822b28feb6d9ca851aea1e30165342aa585b52ecc6e"
+    },
+    {
+      "path": "frontend/src/ui/RegionalEarth.test.ts",
+      "bytes": 1382,
+      "sha256": "fb0abb4accd3089f502a5d4c8a7e27062f70205f6cadf2fa4e2adde3628f62d4"
+    },
+    {
+      "path": "frontend/src/ui/RegionalEarth.tsx",
+      "bytes": 2675,
+      "sha256": "53e430f8a42a81e79a3c9dc71a8e7fc60290777196d74a75d71a6c62dceea29c"
+    },
+    {
+      "path": "frontend/src/ui/observationFormat.ts",
+      "bytes": 710,
+      "sha256": "83b18d112d19a9e78b5f29252c41c56de877d837fe7e596738e7459067fefc0f"
+    },
+    {
+      "path": "frontend/src/ui/observationMetrics.css",
+      "bytes": 638,
+      "sha256": "1ec27d4b44688262590e681dae09b06d7cf1666db2c5ce3a4bfbc40a2ee85ce3"
     },
     {
       "path": "frontend/src/ui/useSiteAnalysis.ts",
-      "bytes": 3988,
-      "sha256": "e05c675d7015b3b40d454de78c4729028f0768a8a0c9f73e0c0eff0a19f6b731"
+      "bytes": 4157,
+      "sha256": "3d95d1fc2eb55294bf4fbf7c724a45101bc16c0524dc6e76f74641a3dca2af88"
     },
     {
       "path": "frontend/tsconfig.app.json",
-      "bytes": 745,
-      "sha256": "a8e95a097f9902008cf4d38a89b749f2699b91011d350851f0d8119ca1ca5e65"
+      "bytes": 476,
+      "sha256": "aebef986e037a9d18c86a77af5cf0f73a21483b5eafef57a5dcc5e527ba45ad5"
     },
     {
       "path": "frontend/tsconfig.json",
-      "bytes": 119,
-      "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+      "bytes": 139,
+      "sha256": "3dd280df663fb5fbe9e85e5981289d27a7120b97a852827dd16e0ac296836d1b"
     },
     {
       "path": "frontend/tsconfig.node.json",
-      "bytes": 558,
-      "sha256": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8"
+      "bytes": 278,
+      "sha256": "c18ecdb867a4ee84f3c015ab4f83ecf4d86cbf1c2315f4f8d608c29669cd08b8"
+    },
+    {
+      "path": "frontend/tsconfig.shared.json",
+      "bytes": 384,
+      "sha256": "31e14d95e0e4cd1d8e7e87638a78e77b69eca2ddd3c1b30e34db224baa51c303"
     },
     {
       "path": "frontend/vite.config.ts",
-      "bytes": 443,
-      "sha256": "21c2956ecb7a37d991ec205b47c9129177c5b9ecc07939374b0528a236f7a173"
+      "bytes": 702,
+      "sha256": "d6b71490f88454f0b7a327abab44c2e46ed035dfd01bfe65b93115788967df38"
     },
     {
       "path": "qa/FEATURE_PARITY_v03_ARCHIVE.md",
@@ -1726,6 +2671,16 @@
       "path": "qa/real_spice_crop_study.json",
       "bytes": 54598,
       "sha256": "10fa3080f779c14e72635fa74adde8c49fbd7ebfc1dd8e75c984033d233f5c0a"
+    },
+    {
+      "path": "qa/reference/historical_moon_dem_4k.png",
+      "bytes": 8011778,
+      "sha256": "958d352d08a4ede3dc6726043e203b1ee345cecc18f386ad2c86d5c2b2f1fc14"
+    },
+    {
+      "path": "qa/reference/skyline.json",
+      "bytes": 292234,
+      "sha256": "e4ae8b2d95669559318b449558fecbfec1f690c52061da20f97ab37fb9176134"
     },
     {
       "path": "qa/render_shaders.py",
@@ -2034,8 +2989,8 @@
     },
     {
       "path": "qa/v15/reference_earth.lbl",
-      "bytes": 4111,
-      "sha256": "45a61697d779fdb9170bca2553f9e0188aeda1159811d3531c348df8f57f68bd"
+      "bytes": 4020,
+      "sha256": "f946b60a6ff5df930621fb38d5663f965a4b831c6899f250204f8d78d46b7ab7"
     },
     {
       "path": "qa/v15/reference_registration.json",
@@ -2289,13 +3244,73 @@
     },
     {
       "path": "run_atlas.py",
-      "bytes": 9738,
-      "sha256": "897aff0ad633d928065af9c0abafe9c84e5a458391433e42300e07691d830024"
+      "bytes": 10392,
+      "sha256": "20fd1bbef69a87ef7f5220b5a03051a22931be6e13fa43dfc93f6a59da21443c"
+    },
+    {
+      "path": "tools/audit_ephemeris_records.py",
+      "bytes": 4096,
+      "sha256": "19d20c0732e28e2749bda27ed8a9c29bd10bf7c6204b01f3a4dbbcb45cbd62fb"
+    },
+    {
+      "path": "tools/audit_frame_alias.py",
+      "bytes": 5310,
+      "sha256": "4fb1661e856daf6c572a4f77c4cb1caa2ee1d334b4500cb22256e142ce93eeca"
+    },
+    {
+      "path": "tools/audit_native_registration.py",
+      "bytes": 3695,
+      "sha256": "892e22eb5be5770d20d620b0e2ece2260a668e8f2ffc383d5993604076fc1483"
     },
     {
       "path": "tools/build_release.py",
-      "bytes": 1785,
-      "sha256": "97b69a33bc4fdfe7fa3bbeadd6e24db00c009f31bf9806789f6753eec5474d50"
+      "bytes": 1834,
+      "sha256": "0bc224547c24227b54794a692ef8dd530fcd03730cac7a1b4b7a4bf2976dd0af"
+    },
+    {
+      "path": "tools/check_earth_holdout.py",
+      "bytes": 6215,
+      "sha256": "61a31359ac0267c176b473f7f9b6686d0c937e64f0d24f12f2834e3137834105"
+    },
+    {
+      "path": "tools/check_matched_horizon.py",
+      "bytes": 3423,
+      "sha256": "4f8fe049176b5bce836b5a29def352a05a5a0b34d133bb2ecdac29fbe195b164"
+    },
+    {
+      "path": "tools/check_portable.py",
+      "bytes": 7575,
+      "sha256": "96c661b9e3f32ada83527450ea242b51d0d5d2639c987540afaca553fa2e2767"
+    },
+    {
+      "path": "tools/check_site_assets.py",
+      "bytes": 5270,
+      "sha256": "3633299b0a698f1075f5418800fc1fd1fcb1035dae949239a5a318d264196e8a"
+    },
+    {
+      "path": "tools/compare_model_assumptions.py",
+      "bytes": 10577,
+      "sha256": "4601eec1b18ddeace55fb6e2ad667ce67a3a75fbe2fc8f20dca8c31c287f2382"
+    },
+    {
+      "path": "tools/earth_reference_neighborhood.py",
+      "bytes": 3603,
+      "sha256": "9a5f79c681c31e71b0dc2845bdf94365342d63cb555a58d6d495ebdb016f6db0"
+    },
+    {
+      "path": "tools/outlier_visibility_diagnostic.py",
+      "bytes": 4427,
+      "sha256": "06bc1588947bc347e63f3a9af96e9a5d43c07edf978efcbeeb94bbce82f208ac"
+    },
+    {
+      "path": "tools/package_portable.py",
+      "bytes": 6146,
+      "sha256": "9a8717f3c428ee0cb43299e446ab47dadbce7641e9517a685961154710aebc5f"
+    },
+    {
+      "path": "tools/polar_horizon_diagnostic.py",
+      "bytes": 8576,
+      "sha256": "c1ad164a9856f592aa7b27b72f9c7f88cd84a62e2e3d7ab22cb5a45c55063d54"
     },
     {
       "path": "tools/prepare_global_lola.py",
@@ -2304,8 +3319,8 @@
     },
     {
       "path": "tools/prepare_globe_images.py",
-      "bytes": 2059,
-      "sha256": "0546a104bbd65a902c08cbe27d8f96fe6674da96af677ea62bd90c392488a9b9"
+      "bytes": 3358,
+      "sha256": "5f485ab52dd477a8ab30b71dd87097ef7a9153a4158247e287e5b0fa8d4d0d9c"
     },
     {
       "path": "tools/prepare_pointing_checks.py",
@@ -2319,8 +3334,8 @@
     },
     {
       "path": "tools/prepare_site_patches.py",
-      "bytes": 12828,
-      "sha256": "221f5bbc9be3443a8938856f01dd90b8dc6a8d3bd4b93bbcb66055c976aab2fa"
+      "bytes": 16606,
+      "sha256": "86e5e1eedeb826b376e57018656100a00afeaf60291902a28febc6d5154ea034"
     },
     {
       "path": "tools/requirements-data.txt",
@@ -2328,9 +3343,54 @@
       "sha256": "792a444e6604dcc624ee875ab8341780a1be9c1ae223aa2406d9c0929e1c6c4a"
     },
     {
+      "path": "tools/test_earth_holdout_contract.py",
+      "bytes": 4469,
+      "sha256": "5cd15156c5bbff2b09f741785acad9ca1b82d0807de6efcc478e1eecf5e792fe"
+    },
+    {
+      "path": "tools/test_ephemeris_record_audit.py",
+      "bytes": 771,
+      "sha256": "5e3d60a8071afc2c84526fa83e3d133dfee2dc63cfcc9e8df2bba040f6310625"
+    },
+    {
+      "path": "tools/test_frame_alias_audit.py",
+      "bytes": 4527,
+      "sha256": "a84233fa1335a1efb03809b1532ae8cee61b9d96fcc46bf054a0201aca7357bb"
+    },
+    {
+      "path": "tools/test_matched_horizon.py",
+      "bytes": 1093,
+      "sha256": "50139991ad1a62a4e5d2f12ebe9b1cc7414dece261133339a7814d9e2fc34900"
+    },
+    {
+      "path": "tools/test_model_assumption_comparison.py",
+      "bytes": 8987,
+      "sha256": "7e10e2ace271e82f7cd0059b022844976964067a9769efcc2799a8a47d260891"
+    },
+    {
+      "path": "tools/test_outlier_visibility_diagnostic.py",
+      "bytes": 1569,
+      "sha256": "b5c110d512b2576917c88ccc20ded406723ea8f286ce887e379221cdc7ecf339"
+    },
+    {
+      "path": "tools/test_polar_horizon_diagnostic.py",
+      "bytes": 3457,
+      "sha256": "169ace6d5ff29e5d4f9d5486a01235ffe31b1a1a53e5fde70eafd9e868ca5a39"
+    },
+    {
       "path": "tools/test_primary_products.py",
       "bytes": 2065,
       "sha256": "93f4a24c18ac0969c3f45eba153ac92651a79461292ba9b7d7e7527cc6e89b74"
+    },
+    {
+      "path": "tools/test_site_assets.py",
+      "bytes": 4574,
+      "sha256": "c53fb3735b1ca0d710ab4e562cfa01d38874036128c335e2189e35357395b1a7"
+    },
+    {
+      "path": "tools/verify_portable.py",
+      "bytes": 1886,
+      "sha256": "8e7e92aa42cd8b8e3226d8b757615ddd92cb5488ea3548f77c5e7e1d215632c7"
     }
   ]
 }

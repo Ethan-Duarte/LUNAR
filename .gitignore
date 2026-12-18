@@ -30,3 +30,20 @@ preview-root/
 engine/data/dems/LOLA_GLOBAL_64PPD_UINT.tif
 
 engine/data/direct_sources/
+
+/LUNAR-Portable.zip
+
+# Keep local science downloads and generated artifacts outside the Git release.
+/LUNAR-Science*/
+/data/lola/
+/data/kernels/
+/data/polar/
+/data/frames/
+/data/wac/
+/results/
+/validation-inputs/
+*.IMG.part
+*.IMG.resume.json
+LUNAR-receipts-*
+.env
+.env.local

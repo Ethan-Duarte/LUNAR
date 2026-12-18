@@ -1,3 +1,5 @@
+import { Ray, Vector3 } from 'three'
+import { globePickDistance } from './LunarGlobe'
 import { describe, expect, it } from 'vitest'
 import { heightfieldHit, sphereHit } from './pickRay'
 
@@ -48,4 +50,13 @@ describe('pointer ray against the ground', () => {
     expect(heightfieldHit({ x: 0, y: 0, z: -3000 }, { x: 0, y: 0, z: 1 }, R, () => NaN)).toBeNull()
     expect(heightfieldHit({ x: 0, y: 0, z: -3000 }, unit(1, 0, 0.1), R, () => 0)).toBeNull()
   })
+})
+
+it('picks elevated and depressed global terrain from one kilometre above the local ground', () => {
+  for (const height of [-3500, 2750]) {
+    const dem = {width:4, height:2, h:new Float32Array(8).fill(height)}
+    const ray = new Ray(new Vector3(R + height * .001 + 1, 0, 0), new Vector3(-1,0,0))
+    expect(globePickDistance(ray, dem)).toBeCloseTo(1, 5)
+    if (height < -1000) expect(globePickDistance(ray, null)).toBeGreaterThan(3000)
+  }
 })

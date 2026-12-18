@@ -1,0 +1,37 @@
+LUNAR   /   Field Atlas   ·   2.0 RC1
+16 December 2026
+
+1. Extract the entire ZIP into a new folder. Windows users can choose
+   Extract All. On macOS, open the ZIP in Finder to unpack it.
+2. Open index.html from the extracted LUNAR folder in a recent desktop
+   browser. Keep the viewer and lunar folders beside it. A ZIP viewer,
+   email preview or cloud file preview cannot run the complete app.
+3. Try Connecting Ridge, Inspect horizon and mast height, then Tracks.
+   H hides controls. Escape restores them. All simulation times are UTC.
+   Moving the viewing clock leaves the study period fixed.
+
+Drag the 3D view to orbit and use the wheel to zoom. Globe, South pole
+and Surface move the camera. A dark site may be in shadow. Find daylight
+moves to a sampled time with a clear Sun. Inspect shadows changes display
+brightness only. In Sites, the mission artwork uses the current viewing
+date. Toggle Simulation sunlight to inspect hardware in studio light.
+
+Choose Advanced, Base, Load 30-day power case, then Evaluate design. Open
+Tracks to compare the observer, generation, storage and Earth contact.
+Loading an example replaces the current layout. Save your work first.
+Save project and Save complete base project write separate JSON files.
+Use them to move studies between computers. Browser storage can vary for
+local files. Reopening a base requires evaluating the design again.
+
+No installation, server, Git, account or internet connection is required
+for the viewer. 3D needs WebGL 2. If unavailable, the viewer switches to
+a clickable 2D map. You can also select Use 2D map in the ? menu, or add
+?map=1 after index.html in the address bar if 3D is too slow. A managed
+browser may block local scripts. Use a browser that permits local files.
+External source links need internet. New Python/SPICE studies require
+the separate development setup. Bundled studies work offline.
+
+Height, location, elevation coverage and sampling affect predictions.
+The independent Earth visibility comparison remains outside tolerance.
+Use the results for research and screening. Credits, limitations and
+source registers are located in lunar/evidence/.

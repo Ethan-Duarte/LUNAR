@@ -11,7 +11,7 @@
       "sites": [
         "luna-9"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_270_315_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -2735.0,
       "max_m": -239.0,
@@ -19,9 +19,16 @@
         "file": "luna-9.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_270_315_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -3634.0,
+        "max_m": 202.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "luna-13",
@@ -31,7 +38,7 @@
       "sites": [
         "luna-13"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_270_315_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -2504.5,
       "max_m": -2016.0,
@@ -39,9 +46,16 @@
         "file": "luna-13.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_270_315_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -2858.0,
+        "max_m": -1788.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "surveyor-1",
@@ -51,7 +65,7 @@
       "sites": [
         "surveyor-1"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_315_360_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -2464.5,
       "max_m": -1339.0,
@@ -59,9 +73,16 @@
         "file": "surveyor-1.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_270_315_FLOAT.IMG; SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_315_360_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -3529.0,
+        "max_m": -1222.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "surveyor-3",
@@ -72,7 +93,7 @@
         "surveyor-3",
         "apollo-12"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_315_360_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -1779.0,
       "max_m": -1205.0,
@@ -80,9 +101,16 @@
         "file": "surveyor-3.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_315_360_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -2487.0,
+        "max_m": -617.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "surveyor-5",
@@ -92,7 +120,7 @@
       "sites": [
         "surveyor-5"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_000_045_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -2484.5,
       "max_m": -1491.0,
@@ -100,9 +128,16 @@
         "file": "surveyor-5.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_000_045_FLOAT.IMG; SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_000_045_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -2770.0,
+        "max_m": -598.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "surveyor-6",
@@ -112,7 +147,7 @@
       "sites": [
         "surveyor-6"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_315_360_FLOAT.IMG; SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_315_360_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -1184.0,
       "max_m": -344.0,
@@ -120,9 +155,16 @@
         "file": "surveyor-6.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_000_045_FLOAT.IMG; SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_315_360_FLOAT.IMG; SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_000_045_FLOAT.IMG; SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_315_360_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -1867.0,
+        "max_m": 732.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "surveyor-7",
@@ -132,7 +174,7 @@
       "sites": [
         "surveyor-7"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_60S_30S_315_360_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -2018.0,
       "max_m": 1545.0,
@@ -140,9 +182,16 @@
         "file": "surveyor-7.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_60S_30S_315_360_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -3542.0,
+        "max_m": 1833.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "apollo-11",
@@ -152,7 +201,7 @@
       "sites": [
         "apollo-11"
       ],
-      "source": "NASA/PDS SLDEM2015; source labels and byte windows in qa/v110/site_patch_build.json",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -2485.5,
       "max_m": -1288.0,
@@ -160,12 +209,16 @@
         "file": "apollo-11.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "NASA/PDS SLDEM2015; source labels and byte windows in qa/v110/site_patch_build.json",
-        "nodata_fraction": 0.0
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -2787.0,
+        "max_m": -483.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
       },
       "height_scale_m": 0.5,
       "height_offset_m": -10000,
-      "generator": "tools/prepare_site_patches.py"
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "apollo-14",
@@ -175,7 +228,7 @@
       "sites": [
         "apollo-14"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_315_360_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -1590.5,
       "max_m": -433.5,
@@ -183,9 +236,16 @@
         "file": "apollo-14.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_315_360_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -2224.5,
+        "max_m": -220.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "apollo-15",
@@ -195,7 +255,7 @@
       "sites": [
         "apollo-15"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_000_045_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -2968.5,
       "max_m": 2172.0,
@@ -203,9 +263,16 @@
         "file": "apollo-15.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_000_045_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -3070.5,
+        "max_m": 2917.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "apollo-16",
@@ -215,7 +282,7 @@
       "sites": [
         "apollo-16"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_000_045_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -423.5,
       "max_m": 1117.5,
@@ -223,9 +290,16 @@
         "file": "apollo-16.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_000_045_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -607.0,
+        "max_m": 2777.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "apollo-17",
@@ -235,7 +309,7 @@
       "sites": [
         "apollo-17"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_000_045_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -3140.5,
       "max_m": -193.5,
@@ -243,9 +317,16 @@
         "file": "apollo-17.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_000_045_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -3790.5,
+        "max_m": 684.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "luna-16",
@@ -255,7 +336,7 @@
       "sites": [
         "luna-16"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_045_090_FLOAT.IMG; SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_045_090_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -2979.5,
       "max_m": -2130.0,
@@ -263,9 +344,16 @@
         "file": "luna-16.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_045_090_FLOAT.IMG; SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_045_090_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -3340.5,
+        "max_m": -1888.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "luna-17",
@@ -276,7 +364,7 @@
         "luna-17",
         "lunokhod-1"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_315_360_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -2964.5,
       "max_m": -2236.0,
@@ -284,9 +372,16 @@
         "file": "luna-17.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_315_360_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -3600.5,
+        "max_m": -883.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "luna-20",
@@ -296,7 +391,7 @@
       "sites": [
         "luna-20"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_045_090_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -4036.0,
       "max_m": -101.0,
@@ -304,9 +399,16 @@
         "file": "luna-20.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_045_090_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -4051.0,
+        "max_m": -102.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "luna-21",
@@ -317,7 +419,7 @@
         "luna-21",
         "lunokhod-2"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_000_045_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -3267.5,
       "max_m": 51.0,
@@ -325,9 +427,16 @@
         "file": "luna-21.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_000_045_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -3286.0,
+        "max_m": 155.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "luna-23",
@@ -338,7 +447,7 @@
         "luna-23",
         "luna-24"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_045_090_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -4892.0,
       "max_m": -2638.0,
@@ -346,9 +455,16 @@
         "file": "luna-23.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_045_090_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -4890.0,
+        "max_m": -143.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "change-3",
@@ -358,7 +474,7 @@
       "sites": [
         "change-3"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_315_360_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -3140.0,
       "max_m": -2465.5,
@@ -366,9 +482,16 @@
         "file": "change-3.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_315_360_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -3860.5,
+        "max_m": -2248.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "change-4",
@@ -378,7 +501,7 @@
       "sites": [
         "change-4"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_60S_30S_135_180_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -6587.0,
       "max_m": -4683.0,
@@ -386,9 +509,16 @@
         "file": "change-4.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_60S_30S_135_180_FLOAT.IMG; SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_60S_30S_180_225_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -6711.5,
+        "max_m": -1003.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "change-5",
@@ -398,7 +528,7 @@
       "sites": [
         "change-5"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_270_315_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -2773.0,
       "max_m": -1958.5,
@@ -406,9 +536,16 @@
         "file": "change-5.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_270_315_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -2899.5,
+        "max_m": -1726.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "chandrayaan-3",
@@ -418,7 +555,7 @@
       "sites": [
         "chandrayaan-3"
       ],
-      "source": "LOLA GDR polar 60 m (PDS LOLA node): https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG",
+      "source": "https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG",
       "nodata_fraction": 0.0,
       "min_m": -572.5,
       "max_m": 2191.0,
@@ -426,9 +563,16 @@
         "file": "chandrayaan-3.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "LOLA GDR polar 60 m (PDS LOLA node): https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG",
+        "nodata_fraction": 0.0,
+        "min_m": -2529.0,
+        "max_m": 3284.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "slim",
@@ -438,7 +582,7 @@
       "sites": [
         "slim"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_000_045_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -4752.0,
       "max_m": 2801.5,
@@ -446,9 +590,16 @@
         "file": "slim.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_000_045_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -4915.0,
+        "max_m": 3247.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "im-1-odysseus",
@@ -458,7 +609,7 @@
       "sites": [
         "im-1-odysseus"
       ],
-      "source": "LOLA GDR polar 60 m (PDS LOLA node): https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG; LOLA south pole 80 m, NASA GSFC PGDA product 78 (local copy): https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_80MPP_ADJ.TIF",
+      "source": "https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG; https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_80MPP_ADJ.TIF",
       "nodata_fraction": 0.0,
       "min_m": -519.5,
       "max_m": 3523.0,
@@ -466,9 +617,16 @@
         "file": "im-1-odysseus.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "LOLA GDR polar 60 m (PDS LOLA node): https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG; LOLA south pole 80 m, NASA GSFC PGDA product 78 (local copy): https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_80MPP_ADJ.TIF",
-        "nodata_fraction": 0.0
-      }
+        "source": "https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG; https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_80MPP_ADJ.TIF",
+        "nodata_fraction": 0.0,
+        "min_m": -1904.0,
+        "max_m": 3981.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "change-6",
@@ -478,7 +636,7 @@
       "sites": [
         "change-6"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_60S_30S_180_225_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -5706.5,
       "max_m": -4346.5,
@@ -486,9 +644,16 @@
         "file": "change-6.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_60S_30S_180_225_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -6773.0,
+        "max_m": -2120.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "blue-ghost-m1",
@@ -498,7 +663,7 @@
       "sites": [
         "blue-ghost-m1"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_045_090_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -3888.0,
       "max_m": -3355.5,
@@ -506,9 +671,16 @@
         "file": "blue-ghost-m1.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_045_090_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -4026.5,
+        "max_m": -3189.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "beresheet",
@@ -518,7 +690,7 @@
       "sites": [
         "beresheet"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_000_045_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -3189.0,
       "max_m": -2392.0,
@@ -526,9 +698,16 @@
         "file": "beresheet.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_000_045_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -3187.5,
+        "max_m": -2195.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "vikram-chandrayaan-2",
@@ -538,7 +717,7 @@
       "sites": [
         "vikram-chandrayaan-2"
       ],
-      "source": "LOLA GDR polar 60 m (PDS LOLA node): https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG",
+      "source": "https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG",
       "nodata_fraction": 0.0,
       "min_m": -537.5,
       "max_m": 2339.0,
@@ -546,9 +725,16 @@
         "file": "vikram-chandrayaan-2.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "LOLA GDR polar 60 m (PDS LOLA node): https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG",
+        "nodata_fraction": 0.0,
+        "min_m": -1310.5,
+        "max_m": 6055.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "hakuto-r-m1",
@@ -558,7 +744,7 @@
       "sites": [
         "hakuto-r-m1"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_000_045_FLOAT.IMG; SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_045_090_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -3757.5,
       "max_m": -37.0,
@@ -566,9 +752,16 @@
         "file": "hakuto-r-m1.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_000_045_FLOAT.IMG; SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_045_090_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -3754.0,
+        "max_m": 240.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "luna-25",
@@ -578,7 +771,7 @@
       "sites": [
         "luna-25"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_60S_30S_045_090_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -3296.5,
       "max_m": 1240.0,
@@ -586,9 +779,16 @@
         "file": "luna-25.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_60S_30S_045_090_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -4199.0,
+        "max_m": 1256.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "hakuto-r-m2",
@@ -598,7 +798,7 @@
       "sites": [
         "hakuto-r-m2"
       ],
-      "source": "LOLA GDR polar 60 m (PDS LOLA node): https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60N_60M.IMG; SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_315_360_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree); https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60N_60M.IMG",
       "nodata_fraction": 0.0,
       "min_m": -2832.0,
       "max_m": -1607.0,
@@ -606,9 +806,16 @@
         "file": "hakuto-r-m2.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "LOLA GDR polar 60 m (PDS LOLA node): https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60N_60M.IMG; SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_315_360_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree); https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60N_60M.IMG",
+        "nodata_fraction": 0.0,
+        "min_m": -3070.0,
+        "max_m": -640.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "im-3",
@@ -618,7 +825,7 @@
       "sites": [
         "im-3"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_270_315_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -2122.5,
       "max_m": -1572.5,
@@ -626,9 +833,16 @@
         "file": "im-3.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_00N_30N_270_315_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -2548.0,
+        "max_m": -1261.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "blue-ghost-m2",
@@ -638,7 +852,7 @@
       "sites": [
         "blue-ghost-m2"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_135_180_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -4591.5,
       "max_m": -495.0,
@@ -646,9 +860,16 @@
         "file": "blue-ghost-m2.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30S_00S_135_180_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -4590.0,
+        "max_m": 1661.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "apex-cp-12",
@@ -658,7 +879,7 @@
       "sites": [
         "apex-cp-12"
       ],
-      "source": "LOLA GDR polar 60 m (PDS LOLA node): https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG",
+      "source": "https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG",
       "nodata_fraction": 0.0,
       "min_m": -5503.0,
       "max_m": -2334.0,
@@ -666,9 +887,16 @@
         "file": "apex-cp-12.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "LOLA GDR polar 60 m (PDS LOLA node): https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "https://imbrium.mit.edu/DATA/LOLA_GDR/POLAR/IMG/LDEM_60S_60M.IMG",
+        "nodata_fraction": 0.0,
+        "min_m": -5573.5,
+        "max_m": -1814.0,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "blue-ghost-m3",
@@ -678,7 +906,7 @@
       "sites": [
         "blue-ghost-m3"
       ],
-      "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_315_360_FLOAT.IMG",
+      "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
       "nodata_fraction": 0.0,
       "min_m": -2507.5,
       "max_m": -91.0,
@@ -686,9 +914,16 @@
         "file": "blue-ghost-m3.outer.png",
         "size": 768,
         "pixel_m": 160,
-        "source": "SLDEM2015 512 px/deg (LOLA + Kaguya TC; NASA GSFC PGDA product 54, files on the PDS LOLA node): https://imbrium.mit.edu/DATA/SLDEM2015/TILES/FLOAT_IMG/SLDEM2015_512_30N_60N_315_360_FLOAT.IMG",
-        "nodata_fraction": 0.0
-      }
+        "source": "NASA/PDS SLDEM2015 (512 pixels/degree)",
+        "nodata_fraction": 0.0,
+        "min_m": -3745.0,
+        "max_m": -102.5,
+        "sampling": "3 x 3 projected footprint mean of bilinear samples"
+      },
+      "height_scale_m": 0.5,
+      "height_offset_m": -10000,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "connecting-ridge",
@@ -707,7 +942,8 @@
       "nodata_fraction": 0.0,
       "min_m": 740.1,
       "max_m": 1958.9,
-      "generator": "tools/prepare_site_patches.py"
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "shackleton-rim",
@@ -721,11 +957,13 @@
       "size": 512,
       "pixel_m": 20,
       "height_scale_m": 0.1,
-      "height_offset_m": -1797.0,
-      "source": "LOLA south pole 20 m, NASA GSFC PGDA product 78 (local copy): https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
+      "height_offset_m": -1797,
+      "source": "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
       "nodata_fraction": 0.0,
       "min_m": -1795.3,
-      "max_m": 1737.8
+      "max_m": 1737.8,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "de-gerlache-rim",
@@ -739,11 +977,13 @@
       "size": 512,
       "pixel_m": 20,
       "height_scale_m": 0.1,
-      "height_offset_m": -110.0,
-      "source": "LOLA south pole 20 m, NASA GSFC PGDA product 78 (local copy): https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
+      "height_offset_m": -110,
+      "source": "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
       "nodata_fraction": 0.0,
       "min_m": -108.6,
-      "max_m": 1814.8
+      "max_m": 1814.8,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "malapert-massif",
@@ -757,11 +997,13 @@
       "size": 512,
       "pixel_m": 20,
       "height_scale_m": 0.1,
-      "height_offset_m": 2869.0,
-      "source": "LOLA south pole 20 m, NASA GSFC PGDA product 78 (local copy): https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
+      "height_offset_m": 2869,
+      "source": "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
       "nodata_fraction": 0.0,
       "min_m": 2870.3,
-      "max_m": 4993.0
+      "max_m": 4993.0,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "im-2-athena-20m",
@@ -777,11 +1019,13 @@
       "size": 512,
       "pixel_m": 20,
       "height_scale_m": 0.1,
-      "height_offset_m": 4872.0,
-      "source": "LOLA south pole 20 m, NASA GSFC PGDA product 78 (local copy): https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
+      "height_offset_m": 4872,
+      "source": "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
       "nodata_fraction": 0.0,
       "min_m": 4873.8,
-      "max_m": 5358.4
+      "max_m": 5358.4,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "lcross-centaur-20m",
@@ -797,11 +1041,13 @@
       "size": 512,
       "pixel_m": 20,
       "height_scale_m": 0.1,
-      "height_offset_m": -3953.0,
-      "source": "LOLA south pole 20 m, NASA GSFC PGDA product 78 (local copy): https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
+      "height_offset_m": -3953,
+      "source": "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
       "nodata_fraction": 0.0,
       "min_m": -3951.2,
-      "max_m": -2673.9
+      "max_m": -2673.9,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "griffin-1-20m",
@@ -817,11 +1063,13 @@
       "size": 512,
       "pixel_m": 20,
       "height_scale_m": 0.1,
-      "height_offset_m": -285.0,
-      "source": "LOLA south pole 20 m, NASA GSFC PGDA product 78 (local copy): https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
+      "height_offset_m": -285,
+      "source": "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
       "nodata_fraction": 0.0,
       "min_m": -283.3,
-      "max_m": 1225.7
+      "max_m": 1225.7,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     },
     {
       "id": "im-1-odysseus-20m",
@@ -837,11 +1085,13 @@
       "size": 512,
       "pixel_m": 20,
       "height_scale_m": 0.1,
-      "height_offset_m": 2009.0,
-      "source": "LOLA south pole 20 m, NASA GSFC PGDA product 78 (local copy): https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
-      "nodata_fraction": 0.107235,
+      "height_offset_m": 2009,
+      "source": "https://pgda.gsfc.nasa.gov/data/LOLA_20mpp/LDEM_80S_20MPP_ADJ.TIF",
+      "nodata_fraction": 0.10723495483398438,
       "min_m": 2010.8,
-      "max_m": 2819.9
+      "max_m": 2819.9,
+      "generator": "tools/prepare_site_patches.py",
+      "sampling": "Bilinear at pixel centre"
     }
   ]
 }

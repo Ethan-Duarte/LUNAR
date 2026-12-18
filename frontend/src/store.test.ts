@@ -1,19 +1,25 @@
-import { describe, expect, it } from 'vitest'
+import { expect, it } from 'vitest'
 import { useStore } from './store'
 
-describe('clock', () => {
-  it('pulls a date outside the supported range back to the nearest end', () => {
-    const lo = Date.parse('2024-01-04T00:00:00Z')
-    const hi = Date.parse('2035-11-01T00:00:00Z')
-    useStore.getState().setTimeRange([lo, hi])
-    useStore.getState().setTime(Date.parse('2036-11-14T09:43:00Z'))
-    expect(useStore.getState().tMs).toBe(hi)
-    useStore.getState().setTime(Date.parse('1999-01-01T00:00:00Z'))
-    expect(useStore.getState().tMs).toBe(lo)
-    const ok = Date.parse('2030-06-01T00:00:00Z')
-    useStore.getState().setTime(ok)
-    expect(useStore.getState().tMs).toBe(ok)
-  })
+it('clamps the viewing clock on changing bounds and on direct edits', () => {
+  const saved = useStore.getState()
+  const start = Date.UTC(2026, 0, 1)
+  const end = Date.UTC(2026, 0, 2)
+  try {
+    useStore.setState({ tMs: start - 42, timeRange: null })
+    saved.setTimeRange([start, end])
+    expect(useStore.getState().tMs).toEqual(start)
+    for (const [value, expected] of [
+      [end + 1, end], [start - 1, start], [end, end], [start, start], [start + 1, start + 1],
+    ]) {
+      saved.setTime(value)
+      expect(useStore.getState().tMs).toEqual(expected)
+    }
+    saved.setTimeRange([start, start])
+    expect(useStore.getState().tMs).toEqual(start)
+  } finally {
+    useStore.setState(saved)
+  }
 })
 
 it('restores displaced observations through Undo without losing coordinates',()=>{

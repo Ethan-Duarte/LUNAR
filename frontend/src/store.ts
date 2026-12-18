@@ -5,182 +5,166 @@ import {create} from 'zustand'
 import {DEFAULT_ASSUMPTIONS,type Assumptions} from './lib/assumptions'
 import {PRESETS,type FinderCriteria} from './lib/finder'
 import type {Criteria} from './lib/windows'
-export interface Detail {
 
-  dpr: number
+// The observable store stays flat for selectors and serialized projects. Keep
+// the contracts separate so camera and study clocks need not share internals.
+type Change<T> = (value: T) => void
+type Action = () => void
+type TimeBounds = [fromMs: number, throughMs: number]
+type Tour = {guide: string, step: number}
 
-  steps: number
-  growth: number
-
-  grid: number
-  globe: [number, number]
-
-  halfFine: boolean
-}
-export interface ShowcaseSky {
-  pinId: number
-  sun: { az: number; el: number; radius: number; up: boolean }
-  earth: { az: number; el: number; radius: number }
-
-  horizon: Float32Array
-  azStepDeg: number
-}
-export interface Pin {
-  id: number
-  lat: number
-  lon: number
-  hM: number
-  label: string
-
-  slot: number
-}
-interface State {
-  shadowFill: number
-  setShadowFill: (v: number) => void
-
-  tMs: number
+interface Playback {
+  timeRange: TimeBounds | null
+  setTimeRange: Change<TimeBounds>
+  tMs: number // milliseconds since the UTC epoch
+  setTime: Change<number>
   playing: boolean
-
-  moving: boolean
-  setMoving: (moving: boolean) => void
-
-  compareFigures: boolean
-  setCompareFigures: (on: boolean) => void
-
+  setPlaying: Change<boolean>
   rate: number
-  layer: LayerMode
-  quality: Quality
-  setQuality: (q: Quality) => void
-
-  finder: FinderCriteria
-  preset: string
-  setFinder: (f: Partial<FinderCriteria>) => void
-  applyPreset: (id: string) => void
-
+  setRate: Change<number>
   windowStart: number
-  setWindowStart: (t: number) => void
-  pins: Pin[]
-  activePin: number | null
-  view: ViewGoal
-  goTo: (v: ViewRequest) => void
-
-  arrivedSeq: number
-  setArrived: (seq: number) => void
-
-  timeRange: [number, number] | null
-  setTimeRange: (r: [number, number]) => void
-  setTime: (t: number) => void
-  setPlaying: (p: boolean) => void
-  setRate: (r: number) => void
-  setLayer: (l: LayerMode) => void
-  addPin: (p: Omit<Pin, 'id' | 'label' | 'slot'> & { label?: string }) => void
-  removePin: (id: number) => void
-  setActivePin: (id: number | null) => void
-
-  sheet: SheetState
-  setSheet: (s: SheetState) => void
-  tab: PanelTab
-  setTab: (t: PanelTab) => void
-
-  fromFinder: Record<number, true>
-  markFromFinder: (id: number) => void
-
-  landingFocus: number | null
-  focusLanding: (id: number | null) => void
-
-  replaced: Replaced | null
-  undoReplace: () => void
-  dismissReplace: () => void
-
-  baselines: Record<number, number>
-  setBaseline: (pinId: number, tMs: number | null) => void
-
-  showcase: string | null
-
-  showcasePhase: ShowcasePhase | null
-
-  showcaseSeq: number
-
-  showcaseHome: ViewRequest | null
-
-  startShowcase: (missionId: string, phase: 'flight' | 'request') => void
-  setShowcase: (p: Partial<Pick<State, 'showcase' | 'showcasePhase' | 'showcaseSeq' | 'showcaseHome'>>) => void
-
-  showcaseUp: boolean
-
-  closeShowcase: () => void
-
-  afterShowcase: (() => void) | null
-
-  whenShowcaseClosed: (go: () => void) => void
-  pinMission: Record<number, string>
-  linkMission: (pinId: number, missionId: string) => void
-
-  showcaseSky: ShowcaseSky | null
-  setShowcaseSky: (s: ShowcaseSky | null) => void
-
-  criteria: Criteria
-  observerM: number
-  setAssumptions: (a: Partial<Criteria> & { observerM?: number }) => void
-  resetAssumptions: () => void
-
-  assumeOpen: boolean
-  setAssumeOpen: (open: boolean) => void
-
-  help: boolean
-
-  helpSeq: number
-  setHelp: (on: boolean) => void
-
-
-  welcome: boolean
-  setWelcome: (on: boolean) => void
-  mode: Mode
-  setMode: (mode: Mode) => void
-  tour: { guide: string; step: number } | null
-  setTour: (tour: { guide: string; step: number } | null) => void
-}
-export interface Replaced {
-  removed: Pin[]
-
-  added: number[]
-  at: number
-}
-export type LayerMode = 'natural' | 'elevation' | 'slope' | 'sunavg' | 'earthavg' | 'psr' | 'finder'
-export type Quality = 'low' | 'medium' | 'high'
-export interface Detail {
-
-  dpr: number
-
-  steps: number
-  growth: number
-
-  grid: number
-  globe: [number, number]
-
-  halfFine: boolean
+  setWindowStart: Change<number>
 }
 
+export type Mode = 'explore' | 'plan'
 export type SheetState = 'peek' | 'half' | 'full'
 export type PanelTab = 'find' | 'sites'
-export type ViewGoal =
-  | { kind: 'pole'; seq: number }
-  | { kind: 'globe'; seq: number; lat?: number; lon?: number }
-  | { kind: 'site'; seq: number; lat: number; lon: number; hM: number }
 
-  | { kind: 'approach'; seq: number; lat: number; lon: number; hM: number }
+interface Workspace {
+  mode: Mode
+  setMode: Change<Mode>
+  sheet: SheetState
+  setSheet: Change<SheetState>
+  tab: PanelTab
+  setTab: Change<PanelTab>
+  compareFigures: boolean
+  setCompareFigures: Change<boolean>
+  assumeOpen: boolean
+  setAssumeOpen: Change<boolean>
+  welcome: boolean
+  setWelcome: Change<boolean>
+  tour: Tour | null
+  setTour: Change<Tour | null>
+  help: boolean
+  setHelp: Change<boolean>
+  helpSeq: number
+}
+
+type Location = {lat: number, lon: number, hM: number}
+export interface Pin extends Location {
+  slot: number
+  label: string
+  id: number
+}
+
+export interface Replaced {
+  at: number
+  added: number[]
+  removed: Pin[]
+}
+
+interface SiteSelection {
+  pins: Pin[]
+  addPin: Change<Location & {label?: string}>
+  removePin: Change<number>
+  activePin: number | null
+  setActivePin: Change<number | null>
+  replaced: Replaced | null
+  dismissReplace: Action
+  undoReplace: Action
+  pinMission: Record<number, string>
+  linkMission: (pinId: number, missionId: string) => void
+  fromFinder: Record<number, true>
+  markFromFinder: Change<number>
+  baselines: Record<number, number>
+  setBaseline: (pinId: number, timeMs: number | null) => void
+}
+
+interface Study extends Assumptions {
+  preset: string
+  applyPreset: Change<string>
+  finder: FinderCriteria
+  setFinder: Change<Partial<FinderCriteria>>
+  setAssumptions: Change<Partial<Criteria> & {observerM?: number}>
+  resetAssumptions: Action
+}
+
 export type ViewRequest =
-  | { kind: 'pole' }
-  | { kind: 'globe'; lat?: number; lon?: number }
-  | { kind: 'site'; lat: number; lon: number; hM: number }
-  | { kind: 'approach'; lat: number; lon: number; hM: number }
-export type ShowcasePhase = 'flight' | 'request' | 'approach' | 'ground' | 'leaving'
-export type Mode = 'explore' | 'plan'
+  | {kind: 'globe', lat?: number, lon?: number}
+  | {kind: 'pole'}
+  | ({kind: 'approach'} & Location)
+  | ({kind: 'site'} & Location)
+// Each command carries a sequence number so an older flight can be superseded.
+export type ViewGoal = ViewRequest & {seq: number}
+
+interface Navigation {
+  goTo: Change<ViewRequest>
+  view: ViewGoal
+  moving: boolean
+  setMoving: Change<boolean>
+  arrivedSeq: number
+  setArrived: Change<number>
+  landingFocus: number | null
+  focusLanding: Change<number | null>
+}
+
+type SkyDisc = {az: number, el: number, radius: number}
+export interface ShowcaseSky {
+  pinId: number
+  earth: SkyDisc
+  sun: SkyDisc & {up: boolean}
+  azStepDeg: number
+  horizon: Float32Array
+}
+
+type StartPhase = 'request' | 'flight'
+export type ShowcasePhase = StartPhase | 'approach' | 'ground' | 'leaving'
+interface MissionVisit {
+  showcase: string | null
+  showcaseHome: ViewRequest | null
+  showcasePhase: ShowcasePhase | null
+  showcaseSeq: number
+}
+
+interface MissionViewer extends MissionVisit {
+  startShowcase: (missionId: string, phase: StartPhase) => void
+  setShowcase: Change<Partial<MissionVisit>>
+  closeShowcase: Action
+  showcaseUp: boolean
+  showcaseSky: ShowcaseSky | null
+  setShowcaseSky: Change<ShowcaseSky | null>
+  afterShowcase: Action | null
+  whenShowcaseClosed: Change<Action>
+}
+
+export type Quality = 'low' | 'medium' | 'high'
+type MapOverlay = 'elevation' | 'slope' | 'sunavg' | 'earthavg' | 'psr'
+export type LayerMode = 'natural' | 'finder' | MapOverlay
+export interface Detail {
+  globe: [width: number, height: number]
+  grid: number
+  halfFine: boolean
+  growth: number
+  steps: number
+  dpr: number
+}
+
+interface Rendering {
+  layer: LayerMode
+  setLayer: Change<LayerMode>
+  quality: Quality
+  setQuality: Change<Quality>
+  shadowFill: number
+  setShadowFill: Change<number>
+}
+
+type State = Playback & Workspace & SiteSelection & Study & Navigation & MissionViewer & Rendering
+
 export const DETAIL:Record<Quality,Detail>={
  low:{dpr:1,steps:48,growth:1.2,grid:384,globe:[384,192],halfFine:true},
  medium:{dpr:1.5,steps:80,growth:1.125,grid:512,globe:[768,384],halfFine:false},
  high:{dpr:2,steps:120,growth:1.08,grid:768,globe:[1024,512],halfFine:false}}
-export const SITE_COLORS=['#b6d4e3','#d9be79','#98c6b1']
+export const SITE_COLORS=['#91b9dc','#b5acd6','#91c8b5']
 export const coarsePointer=()=>typeof matchMedia!=='undefined'&&matchMedia('(pointer: coarse)').matches
 export function rememberIntroSeen(){}
 export function assumptionsOf(state:{criteria:Criteria;observerM:number}):Assumptions{return {criteria:state.criteria,observerM:state.observerM}}
