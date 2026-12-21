@@ -1,0 +1,659 @@
+[
+  [
+    "loaded",
+    {
+      "kind": "globe",
+      "flight": false,
+      "eye": [
+        1748.0509898522605,
+        308.2285531650926,
+        312.98347542687526
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        -0.1710100716628344,
+        -0.03015368960704582,
+        0.9848077530122081
+      ],
+      "clearance": 65.7529999999997,
+      "altitude": 64.99999999999977,
+      "coreError": 2.0770370905276122e-16,
+      "fov": 40,
+      "lat": 10.000000000000002,
+      "lon": 9.999999999999998
+    },
+    {
+      "width": 800,
+      "height": 429,
+      "active": false,
+      "northSide": 0,
+      "survey": -1,
+      "ppd": 256,
+      "pages": 16,
+      "required": 8,
+      "view": {
+        "eye": [
+          1748.0509898522605,
+          308.2285531650926,
+          312.98347542687526
+        ],
+        "forward": [
+          -0.9698463103929542,
+          -0.17101007166283427,
+          -0.17364817766693053
+        ],
+        "up": [
+          -0.1710100716628345,
+          -0.030153689607045564,
+          0.9848077530122081
+        ],
+        "right": [
+          -0.1736481776669303,
+          0.9848077530122081,
+          -1.1102230246251565e-16
+        ],
+        "tx": 0.6787323715919857,
+        "ty": 0.36397023426620234,
+        "width": 800,
+        "height": 429,
+        "quality": "low",
+        "cache": false
+      },
+      "leaves": 420,
+      "bins": [
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        }
+      ]
+    }
+  ],
+  [
+    "recovered",
+    {
+      "kind": "globe",
+      "flight": false,
+      "eye": [
+        1713.3528468404597,
+        0,
+        491.2960230082193
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        -0.2756373558169991,
+        0,
+        0.9612616959383189
+      ],
+      "clearance": 46.17987500000004,
+      "altitude": 45,
+      "coreError": 1.6653345369377348e-16,
+      "fov": 40,
+      "lat": 15.999999999999996,
+      "lon": 0
+    },
+    {
+      "width": 800,
+      "height": 429,
+      "active": true,
+      "northSide": 0,
+      "survey": -1,
+      "ppd": 256,
+      "pages": 8,
+      "required": 8,
+      "view": {
+        "eye": [
+          1713.3528468404597,
+          0,
+          491.2960230082193
+        ],
+        "forward": [
+          -0.961261695938319,
+          -0.0,
+          -0.275637355816999
+        ],
+        "up": [
+          -0.27563735581699905,
+          0,
+          0.961261695938319
+        ],
+        "right": [
+          0,
+          1,
+          0
+        ],
+        "tx": 0.6787323715919856,
+        "ty": 0.36397023426620234,
+        "width": 800,
+        "height": 429,
+        "quality": "low",
+        "cache": false
+      },
+      "leaves": 420,
+      "bins": [
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        }
+      ]
+    }
+  ],
+  [
+    "north-recovered",
+    {
+      "kind": "globe",
+      "flight": false,
+      "eye": [
+        1.078546436009074e-13,
+        0,
+        1761.4
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        -1,
+        -0.0,
+        6.123233995736766e-17
+      ],
+      "clearance": 23.991500000000087,
+      "altitude": 24,
+      "coreError": 1.3780832881767197e-32,
+      "fov": 40,
+      "lat": 90,
+      "lon": 0
+    },
+    {
+      "width": 800,
+      "height": 429,
+      "active": true,
+      "northSide": 3072,
+      "survey": -1,
+      "ppd": 256,
+      "pages": 30,
+      "required": 13,
+      "view": {
+        "eye": [
+          1.078546436009074e-13,
+          0,
+          1761.4
+        ],
+        "forward": [
+          -6.123233995736765e-17,
+          6.162975822039155e-33,
+          -1
+        ],
+        "up": [
+          -1,
+          2.220446049250313e-16,
+          6.123233995736765e-17
+        ],
+        "right": [
+          2.220446049250313e-16,
+          1,
+          -6.162975822039155e-33
+        ],
+        "tx": 0.6787323715919857,
+        "ty": 0.36397023426620234,
+        "width": 800,
+        "height": 429,
+        "quality": "low",
+        "cache": true
+      },
+      "leaves": 420,
+      "bins": [
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13760,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        },
+        {
+          "missing": 0,
+          "level": 13600,
+          "finer": 0,
+          "sky": 0
+        }
+      ]
+    }
+  ]
+]

@@ -1,0 +1,272 @@
+{
+  "during": {
+    "width": 800,
+    "height": 429,
+    "active": false,
+    "northSide": 192,
+    "survey": -1,
+    "ppd": 16,
+    "pages": 42,
+    "required": 8,
+    "view": {
+      "eye": [
+        1748.0509898522605,
+        308.2285531650926,
+        312.98347542687526
+      ],
+      "forward": [
+        -0.9698463103929542,
+        -0.17101007166283427,
+        -0.17364817766693053
+      ],
+      "up": [
+        -0.1710100716628345,
+        -0.030153689607045564,
+        0.9848077530122081
+      ],
+      "right": [
+        -0.1736481776669303,
+        0.9848077530122081,
+        -1.1102230246251565e-16
+      ],
+      "tx": 0.6787323715919857,
+      "ty": 0.36397023426620234,
+      "width": 800,
+      "height": 429,
+      "quality": "low",
+      "cache": false
+    },
+    "leaves": 420,
+    "bins": [
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13760,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13600,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13600,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13600,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13600,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 13600,
+        "finer": 0,
+        "sky": 0
+      }
+    ]
+  },
+  "held": 6,
+  "fallback": "TypeError: The compressed data was not valid: incorrect header check.",
+  "pinch": [
+    {
+      "kind": "globe",
+      "flight": false,
+      "eye": [
+        1.078546436009074e-13,
+        0,
+        1761.4
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        -1,
+        -0.0,
+        6.123233995736766e-17
+      ],
+      "clearance": 23.991500000000087,
+      "altitude": 24,
+      "coreError": 1.3780832881767197e-32,
+      "fov": 40,
+      "lat": 90,
+      "lon": 0
+    },
+    {
+      "kind": "globe",
+      "flight": false,
+      "eye": [
+        -0.3709310543737145,
+        -0.30951792930510363,
+        1753.851375847051
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        -0.9999999776349028,
+        5.292466267853896e-08,
+        -0.00021149513282875878
+      ],
+      "clearance": 16.476545417910984,
+      "altitude": 16.45144238381522,
+      "coreError": 3.8332335417084355e-20,
+      "fov": 40,
+      "lat": 89.98421763554641,
+      "lon": -140.15719061078315
+    }
+  ],
+  "south": {
+    "kind": "pole",
+    "flight": false,
+    "eye": [
+      0.008022872912209973,
+      -0.0055542966315296205,
+      -1738.716816008725
+    ],
+    "target": [
+      0,
+      0,
+      -1737.4
+    ],
+    "up": [
+      0,
+      0,
+      -1
+    ],
+    "clearance": 0.02500000000009095,
+    "altitude": 1.3168160361060472,
+    "coreError": 0.007404461556542636,
+    "fov": 40,
+    "lat": -89.99967844864594,
+    "lon": -34.69515353123223
+  }
+}

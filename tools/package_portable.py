@@ -17,7 +17,8 @@ BUILD = FRONTEND / "portable-build"
 
 def select_assets():
     # The same PNG, binary and JSON records back both portable and served modes.
-    files = ["data/missions.json", "data/patches/patches.json",
+    files = ["data/terrain/earth60-dem.bin", "data/terrain/earth60-map.bin",
+             "data/terrain/earth60-sky.bin", "data/missions.json", "data/patches/patches.json",
              "data/ephem/ephem.json", "data/ephem/ephem.bin",
              "data/dsn/stations.json", "data/dsn/stations.bin",
              "data/terrain/sp_meta.json", "data/globe/globe.json",
@@ -25,6 +26,8 @@ def select_assets():
              "lunar/examples/spatial-after.json"]
     def read(path):
         return json.loads((PUBLIC / path).read_text(encoding="utf-8"))
+    files.extend(f.relative_to(PUBLIC).as_posix() for f in
+                 (PUBLIC/"data/ldem-examples").rglob("*") if f.suffix in (".bin",".json"))
     for patch in read("data/patches/patches.json")["patches"]:
         files.append("data/patches/" + patch["file"])
         if patch.get("outer"):
@@ -105,6 +108,15 @@ if (!window.lunarArchive) {
     html = html.replace("</body>", boot + '\n<script type="module">' + js + "\n</script></body>")
     (output / "index.html").write_text(html, encoding="utf-8")
     shutil.copy2(ROOT / "development/rc1/START_HERE.txt", output)
+    shutil.copytree(ROOT / "examples", output / "examples")
+    shutil.copy2(ROOT/"docs/LUNAR-Validation-Run50.html", output)
+    # The Python preview is optional. Offline archive reads remain independent of it.
+    helpers = output / "tools/lola_tiles"
+    helpers.mkdir(parents=True)
+    for filename in ["lola.py","pyramid.py","products.json","corners.json","native_skyline.py"]:
+        shutil.copy2(ROOT / "tools/lola_tiles" / filename, helpers)
+    shutil.copy2(ROOT / "tools/launch_global.py", output / "tools")
+    shutil.copy2(ROOT / "START_GLOBAL_LOLA.bat", output)
 
 
 def main():

@@ -1,0 +1,14 @@
+{
+  "earth60-dem.bin": {
+    "bytes": 24442793,
+    "sha256": "efa026e5832490a809d6fcb141738275e1890adc8c4fff8bdaecb5a0ab6b15f8"
+  },
+  "earth60-map.bin": {
+    "bytes": 23662736,
+    "sha256": "38dcc327f5fc888dd5108eddbfd2ea75b8d99d3f930cfdac831342f7b462f058"
+  },
+  "earth60-sky.bin": {
+    "bytes": 2608768,
+    "sha256": "aa5b28845c8f8b609411008f991e818fcec22d1e4e062cd6230ec57d47e77402"
+  }
+}

@@ -1,0 +1,26 @@
+
+ RUN  v5.1.0 frontend
+
+(node:42) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:58) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+apollo-11 | 256 samples • absolute radial discrepancy, m • p50 p95 max | former [ 54.009, 280.181, 664.02 ] | revised [ 0.024, 0.067, 0.632 ]
+surveyor-7 | 256 samples • absolute radial discrepancy, m • p50 p95 max | former [ 304.448, 1261.405, 1901.108 ] | revised [ 0.027, 0.079, 8.538 ]
+change-4 | 256 samples • absolute radial discrepancy, m • p50 p95 max | former [ 256.219, 1448.934, 1823.297 ] | revised [ 0.025, 0.072, 2.652 ]
+(node:102) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:110) [THREE_CJS_DEPRECATED] DeprecationWarning: `require("three")` is deprecated and will be removed.
+Replace `const THREE = require("three")` with `import * as THREE from "three"`.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ Test Files  9 passed (9)
+      Tests  34 passed (34)
+   Start at  02:35:59
+   Duration  4.38s (tests 71%, import 15%, environment 9%, transform 5%, worker 1%)
+
+    Isolate  9 workers spawned · ~245ms startup each (spawn + environment, per file)
+             at least ~857ms faster with isolate: false — reuses workers across files instead of one per file

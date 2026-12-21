@@ -53,7 +53,7 @@ function RoboticCraft({ground}:{ground:(x:number,z:number)=>number}){const feet=
  <Strut from={[0,1.9,0]} to={[0,3.6,0]} radius={.07}/><mesh position={[0,3.4,0]} rotation={[.5,0,0]} castShadow><sphereGeometry args={[.6,20,12,0,Math.PI*2,0,Math.PI/2]}/><meshStandardMaterial color="#d6dcdf" side={THREE.DoubleSide} metalness={.3} roughness={.5}/></mesh>
  <mesh position={[.55,2.3,.4]} castShadow><boxGeometry args={[.5,.5,.55]}/><meshStandardMaterial color="#dde0e3"/></mesh><mesh position={[.55,2.3,.69]} rotation={[Math.PI/2,0,0]}><cylinderGeometry args={[.15,.15,.05,16]}/><meshStandardMaterial color="#07121c"/></mesh>
  </group>}
-function ExpeditionCraft({crewed,ground}:{crewed:boolean;ground:(x:number,z:number)=>number}){
+export function ExpeditionCraft({crewed,ground}:{crewed:boolean;ground:(x:number,z:number)=>number}){
  if(!crewed)return <RoboticCraft ground={ground}/>
  const deck=2.6,scale=1,base=Math.max(...[0,1,2,3].map(i=>{const a=Math.PI/4+i*Math.PI/2;return ground(3.8*Math.cos(a),3.8*Math.sin(a))}))
  return <group scale={scale} position={[0,base,0]}>

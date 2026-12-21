@@ -1,6 +1,18 @@
 # Field Atlas 2.0 RC1 · 16 December 2026
 
+## Run 51 · 18 December 2026
+
+The worldwide LDEM_256 service uses the original four V4.0 products. In a 12-site comparison with local NumPy, 8,640 sampled horizon maxima agreed to within 6.4 × 10⁻¹⁰ degrees. This checks the browser calculation against the same input grid. The earlier independent Earth and optical discrepancies remain relevant. Grid interpolation, polar inference, finite sampling, terrain spacing and threshold choices still limit interpretation. See [the evidence](development/run51/README.md).
+
 Use the viewer for exploratory site comparisons. Times are UTC. Report the location, observer height, terrain coverage, time range, sampling interval, visibility definition, solar-disc threshold and eclipse handling with results. Camera brightness and studio illumination do not change the numerical results.
+
+## Run 50 · 18 December 2026
+
+The new reference mode compares a 2016 NASA Earth-visibility map against a matched 60 m grid, with archived terrain and an explicitly separate surface-height control. The 2 m comparison meets the original thresholds on 185 sites (RMS 2.274 pp, signed bias +0.647 pp) and misses on 192 additional sites (3.148 pp, +1.052 pp). Surface results meet both aggregate limits, but the map’s original observer height and epoch are unspecified. At the new sites, 44 nearby-horizon cases account for 83.1% of squared error. The app reports this risk. The default planning calculation retains its own terrain chain.
+
+The optical check adds neighbors, camera timing, a dense footprint and a separate contrast diagnostic at Shackleton 2. Contrast agrees with model classifications on 111 of 118 retained November pixels against 77 for the earlier cutoff. It abstains on 32 of 150. Brightness cannot certify direct sunlight. Read the 377-cell report distributed as LUNAR-Validation-Run50.html for definitions, plots and caveats.
+
+The local LDEM_256 reader and two examples enable a separate native horizon comparison. Appearance, camera and level of detail do not enter that calculation. Task suggestions check a sampled engineering model. Neither a clear geometric path nor an Earth-visible interval guarantees service or safe placement.
 
 ## Run 49 · 18 December 2026
 

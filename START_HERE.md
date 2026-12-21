@@ -1,6 +1,12 @@
 # Open LUNAR
 
-The standalone distribution is **LUNAR-Portable.zip**. Extract the complete archive and double-click **LUNAR/index.html**. No upload, server, Git checkout, terminal or package installation is needed. Keep the two resource folders alongside the HTML. Read START_HERE.txt in that folder.
+For shared global LOLA use [the public setup guide](PUBLIC_LOLA.md). A prepared site serves the app and data without any local science tools on a visitor’s computer. The separate offline instructions below still apply to the Run 50 portable package.
+
+The standalone distribution is **LUNAR-Portable.zip**. Extract the complete archive and double-click **LUNAR/index.html**. No upload, server, Git checkout, terminal or package installation is needed. Keep the entire folder together. Read START_HERE.txt in that folder.
+
+## Global elevation and reference studies
+
+The published portable package is named LUNAR-Portable-Run50.zip. Its two sample comparisons, scientific checks and base design examples run without a server. For local full-Moon data, double-click START_GLOBAL_LOLA.bat and select the science kit containing data/lola/256ppd. [Other platforms and exact requirements](tools/lola_tiles/README.md). A source checkout needs a frontend build before the optional launcher can serve it.
 
 ## Rebuild the standalone edition from source
 

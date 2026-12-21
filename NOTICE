@@ -1,5 +1,5 @@
 LUNAR · Lunar Utility for Navigation, Analysis, & Reconnaissance
-Field Atlas 2.0 RC1 · 16 December 2026
+Field Atlas 2.0 RC1 · 18 December 2026
 
 Lunar elevation, surface imagery and scientific reference data
 NASA, GSFC, LOLA Science Team, Lunar Reconnaissance Orbiter Camera team,
@@ -14,6 +14,17 @@ LUNAR compiled the 41 mission entries from primary documents including
 NASA NSSDCA and the IAU/USGS Gazetteer. Apollo 11, 15 and 16 photographs
 courtesy of NASA. See lunar/history/credits.json in the portable viewer.
 The hardware scenes are LUNAR illustrations. No agency endorsement is implied.
+
+Apollo 11 matching
+NASA photographs by Neil Armstrong, 21 July 1969 UTC. Lunar and Planetary Institute, Apollo Image Atlas.
+https://www.lpi.usra.edu/resources/apollo/frame/?AS11-40-5961
+https://www.lpi.usra.edu/resources/apollo/frame/?AS11-40-5962
+Terrain, confidence layer and M150361817 orthophoto from NASA / GSFC /
+Arizona State University, LROC. Station and equipment coordinates from LROC.
+https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11
+https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_APOLLO_11
+The LUNAR registration, terrain resampling, illustrative Eagle geometry
+and intermediate camera path are project interpretations.
 
 Development history
 Lunar Navigator · https://github.com/daniel27-space/lunar-navigator
@@ -34,3 +45,24 @@ Barlow Semi Condensed, IBM Plex Mono and Noto Sans Symbols. The portable
 viewer keeps these and the data registers under lunar/evidence/. The
 source checkpoint holds the detailed receipts under development/rc1/.
 OpenAI Codex assisted implementation and documentation.
+
+North polar display, Run 54
+David E. Smith, LRO LOLA Team / NASA GSFC. LDEM_75N_120M V2.1, 2016-09-15.
+https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/polar/img/ldem_75n_120m.lbl
+The north cap is a crop and a set of block averages for display.
+
+Run 55 visible surface imagery
+NASA/GSFC/Arizona State University, LRO LROC team, Mark Robinson.
+WAC_EMP_643NM 304 pixels per degree, LRO-L-LROC-5-RDR-V1.0, 31 August 2020.
+https://data.lroc.im-ldi.com/lroc/view_rdr_product/WAC_EMP_643NM_E300N0450_304P
+The eight equirectangular browse TIFFs are listed in tools/lola_tiles/wac_sources.json.
+LUNAR repackages them as padded, lossy WebP tiles for display. They modulate
+the brightness of the NASA SVS color layer. LUNAR computes the simulated lighting
+separately. The combined image is neither calibrated radiance nor a new observation.
+
+GitHub Pages edition · 21 December 2026
+The additional global elevation layer derives from David E. Smith and the LRO LOLA team,
+NASA Goddard Space Flight Center, LDEM_64 V3.1, 2019-03-15, distributed via NASA PDS.
+https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_64.lbl
+The project packaged the elevations, display levels and extrema bounds. The release label,
+hashes, processing notes and numerical comparison are in development/pages57.

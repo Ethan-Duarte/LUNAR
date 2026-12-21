@@ -1,5 +1,44 @@
 # Verification
 
+## Run 57
+
+[Replay the browser checks and inspect the measurements](development/run57/README.md). Check polar mesh uploads, new terrain requests and fallback draws independently of frame rate. Repeat at overview and close range. Exercise Horizon, polygon closure and both Apollo camera stations. The rendered skyline check uses the ground and scan captures saved by the journey test.
+
+## Run 56
+
+[Rotation, ruler and image replay](development/run56/README.md) explains draw-level checks, cold loads and cache limits. See the [local setup](PUBLIC_LOLA.md) and [Apollo 11 control experiment](development/run56/APOLLO11.md).
+
+## Run 55
+
+[Reproduce the WebGL upload counts, imagery coverage and integrity checks](development/run55/README.md). Use the Run 55 public-site for those historical tests. Older tests refer to their original versions.
+
+## Run 54
+
+[Camera, whole-view and polar checks](development/run54/README.md) include real gestures, a network delay, a bad polar block, polar orientation checks and a map of the coverage evidence. Use a prepared Run 54 public-site. Run 53 historical commands retain the old gesture and camera assumptions.
+
+## Run 53
+
+[Full-view terrain verification](development/run53/README.md) includes the pixel audit, source sampling and browser recovery. Use [public-site setup](PUBLIC_LOLA.md) for the actual data.
+
+## Run 51
+
+[Global terrain testing](development/run51/README.md) covers local and cross-origin hosting, complete pack verification, corruption and retry, reference rays, design restoration and the 15° N control. [Host preparation](PUBLIC_LOLA.md) includes a post-deployment URL check.
+
+## Run 50
+
+Use a clean dependency install as below. The two bundled native profiles and the Earth comparison assets ship with source. Python helper tests require NumPy. The optional complete native replay uses the included 377-cell table.
+
+~~~powershell
+python -B -m unittest discover -s tools/lola_tiles -v
+$env:LUNAR_EARTH60_ALL = '1'
+npm test --prefix frontend -- nativeEarth.test.ts
+Remove-Item Env:LUNAR_EARTH60_ALL
+python -B development/run50/evidence.py
+python -B development/run50/report.py
+~~~
+
+For the full grid test set LUNAR_LOLA_DATA to an already verified Science folder including the receipt and labels. Leave it unset to skip only that local-data test. See [terrain checks](development/run50/terrain/README.md). The development checkpoint retains the full optical and Earth investigation code and larger historical evidence. The compact Git copy has the inputs for the application, report and frontend tests.
+
 ## Automated
 
 ```sh

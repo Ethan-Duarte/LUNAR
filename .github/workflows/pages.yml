@@ -23,10 +23,11 @@ jobs:
         working-directory: frontend
       - run: npm test
         working-directory: frontend
-      - run: npm run build
+      - run: npm run build:pages
         working-directory: frontend
         env:
           VITE_LUNAR_STATIC: 'true'
+          LUNAR_FULL_URL: ${{ vars.LUNAR_FULL_URL }}
       - name: Read stable source for preview deployments
         if: github.ref == 'refs/heads/next' && github.event_name != 'pull_request'
         uses: actions/checkout@v6
@@ -38,9 +39,10 @@ jobs:
         working-directory: stable/frontend
         env:
           VITE_LUNAR_STATIC: 'true'
+          LUNAR_FULL_URL: ${{ vars.LUNAR_FULL_URL }}
         run: |
           npm ci
-          npm run build
+          if [ -f ../tools/pages.mjs ]; then npm run build:pages; else npm run build; fi
       - name: Assemble website
         if: github.event_name != 'pull_request'
         shell: bash
@@ -48,8 +50,7 @@ jobs:
           mkdir -p site
           if [ "$GITHUB_REF_NAME" = next ]; then
             cp -a stable/frontend/dist/. site/
-            mkdir -p site/preview
-            cp -a frontend/dist/. site/preview/
+            node tools/pages.mjs --preview
           else
             cp -a frontend/dist/. site/
           fi

@@ -1,0 +1,73 @@
+{
+  "filename": "../development/evidence/run14/alternate-window/report-5min.json",
+  "sha256": "60d12b9242e4b4a3cc25575541e78bfe2183ba033cd818788d5418a99caa35b5",
+  "task": {
+    "startIndex": 2000,
+    "durationMinutes": 60,
+    "extraW": 300
+  },
+  "original": {
+    "startIndex": 2000,
+    "startUTC": "2027-05-20T22:40:00.000Z",
+    "exclusiveEndUTC": "2027-05-20T23:40:00.000Z",
+    "batteryAtCompletionKWh": 0,
+    "minimumFromStartKWh": 0,
+    "firstAdditionalBelowReserveUTC": null,
+    "addedUnmetKWh": 0.29999999999999716,
+    "solarReturnAfterNextGapUTC": "2027-05-22T02:45:00.000Z",
+    "finalKWh": 100,
+    "baselineFailures": 1101,
+    "earth": {
+      "required": false,
+      "gaps": 12
+    },
+    "dsn": {
+      "required": false,
+      "gaps": null
+    },
+    "exactBaselineReplay": true
+  },
+  "next": {
+    "startIndex": 2123,
+    "startUTC": "2027-05-21T08:55:00.000Z",
+    "exclusiveEndUTC": "2027-05-21T09:55:00.000Z",
+    "batteryAtCompletionKWh": 24.0677042510589,
+    "minimumFromStartKWh": 20.278674872417728,
+    "firstAdditionalBelowReserveUTC": null,
+    "addedUnmetKWh": 0,
+    "solarReturnAfterNextGapUTC": "2027-05-22T02:45:00.000Z",
+    "finalKWh": 100,
+    "baselineFailures": 1101,
+    "earth": {
+      "required": false,
+      "gaps": 12
+    },
+    "dsn": {
+      "required": false,
+      "gaps": null
+    },
+    "exactBaselineReplay": true
+  },
+  "nextWithEarth": {
+    "startIndex": 3461,
+    "startUTC": "2027-05-26T00:25:00.000Z",
+    "exclusiveEndUTC": "2027-05-26T01:25:00.000Z",
+    "batteryAtCompletionKWh": 100,
+    "minimumFromStartKWh": 64.74876711775906,
+    "firstAdditionalBelowReserveUTC": null,
+    "addedUnmetKWh": 0,
+    "solarReturnAfterNextGapUTC": "2027-06-11T11:55:00.000Z",
+    "finalKWh": 100,
+    "baselineFailures": 1101,
+    "earth": {
+      "required": true,
+      "gaps": 0
+    },
+    "dsn": {
+      "required": false,
+      "gaps": null
+    },
+    "exactBaselineReplay": true
+  },
+  "reportUnchanged": true
+}

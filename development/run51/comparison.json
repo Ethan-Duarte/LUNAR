@@ -1,0 +1,218 @@
+[
+  {
+    "point": [
+      15,
+      180,
+      2
+    ],
+    "ground": 2375.5,
+    "heightErrorM": 0.0,
+    "maxAbsAngleDeg": 7.400707824345432e-11,
+    "maxAbsRangeKm": 0.0,
+    "rays": 720,
+    "bytes": 2644833,
+    "files": 16,
+    "culled": 1055817,
+    "exact": 529623,
+    "caps": 0,
+    "capDiff": 0.0
+  },
+  {
+    "point": [
+      10,
+      0,
+      2
+    ],
+    "ground": -564.25,
+    "heightErrorM": 0.0,
+    "maxAbsAngleDeg": 5.12201392410816e-13,
+    "maxAbsRangeKm": 0.0,
+    "rays": 720,
+    "bytes": 2001807,
+    "files": 14,
+    "culled": 1259034,
+    "exact": 326406,
+    "caps": 0,
+    "capDiff": 0.0
+  },
+  {
+    "point": [
+      0,
+      360,
+      0
+    ],
+    "ground": -718.75,
+    "heightErrorM": 0.0,
+    "maxAbsAngleDeg": 8.881784197001252e-16,
+    "maxAbsRangeKm": 0.0,
+    "rays": 720,
+    "bytes": 1665827,
+    "files": 10,
+    "culled": 1237023,
+    "exact": 348417,
+    "caps": 0,
+    "capDiff": 0.0
+  },
+  {
+    "point": [
+      0.0001,
+      -0.0001,
+      5
+    ],
+    "ground": -718.8681695999918,
+    "heightErrorM": 0.0,
+    "maxAbsAngleDeg": 1.1102230246251565e-16,
+    "maxAbsRangeKm": 0.0,
+    "rays": 720,
+    "bytes": 1665827,
+    "files": 10,
+    "culled": 1184983,
+    "exact": 400457,
+    "caps": 0,
+    "capDiff": 0.0
+  },
+  {
+    "point": [
+      -89.4398,
+      222.83,
+      2
+    ],
+    "ground": 1957.813288000006,
+    "heightErrorM": 0.0,
+    "maxAbsAngleDeg": 2.1724844145865063e-10,
+    "maxAbsRangeKm": 0.0,
+    "rays": 720,
+    "bytes": 18321189,
+    "files": 141,
+    "culled": 1528080,
+    "exact": 57360,
+    "caps": 3,
+    "capDiff": 0.0
+  },
+  {
+    "point": [
+      85,
+      40,
+      2
+    ],
+    "ground": -1012.5,
+    "heightErrorM": 0.0,
+    "maxAbsAngleDeg": 1.6606316322054226e-10,
+    "maxAbsRangeKm": 0.0,
+    "rays": 720,
+    "bytes": 7817656,
+    "files": 76,
+    "culled": 1301604,
+    "exact": 283836,
+    "caps": 0,
+    "capDiff": 0.0
+  },
+  {
+    "point": [
+      90,
+      -180,
+      2
+    ],
+    "ground": -8.778282335069445,
+    "heightErrorM": 0.0,
+    "maxAbsAngleDeg": 2.1081092427266412e-10,
+    "maxAbsRangeKm": 0.0,
+    "rays": 720,
+    "bytes": 27820398,
+    "files": 223,
+    "culled": 1522311,
+    "exact": 63129,
+    "caps": 1441,
+    "capDiff": 0.0
+  },
+  {
+    "point": [
+      -90,
+      10,
+      1.5
+    ],
+    "ground": 1239.158935546875,
+    "heightErrorM": 0.0,
+    "maxAbsAngleDeg": 1.7700685361887736e-10,
+    "maxAbsRangeKm": 0.0,
+    "rays": 720,
+    "bytes": 32111921,
+    "files": 235,
+    "culled": 1540923,
+    "exact": 44517,
+    "caps": 1441,
+    "capDiff": 0.0
+  },
+  {
+    "point": [
+      -30.123,
+      -159.9,
+      14
+    ],
+    "ground": -1364.8263999999456,
+    "heightErrorM": 0.0,
+    "maxAbsAngleDeg": 1.9029222642075183e-11,
+    "maxAbsRangeKm": 0.0,
+    "rays": 720,
+    "bytes": 2185672,
+    "files": 15,
+    "culled": 1101838,
+    "exact": 483602,
+    "caps": 0,
+    "capDiff": 0.0
+  },
+  {
+    "point": [
+      41.22,
+      63.00001,
+      100
+    ],
+    "ground": -1408.6862928000153,
+    "heightErrorM": 0.0,
+    "maxAbsAngleDeg": 1.516697878400919e-11,
+    "maxAbsRangeKm": 0.0,
+    "rays": 720,
+    "bytes": 2321230,
+    "files": 16,
+    "culled": 832370,
+    "exact": 753070,
+    "caps": 0,
+    "capDiff": 0.0
+  },
+  {
+    "point": [
+      16,
+      91,
+      2
+    ],
+    "ground": -1536.75,
+    "heightErrorM": 0.0,
+    "maxAbsAngleDeg": 3.923994462695646e-11,
+    "maxAbsRangeKm": 0.0,
+    "rays": 720,
+    "bytes": 1745244,
+    "files": 12,
+    "culled": 1027740,
+    "exact": 557700,
+    "caps": 0,
+    "capDiff": 0.0
+  },
+  {
+    "point": [
+      -89.999,
+      0,
+      2
+    ],
+    "ground": 1236.5175605468623,
+    "heightErrorM": 0.0,
+    "maxAbsAngleDeg": 6.394316187652294e-10,
+    "maxAbsRangeKm": 0.0,
+    "rays": 720,
+    "bytes": 27106382,
+    "files": 202,
+    "culled": 1576532,
+    "exact": 8908,
+    "caps": 1626,
+    "capDiff": 0.0
+  }
+]

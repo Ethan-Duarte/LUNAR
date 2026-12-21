@@ -6,3 +6,15 @@
 /development/run46/shadows/window.json linguist-generated=true -diff
 /docs/LUNAR-Validation-Run49.html linguist-generated=true
 /SOURCE_MANIFEST.json linguist-generated=true
+/frontend/public/data/ldem-examples/**/*.bin binary
+/frontend/public/data/terrain/earth60-*.bin binary
+/frontend/src/lunar/run50.json linguist-generated=true
+/docs/LUNAR-Validation-Run50.html linguist-generated=true
+/development/run50/**/*.json linguist-generated=true
+/pages-data/** -text linguist-generated=true -diff
+/frontend/public/data/globe/*.bin binary
+/frontend/public/data/apollo11/*.u8 binary
+/frontend/public/data/apollo11/*.f32 binary
+
+/development/pages57/*.LBL -text -diff
+/tools/pages-files.json linguist-generated=true

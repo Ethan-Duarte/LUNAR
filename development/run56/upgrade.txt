@@ -1,0 +1,18 @@
+Copying verified native LOLA into the new kit. The old site stays in place.
+Checked 4,000 blocks
+Checked 8,000 blocks
+Checked 12,000 blocks
+Checked 16,000 blocks
+Checking existing display levels.
+Verified existing display pyramid.
+Checking all 16,848 compressed files against the pinned index...
+Verified 4,000 regions
+Verified 8,000 regions
+Verified 12,000 regions
+Verified 16,000 regions
+{"files": 19835, "bytes": 4681343007, "largest": 25349431}
+Verified public site.
+Ready. New public-site folder public-site
+PASS. Run 56, three WAC tiles, five north grids, CORS, both indices, four display levels, three native blocks and one bounds block.
+15 N, 180 E = 2375.5 m. Test the actual browser before sharing.
+http://127.0.0.1:8856/

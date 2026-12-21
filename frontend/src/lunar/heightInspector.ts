@@ -34,6 +34,7 @@ export function heightComparison(a:HeightReport,b:HeightReport,id:string){
  }
  for(const key of ['start','model','settings','criteria','azimuthStepDeg','horizonRadiusKm','dsn'] as const)
   if(canonical(a[key])!==canonical(b[key]))reasons.push(key+' differs');
+ if(canonical(a.result.networkModel)!==canonical(b.result.networkModel))reasons.push('link sampling or cable reference differs');
  const old=a.facilities.find(f=>f.id===id),current=b.facilities.find(f=>f.id===id);
  if(!old||!current||old.role!=='power'||current.role!=='power')reasons.push('same selected array missing');
  const withoutHeight=(f:Facility)=>f.id===id?{...f,mast:0}:f;
@@ -43,10 +44,17 @@ export function heightComparison(a:HeightReport,b:HeightReport,id:string){
  if(old&&current&&(!Number.isFinite(old.mast)||!Number.isFinite(current.mast)))reasons.push('invalid array height');
  return {heightOnly:reasons.length===0,reasons};
 }
+function metres(v:number) {
+ return v!==0&&Math.abs(v)<.05?v.toExponential(2):v.toFixed(2);
+}
 export function clearanceLabel(link:Link){
  if(link.pathKind==='coincident')return 'Local connection; no interior clearance samples';
+ const test=link.sampling;
+ if(test?.issue==='sign-change' && test.coarseMinM!==null && test.refinedMinM!==null)
+  return `Unresolved clearance · ${metres(test.coarseMinM)} m at ${metres(test.coarseStepM)} m spacing → ${metres(test.refinedMinM)} m at ${metres(test.stepM)} m. Excluded from routing. Raise a mast or move a site and recheck.`;
+ if(test?.issue==='missing-terrain')return 'Unresolved clearance · missing terrain along the link. Excluded from routing.';
+ if(test?.issue==='step-limit')return 'Unresolved clearance · link too long for 2 m sampling. Excluded from routing.';
  if(link.status==='unknown'||link.minClearanceM==null||!Number.isFinite(link.minClearanceM))return 'Clearance unavailable';
- // Preserve a small negative sign rather than displaying blocked -0.0 m.
- const v=link.minClearanceM;
- return `${link.status}: ${v!==0&&Math.abs(v)<.05?v.toExponential(2):v.toFixed(2)} m sampled minimum`;
+ const spacing=test?` · ${metres(test.stepM)} m spacing`:'';
+ return `${link.status}: ${metres(link.minClearanceM)} m sampled minimum${spacing}`;
 }

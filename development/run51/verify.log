@@ -1,0 +1,9 @@
+Checking all 16,848 compressed files against the pinned index...
+Verified 4,000 regions
+Verified 8,000 regions
+Verified 12,000 regions
+Verified 16,000 regions
+{"files": 17032, "bytes": 2980279934, "largest": 25349431}
+Verified public site.
+PASS. LUNAR, CORS, pinned index, three native blocks and one bounds block.
+15 N, 180 E = 2375.5 m. Test the actual browser before sharing.

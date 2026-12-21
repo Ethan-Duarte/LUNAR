@@ -1,5 +1,40 @@
-LUNAR   /   Field Atlas   ·   2.0 RC1
-16 December 2026
+LUNAR   /   Field Atlas   ·   Run 50
+18 December 2026
+
+Extract everything to a new folder first. Open index.html. No server,
+network or installation is needed for the standard viewer or examples.
+
+NEW IN THIS BUILD
+
+1  Advanced > Observe > Global terrain examples. Choose Far side, then
+   Surface. Expand Compare native global terrain and Load 720 saved
+   bearings. Choose View highest clear Sun. Try Near side as well.
+   Both example profiles use a 2 m mast. No time changes until you ask.
+
+2  For the entire Moon, run START_GLOBAL_LOLA.bat on Windows. Select your
+   existing Science folder or data/lola/256ppd. Leave the console open.
+   Requires 64-bit Python 3.10+ and NumPy. It verifies the four images,
+   opens your browser on 127.0.0.1 and serves selected tiles. Ctrl+C stops
+   the server. From macOS or Linux run python3 tools/launch_global.py.
+   A local terminal can also pass --data followed by a quoted directory.
+   No second data download is required. Keep the raw images outside the app.
+   Try 15 degrees north, 180 east. Place an observer, then Surface.
+   Compare native global terrain > Trace 720 horizons computes from the
+   full grid, independent of display blending. Local polar and mission
+   views retain their regional terrain. Choose Find daylight if it is dark.
+
+3  Connecting Ridge > Check nearby terrain > Compare Earth at 60 m.
+   In Advanced > LUNAR science > Validation & sources choose a date and
+   inspect the paired camera and shadow pixels. Open the accompanying
+   LUNAR-Validation-Run50.html separately for the full 377-cell comparison.
+
+4  Save your current project before loading a demo. Advanced > Base >
+   Load spatial demo · after > Evaluate design > Preview a powered task.
+   Set 20000 W for 60 minutes at the first interval. Compare 300 W and
+   click Find next start. Try requiring Earth contact. Further examples
+   in examples/ show an obstruction at 2 m and clearance at 5 m.
+
+BASIC CONTROLS
 
 1. Extract the entire ZIP into a new folder. Windows users can choose
    Extract All. On macOS, open the ZIP in Finder to unpack it.

@@ -87,7 +87,7 @@ function FacilityMarker({
         <octahedronGeometry args={[1, 0]} />
         <meshBasicMaterial color={colors[f.role]} depthTest={false} />
       </mesh>
-      <Html center distanceFactor={30} position={[0, 0.2, 0]}>
+      <Html center position={[0, 0.2, 0]}>
         <button className="base-scene-label" onClick={select}>
           {f.name} · {f.mast} m
         </button>

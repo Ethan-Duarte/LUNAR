@@ -1,0 +1,83 @@
+{
+  "Flag": {
+    "Equipment": "Flag",
+    "Station": "LM",
+    "x_m": -4745702.484852401,
+    "y_m": 20450.133539957507,
+    "lat_N": 0.6744021769992489,
+    "lon_E": 23.472923603823205,
+    "height_sample_m": -1927.4346823684214,
+    "eagle_distance_m": 10.150389055241227
+  },
+  "SWC": {
+    "Equipment": "SWC",
+    "Station": "LM",
+    "x_m": -4745699.4529393595,
+    "y_m": 20450.710496241525,
+    "lat_N": 0.6744212037979354,
+    "lon_E": 23.473023605137172,
+    "height_sample_m": -1927.76098568326,
+    "eagle_distance_m": 8.84355090901918
+  },
+  "LRRR": {
+    "Equipment": "LRRR",
+    "Station": "LM",
+    "x_m": -4745697.0381413605,
+    "y_m": 20421.473571988816,
+    "lat_N": 0.6734570318366,
+    "lon_E": 23.47310325220147,
+    "height_sample_m": -1928.0323221926888,
+    "eagle_distance_m": 21.420605641908754
+  },
+  "LM descent stage": {
+    "Equipment": "LM descent stage",
+    "Station": "LM",
+    "x_m": -4745695.432382148,
+    "y_m": 20442.833896296128,
+    "lat_N": 0.6741614501811607,
+    "lon_E": 23.47315621481252,
+    "height_sample_m": -1927.3739928836292,
+    "eagle_distance_m": 0.0
+  },
+  "5954-5961": {
+    "Magazine": "40",
+    "ID": "5954-5961",
+    "IDList": "5954, 5955, 5956, 5957, 5958, 5959, 5960, 5961",
+    "IDListCont": "",
+    "G_E_Time": "111:12:31",
+    "Astronaut": "CDR",
+    "Station": "LM",
+    "x_m": -4745635.949681154,
+    "y_m": 20434.89172169559,
+    "lat_N": 0.6738995340508701,
+    "lon_E": 23.475118127366528,
+    "height_sample_m": -1928.5075654945929,
+    "eagle_distance_m": 60.015482013875115
+  },
+  "5962": {
+    "Magazine": "40",
+    "ID": "5962",
+    "IDList": "5962",
+    "IDListCont": "",
+    "G_E_Time": "111:13:50",
+    "Astronaut": "CDR",
+    "Station": "LM",
+    "x_m": -4745659.465399513,
+    "y_m": 20433.94497019391,
+    "lat_N": 0.673868312187572,
+    "lon_E": 23.47434251055202,
+    "height_sample_m": -1928.8805369757952,
+    "eagle_distance_m": 37.05201642544733
+  },
+  "scans": {
+    "5961": "6529f138abcce49b1e85e967e6ebd868e78d63d8360531ef095393c7ca496872",
+    "5962": "00781cf47d4d8e1c0878bf4a2d2373a8d0b4f829dc6b38299ddccba6679907d5"
+  },
+  "sha256": [
+    "920da622e3d7c3f047c67a970b5429aaadf00f886804e3fc6c72f6e5298043e9",
+    "0a0336ef0984a81e792943a635072139d17713b502c1d356e00151ba02283513",
+    "9f8c20a161d89de0ba6a81113523f5d8273ea4aa7b8362639bbadc8dd8236724"
+  ],
+  "mapping": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/SHAPEFILE/APOLLO_11/APOLLO_11.ZIP",
+  "mapping_sha256": "b1f63da2a1764cb17d99c73206f3448a7cb8d36d70323563a80c200ec852f767"
+}

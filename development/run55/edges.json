@@ -1,0 +1,22 @@
+{
+  "horizontal": {
+    "pairs": 1200,
+    "mean_DN": 1.2351061731097341,
+    "worst_pair_mean_DN": 2.3275356950431036
+  },
+  "vertical": {
+    "pairs": 1140,
+    "mean_DN": 1.2665016169700922,
+    "worst_pair_mean_DN": 2.0900289601293105
+  },
+  "zero_meridian": {
+    "pairs": 20,
+    "mean_DN": 1.2526518723060343,
+    "worst_pair_mean_DN": 1.7602202316810345
+  },
+  "equator": {
+    "pairs": 60,
+    "mean_DN": 1.3102931932471267,
+    "worst_pair_mean_DN": 2.0900289601293105
+  }
+}

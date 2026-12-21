@@ -1,0 +1,42 @@
+{
+  "WAC_EMP_643NM_E300N0450_304P": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/EXTRAS/BROWSE/WAC_EMP/WAC_EMP_643NM_E300N0450_304P.TIF",
+    "created": "2020-08-31T12:14:33",
+    "sha256": "72a109361c9a64baf7e38ee1108c72034cf24994c3949a4d044a20e383b61d59"
+  },
+  "WAC_EMP_643NM_E300N1350_304P": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/EXTRAS/BROWSE/WAC_EMP/WAC_EMP_643NM_E300N1350_304P.TIF",
+    "created": "2020-08-31T12:14:34",
+    "sha256": "bfd44a88400f901b9e0ee1fc9e5a31a26a1a7443479849de9d6af73f2cf2ed43"
+  },
+  "WAC_EMP_643NM_E300N2250_304P": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/EXTRAS/BROWSE/WAC_EMP/WAC_EMP_643NM_E300N2250_304P.TIF",
+    "created": "2020-08-31T12:47:55",
+    "sha256": "53124d42fb8c3f36c57e46056365f9c3b9127db1a7be776320fba1894eeb331f"
+  },
+  "WAC_EMP_643NM_E300N3150_304P": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/EXTRAS/BROWSE/WAC_EMP/WAC_EMP_643NM_E300N3150_304P.TIF",
+    "created": "2020-08-31T12:46:30",
+    "sha256": "b1a0dff8377dabee397df9c61c5cbb55ca0905063aee40029b0218560ac4e8de"
+  },
+  "WAC_EMP_643NM_E300S0450_304P": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/EXTRAS/BROWSE/WAC_EMP/WAC_EMP_643NM_E300S0450_304P.TIF",
+    "created": "2020-08-31T12:38:09",
+    "sha256": "56ada51c182ce30d732e0f9e1bc8c106df3eeb0bd82227004926cb34d1be9e82"
+  },
+  "WAC_EMP_643NM_E300S1350_304P": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/EXTRAS/BROWSE/WAC_EMP/WAC_EMP_643NM_E300S1350_304P.TIF",
+    "created": "2020-08-31T12:38:10",
+    "sha256": "f84d62da24b27dd680b83b1d5bb29aec5cc8243241609f14b9636ee20dcb2c78"
+  },
+  "WAC_EMP_643NM_E300S2250_304P": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/EXTRAS/BROWSE/WAC_EMP/WAC_EMP_643NM_E300S2250_304P.TIF",
+    "created": "2020-08-31T12:47:55",
+    "sha256": "cc1dc2f958140a14600283d875bd4fb3d84a274ba07a799e9bcef8c7fa7cec32"
+  },
+  "WAC_EMP_643NM_E300S3150_304P": {
+    "url": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/EXTRAS/BROWSE/WAC_EMP/WAC_EMP_643NM_E300S3150_304P.TIF",
+    "created": "2020-08-31T12:46:31",
+    "sha256": "9ca0402d4996a94f50e3c43451feebd72188c7db8e5b02ccddb0406fee609d77"
+  }
+}

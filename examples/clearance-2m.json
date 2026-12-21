@@ -1,0 +1,67 @@
+{
+  "schema": "lunar-base-2",
+  "version": "1.7-preview",
+  "facilities": [
+    {
+      "id": "demo-hab",
+      "name": "Habitat",
+      "role": "habitat",
+      "lat": -89.4399,
+      "lon": 222.8524,
+      "mast": 2,
+      "fixed": true
+    },
+    {
+      "id": "demo-array",
+      "name": "Solar array",
+      "role": "power",
+      "lat": -89.44309842583218,
+      "lon": -136.22295185191155,
+      "mast": 2,
+      "areaM2": 20,
+      "fixed": true
+    }
+  ],
+  "settings": {
+    "rfEnabled": false,
+    "requireDsn": false,
+    "footprintM": 100,
+    "frequencyGHz": 2.2,
+    "txPowerW": 5,
+    "txGainDbi": 20,
+    "rxGainDbi": 20,
+    "earthRxGainDbi": 55,
+    "noiseK": 300,
+    "rateKbps": 100,
+    "requiredEbN0Db": 10,
+    "implementationLossDb": 3,
+    "days": 30,
+    "stepMinutes": 60,
+    "loadKW": 1,
+    "efficiency": 0.25,
+    "derate": 0.8,
+    "batteryKWh": 250,
+    "initialSoc": 0.2,
+    "chargeEfficiency": 0.95,
+    "dischargeEfficiency": 0.95,
+    "reserveSoc": 0.2,
+    "maxLinkKm": 2,
+    "exclusionKm": 2,
+    "cableLossPerKm": 0.005,
+    "requireEarth": false,
+    "maxOutageHours": 24,
+    "maxSlopeDeg": 90,
+    "panelMode": "tracking",
+    "solarFlux": 1361
+  },
+  "start": 1794614400000,
+  "criteria": {
+    "minSunFrac": 0.5,
+    "earthMaskDeg": 0,
+    "observerM": 2
+  },
+  "radiusKm": 2,
+  "maxTowerM": 50,
+  "report": null,
+  "note": "Selected Connecting Ridge clearance example. Evaluate after loading. Earth and slope gates relaxed. Mast height has no structural qualification."
+}

@@ -1,0 +1,18 @@
+.v1-scene .measure-toggle { display:inline-flex; gap:6px; align-items:center; justify-content:center }
+.v1-scene .measure-toggle[aria-pressed=true] { color:#e0fbff; background:#334d63 }
+.v1-scene canvas.measure-target { cursor:crosshair }
+.lunar-ruler { position:absolute; inset:0; z-index:4; pointer-events:none }
+.lunar-ruler[hidden] { display:none }
+.lunar-ruler path { fill:none; stroke-linecap:round; stroke-linejoin:round; stroke:#0c1825; stroke-width:4.5 }
+.lunar-ruler path + path { stroke:#b5efff; stroke-width:2.25 }
+.lunar-ruler circle { stroke:#101c29; stroke-width:2; fill:#e1fbff }
+.lunar-ruler circle + circle { fill:#d7c6ff }
+.lunar-ruler .measure-card { position:absolute; top:58px; left:50%; transform:translateX(-50%); display:flex; gap:16px; align-items:center; pointer-events:auto; border:1px solid #687f94; border-radius:5px; background:#111b26ee; padding:6px 7px 6px 12px; box-shadow:0 2px 12px #0003; color:#f5fbff; white-space:nowrap }
+.measure-card output { display:block; font-size:16px; line-height:1.2; font-variant-numeric:tabular-nums; font-weight:500 }
+.measure-card small { display:block; color:#b6ccdd; font-size:12px }
+.v1-scene .measure-card button { color:#d6edfc; background:transparent; padding:2px 7px; font:20px/1.2 sans-serif }
+.v1-scene .measure-card button:hover { background:#32485a }
+@container (max-width:540px) { .measure-toggle span {display:none} .lunar-ruler .measure-card {left:12px;transform:none;top:53px} }
+.lunar-ruler .measure-card { gap:8px; max-width:calc(100% - 24px) }
+.lunar-ruler circle:first-child { fill:#87e2ff; stroke-width:2.5 }
+.lunar-ruler .undo:disabled { opacity:.3 }

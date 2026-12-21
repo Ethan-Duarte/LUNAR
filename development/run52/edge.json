@@ -1,0 +1,34 @@
+{
+  "events": [
+    {
+      "name": "polar-site",
+      "terrain": [
+        {
+          "lola": "ready",
+          "ppd": "256",
+          "cameraLat": "-84.3",
+          "cameraLon": "2.359351777002368e-15",
+          "text": "LOLA 256 px/\u00b0 \u00b7 Following camera"
+        }
+      ],
+      "unique": 21,
+      "pins": 1
+    },
+    {
+      "name": "edge",
+      "terrain": [
+        {
+          "lola": "ready",
+          "ppd": "256",
+          "cameraLat": "-84.3",
+          "cameraLon": "2.359351777002368e-15",
+          "text": "LOLA 256 px/\u00b0 \u00b7 Following camera"
+        }
+      ],
+      "unique": 21,
+      "pins": 1
+    }
+  ],
+  "errors": [],
+  "version": "158.0.8127.0"
+}

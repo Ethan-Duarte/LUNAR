@@ -1,0 +1,48 @@
+{
+  "events": [
+    {
+      "name": "initial",
+      "terrain": [],
+      "unique": 0,
+      "pins": 0
+    },
+    {
+      "name": "orbital",
+      "terrain": [],
+      "unique": 0,
+      "pins": 0
+    },
+    {
+      "name": "no-marker",
+      "terrain": [],
+      "unique": 0,
+      "pins": 0
+    },
+    {
+      "name": "at-site",
+      "terrain": [],
+      "unique": 0,
+      "pins": 1
+    },
+    {
+      "name": "panned",
+      "terrain": [],
+      "unique": 0,
+      "pins": 1
+    },
+    {
+      "name": "base",
+      "terrain": [],
+      "unique": 0,
+      "pins": 0
+    },
+    {
+      "name": "pole",
+      "terrain": [],
+      "unique": 0,
+      "pins": 0
+    }
+  ],
+  "errors": [],
+  "version": "158.0.8127.0"
+}

@@ -1,0 +1,22 @@
+.v1-scene[data-photo=true] > :not(.v1-canvas) {display:none!important}
+.v1-scene[data-photo=true] .lunar-ruler {display:none}
+.a11 {position:absolute;inset:0;z-index:10;overflow:hidden;touch-action:none;color:#eef6ff;user-select:none}
+.a11 img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.a11-top,.a11-info {position:absolute;left:14px;padding:9px 11px;background:#0c151feb;border:1px solid #536173;border-radius:5px;max-width:calc(100% - 28px);font-size:13px;line-height:1.55}
+.a11-top {top:14px;display:grid;gap:6px}
+.a11-info {bottom:14px;font-variant-numeric:tabular-nums}
+.a11-info small {color:#bad0df}
+.a11-row {display:flex;align-items:center;gap:6px}
+.a11-row input {min-width:55px;flex:1;width:115px;accent-color:#addef5}
+.v1-scene .a11-row button {padding:4px 8px;font-size:12px;background:#263443;color:#e4f3fb}
+.v1-scene .a11-row button[aria-pressed=true] {background:#c4dded;color:#0c1f32}
+.v1-scene .a11-row .a11-exit {margin-left:auto}
+.v1-scene .a11-row strong {font-weight:500;margin-right:5px}
+@container (max-width:460px) {
+ .a11-info,.a11-top {left:6px;max-width:calc(100% - 12px);padding:6px 8px;font-size:11px}
+ .a11-row {gap:4px}
+ .a11-top {top:6px}
+ .a11-info {bottom:6px}
+}
+.v1-scene .a11-row :disabled {opacity:.44}
+.a11-row input[type=range] {margin:0 3px;cursor:pointer}

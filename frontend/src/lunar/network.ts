@@ -27,6 +27,17 @@ export function validateFacilityIds(facilities: readonly Facility[]) {
   }
 }
 
+// Use the same canonical IDs as validateFacilityIds and a locale-independent
+// order. The first habitat in this order anchors the shared cable model.
+export function facilityOrder(a: Facility, b: Facility) {
+  const left = a.id.trim().normalize("NFC"), right = b.id.trim().normalize("NFC");
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
+export function primaryHabitat(facilities: readonly Facility[]) {
+  return facilities.filter(f => f.role === "habitat").sort(facilityOrder)[0];
+}
+
 export function distanceKm(
   a: Pick<Facility, "lat" | "lon">,
   b: Pick<Facility, "lat" | "lon">,
@@ -89,6 +100,15 @@ export function layoutGeometry(
     conflicts,
   };
 }
+export interface ClearanceSampling {
+  method: "nested-chord-1";
+  coarseStepM: number;
+  stepM: number;
+  coarseMinM: number | null;
+  refinedMinM: number | null;
+  issue: "sign-change" | "missing-terrain" | "step-limit" | null;
+}
+
 export function lineOfSight(
   a: Facility,
   b: Facility,
@@ -114,29 +134,50 @@ export function lineOfSight(
   // or a tolerance for negative clearance on any nonzero segment.
   if (length === 0)
     return { status: "clear" as const, pathKind: "coincident" as const, minClearanceM: null, samples: 0 };
-  const steps = Math.min(10000, Math.max(2, Math.ceil(length / 0.02)));
-  let min = Infinity;
+  // Use the same arithmetic in either endpoint order, including grazing links.
+  const reverse = p[0] > q[0] || (p[0] === q[0] &&
+    (p[1] > q[1] || (p[1] === q[1] && p[2] > q[2])));
+  const [from, to] = reverse ? [q, p] : [p, q];
+  const coarse = Math.min(10000, Math.max(2, Math.ceil(length / 0.02)));
+  // Retain every original interior sample, adding up to nine per interval.
+  // This limits interpolation spacing, never the source DEM's uncertainty.
+  const subdivisions = Math.min(10, Math.max(1, Math.ceil(length * 500 / coarse)));
+  const steps = coarse * subdivisions;
+  const coarseStepM = length * 1000 / coarse, stepM = length * 1000 / steps;
+  let coarseMin = Infinity, min = Infinity, missing = false, coarseMissing = false;
   for (let i = 1; i < steps; i++) {
     const t = i / steps,
-      v = p.map((x, k) => x + (q[k] - x) * t),
-      r = Math.hypot(...v),
-      h = sourceHeight(
-        terrainAt(
-          (Math.asin(v[2] / r) * 180) / Math.PI,
-          (Math.atan2(v[1], v[0]) * 180) / Math.PI,
-        ),
-        v[0] / r,
-        v[1] / r,
-        v[2] / r,
-      );
-    if (!Number.isFinite(h))
-      return { status: "unknown" as const, minClearanceM: null, samples: i };
-    min = Math.min(min, (r - R_KM) * 1000 - h);
+      x = from[0] + (to[0] - from[0]) * t,
+      y = from[1] + (to[1] - from[1]) * t,
+      z = from[2] + (to[2] - from[2]) * t,
+      r = Math.hypot(x, y, z);
+    const grid = typeof source === "function" ?
+      source(Math.atan2(z, Math.hypot(x,y))*180/Math.PI, Math.atan2(y,x)*180/Math.PI) : source;
+    const h = r > 0 ? sourceHeight(grid, x/r, y/r, z/r) : NaN;
+    const original = i % subdivisions === 0;
+    if (!Number.isFinite(h)) {
+      missing = true;
+      if (original) coarseMissing = true;
+      continue;
+    }
+    const clearance = (r - R_KM) * 1000 - h;
+    if (original) coarseMin = Math.min(coarseMin, clearance);
+    min = Math.min(min, clearance);
   }
+  const sampling: ClearanceSampling = {
+    method: "nested-chord-1", coarseStepM, stepM,
+    coarseMinM: coarseMissing ? null : coarseMin,
+    refinedMinM: missing ? null : min,
+    issue: missing ? "missing-terrain" :
+      coarseMin >= 0 && min < 0 ? "sign-change" :
+      min >= 0 && length > 200 ? "step-limit" : null,
+  };
+  // A disputed clear path must not carry electrical power or relay traffic.
   return {
-    status: min < 0 ? ("blocked" as const) : ("clear" as const),
-    minClearanceM: min,
+    status: sampling.issue ? ("unknown" as const) : min < 0 ? ("blocked" as const) : ("clear" as const),
+    minClearanceM: sampling.issue ? null : min,
     samples: steps - 1,
+    sampling,
   };
 }
 export function simultaneous(flags: boolean[][]) {

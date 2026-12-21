@@ -46,7 +46,7 @@ export function NearbyTerrain({site,sourceOf,criteria}: {
       <p>{rows.some(([,a,b])=>a!==b)
         ? "Sampling changes at least one interval. Small differences may round away."
         : "Both spacings give the same shares here."} The main study and exports keep the 20 m step.</p>
-      <RegionalEarth lat={horizon.lat} lon={horizon.lon} />
+      <RegionalEarth lat={horizon.lat} lon={horizon.lon} height={horizon.observerHeightM} source={sourceOf(horizon.lat,horizon.lon)} />
     </section>}
   </details>
 }

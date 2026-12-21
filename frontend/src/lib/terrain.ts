@@ -58,6 +58,8 @@ export interface PatchIndex {
   patches: PatchEntry[]
 }
 export interface HeightSource {
+  /** Optional worker-local verified grid for native link calculations. */
+  sampleWorld?: (x:number,y:number,z:number)=>number
   terrains: Terrain[]
   global: GlobalDem | null
 }
@@ -104,6 +106,7 @@ export function sampleDir(terrain:Terrain,x:number,y:number,z:number):number{
  return sampleXY(terrain,scale*(x*frame.ax[0]+y*frame.ax[1]+z*frame.ax[2]),scale*(x*frame.ay[0]+y*frame.ay[1]+z*frame.ay[2]))
 }
 export function sourceHeight(source:HeightSource,x:number,y:number,z:number):number{
+ if(source.sampleWorld)return source.sampleWorld(x,y,z)
  for(const terrain of source.terrains){const value=sampleDir(terrain,x,y,z);if(Number.isFinite(value))return value}
  return source.global?globalHeightAt(source.global,Math.asin(Math.max(-1,Math.min(1,z)))*180/Math.PI,Math.atan2(y,x)*180/Math.PI):NaN
 }

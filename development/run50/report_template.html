@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUNAR · What the horizon hides</title><style>
+*{box-sizing:border-box}body{margin:0;background:#10151d;color:#e3ebf5;font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav,header{max-width:1020px;margin:auto;padding:20px clamp(14px,4vw,50px)}header{padding-top:42px;padding-bottom:14px}header p{max-width:710px}
+h1,h2,h3,p{margin:0 0 16px}h1{font:normal clamp(34px,6vw,66px)/1.12 Georgia,serif;letter-spacing:-.03em}h2{font-size:clamp(22px,4vw,29px);line-height:1.18;letter-spacing:-.025em}h3{font-size:18px;margin-top:22px}
+small,.dim{font-size:13px;color:#a7b8c9}strong{color:#bcddfa}a{color:#a6d6ff;text-underline-offset:4px}nav{border-block:1px solid #2e404f;display:flex;flex-wrap:wrap;gap:12px 28px;font-size:14px}nav a{text-decoration:none}section{margin-bottom:30px;padding-block:15px 30px;border-bottom:1px solid #314252}
+.stamp{font-size:11px;text-transform:uppercase;letter-spacing:.17em;font-weight:600;color:#9ccdf5}
+input,button,select{background:#202d3a;color:#ecf2ff;border:1px solid #42576b;border-radius:5px;padding:9px;font:inherit;max-width:100%;cursor:pointer}label{font-size:14px}
+label select{display:block;margin-top:6px}button:hover,button:focus,select:focus{border-color:#bde5ff}
+.actions,.measures{display:flex;flex-wrap:wrap;gap:12px 22px;margin:22px 0;align-items:end}
+.measures{align-items:start;gap:12px 32px}.measures div{display:grid;font-size:13px;color:#bdd2e2}.measures b{color:#ecf4ff;font-size:24px;font-weight:500}
+.graph{background:#141e2a}svg{display:block;width:100%;height:auto}circle{cursor:pointer}circle:hover{stroke:white;stroke-width:3}svg text{font:13px system-ui;fill:#bdcde0}
+.note{padding:14px 16px;background:#17232e;border-left:3px solid #93dddb;margin:12px 0}#readout b{color:#a9d9f8}
+table{width:100%;border-collapse:collapse;margin-bottom:15px;font-size:14px}th,td{padding:8px 4px;text-align:right;border-bottom:1px solid #314252}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:#b3c5d9}
+.patch{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:16px;margin-block:16px}.pixels{display:grid;gap:2px;grid-template-columns:repeat(5,1fr);margin-block:9px}
+.pixels button{aspect-ratio:1;border-radius:0;padding:0;border:0;min-width:0;text-shadow:0 0 2px #123}
+.pixels [aria-pressed=true]{outline:2px solid white;outline-offset:-3px;box-shadow:inset 0 0 0 4px #435170}
+.teal{color:#8bdbd6}.violet{color:#d4c2f8}.value{display:block;font-size:23px}#pixel p{margin:12px 0}
+@media(max-width:650px){.patch{grid-template-columns:1fr 1fr}.patch>div:last-child{grid-column:1/-1}svg text{font-size:20px}th,td{font-size:12px}.graph{overflow:auto}.graph svg{min-width:540px}.measures b{font-size:20px}}
+</style></head><body><header><p class="stamp">LUNAR &nbsp; / &nbsp; Field Atlas &nbsp; / &nbsp; 50 &nbsp; · &nbsp; 18 Dec 2026</p>
+<h1>What the horizon hides</h1><p>A ridge close to a lunar antenna can dominate its view of Earth. And a bright patch near a shadow edge can fool a sunlight detector. Explore both effects with the measurements behind this release.</p></header>
+<nav><a href="#earth">01 &nbsp; Earth visibility</a><a href="#light">02 &nbsp; Shackleton 2</a><a href="#plan">03 &nbsp; Planning</a><a href="#sources">Sources</a></nav>
+<main><section id="earth"><h2>01 &nbsp; How much of the error comes from terrain?</h2>
+<p>The NASA map counts an hour when any part of Earth is visible. We repeated the calculation for 163,048 hours per map cell. Choose an observer and terrain grid to see how the discrepancy changes. The operational comparison keeps the mast at 2 m.</p>
+<div class="actions"><label>Map sample<select id="sample"><option>Original 185 sites</option><option>Additional 192 sites</option></select></label>
+<label>Calculation<select id="surface"><option>Atlas terrain · 2 m</option><option selected>60 m crop · 2 m</option><option>60 m crop · surface</option><option>20 m then 60 m · 2 m</option></select></label><button id="save">Export 377 cells ↓</button></div>
+<div class="measures" id="stats" aria-live="polite"></div>
+<p class="dim">Differences are percentage points (pp). A positive value means more modeled visibility than the map shows. The limits are 3 pp RMS and ±1 pp bias. Both must pass.</p>
+<div class="graph"><svg id="plot" viewBox="0 0 860 300" aria-label="Visibility difference in percentage points by map sample"></svg></div>
+<p class="dim"><span class="violet">● Nearby terrain</span> blocks the central bearing within 500 m more than half the time. <span class="teal">● Other cells.</span> Select a dot or choose a cell below.</p>
+<label>Cell identifier <select id="cell" style="display:inline"></select></label>
+<div class="note" id="readout" aria-live="polite"></div>
+<table><thead><tr><th>Calculation</th><th>Visible</th><th>Bias (pp)</th><th>Median range</th></tr></thead><tbody id="detail"></tbody></table>
+<p>For cell 10 the local ground estimate drops by 2.57 m with 60 m terrain. The modeled view moves much closer to the map. At 147 a ridge about 120 m away still dominates. Even opposing ±0.25 m elevation perturbations give 26.36–29.32% at 2 m, far above the map’s 6.004%.</p>
+<p>At 2 m, nearby terrain accounts for 88.5% of squared error on the original sample and 83.1% on the new one using the shipped crop. Counting a continuous Earth limb instead of 15 strips changes at most 28 hours per original cell on the Atlas skyline. Limb sampling cannot explain these large errors.</p>
+<p class="dim">We retained every site. The 192 new cells are at least 2 km from all earlier selections and each other, in the same reference product. The shipped crop uses regional and global terrain beyond its boundary. The separately archived full 60 m grid has slightly different results. The 2016 reference predates the 2017 terrain. Its exact epoch and receiver height are unspecified. Passing the surface control does not validate the 2 m prediction.</p></section>
+<section id="light"><h2>02 &nbsp; A shadow can still look bright</h2>
+<p>In three May sequences, the Shackleton 2 pixel crossed the brightness cutoff while a 400-point geometric model found no direct sunlight at the start, midpoint or end. Select a pixel in either view to compare it across dates. The cross marks the site.</p>
+<label>Sequence midpoint · UTC<select id="date"></select></label>
+<div class="patch"><div>WAC archive brightness<div class="pixels" id="camera"></div><small>Nonlinear display stretch</small></div>
+<div>Modeled direct Sun<div class="pixels" id="sun"></div><small>Disc area · 0 to 100%</small></div><div id="pixel" aria-live="polite"></div></div>
+<p class="dim" id="caption"></p>
+<p>On May 21 and 22, 11 of 13 other fully shaded pixels cleared the same threshold. On May 15, light mixing across the nearby edge is plausible. An exposure-motion sensitivity produced 1.82% mean exposure that day. Shifting the map one pixel worsened the rank correlation in every group. LUNAR keeps the original registration.</p>
+<p class="note"><strong>Separate November check</strong><br>On 118 classified pixels across six further scenes, local contrast agreed with the geometric model on 111, compared with 77 for the original cutoff. It withheld 32 ambiguous pixels. The original rule scored 87/150 without abstentions.</p>
+<p class="dim">Each square spans 100 m. Brightness is in archived units. A majority of nine terrain samples seeing at least half the Sun is the geometric classification. The contrast check compares each value with its patch’s 10th and 90th percentiles. Scores of 0.05 or less are shadow-like and 0.25 or more bright-like. Weak or intermediate evidence stays ambiguous. The comparison measures agreement with the model. It does not measure absolute sunlight accuracy or reconstruct the camera’s point spread.</p></section>
+<section id="plan"><h2>03 &nbsp; What changes for a base?</h2>
+<h3>Check clearance before allocating power</h3>
+<p>For the included 290 m link at Connecting Ridge, 14 interior samples gave +0.053 m clearance. At 149 samples the minimum was −0.177 m. The planner excludes that uncertain link. Raising the distant endpoint to 5 m gave +0.774 m and restored a modeled path. The 30-day example still had 49.712 kWh unmet. A clear link alone cannot guarantee power.</p>
+<h3>Move the load before sizing a larger battery</h3>
+<p>On the archived five-minute study, a 300 W task for one hour at May 20, 2027 22:40 UTC added 0.300 kWh unmet demand. The first later start passing the reserve and recovery checks was May 21 at 08:55 UTC. Adding continuous Earth contact delayed it to May 26 at 00:25 UTC. Both suggestions preserved the 1,101 earlier baseline failures. This example is separate from the hourly November demo.</p>
+<h3>Compare terrain without changing the plan</h3>
+<p>In Advanced → Observe, open Global terrain examples. Each saved example includes all four detail levels and a 2 m skyline traced at 720 bearings. In the local full-grid viewer, the same comparison uses your selected site and mast. The Atlas and native results use the same dates and thresholds. Pixels between laser footprints can contain interpolated values.</p></section>
+<footer id="sources"><p class="stamp">Methods &amp; origins</p><p><a href="https://pgda.gsfc.nasa.gov/products/69">NASA GSFC polar maps</a> · <a href="https://pgda.gsfc.nasa.gov/products/90">LOLA south pole terrain</a> · <a href="https://data.lroc.im-ldi.com/lroc/view_rdr/WAC_POLE_MOVIE_SOUTH">LROC camera frames</a> · <a href="https://data.lroc.im-ldi.com/lroc/view_rdr/WAC_POLE_ILL_TWI_SOUTH">LROC illumination processing</a> · <a href="https://imbrium.mit.edu/DATA/LOLA_GDR/CYLINDRICAL/IMG/">PDS elevation grids</a></p><p class="dim">Full calculations, file hashes, assumptions, tests and source registers accompany the Run 50 development checkpoint. All data shown here are embedded. This report models geometric visibility, not radio service, certified siting or flight operations.</p></footer></main>
+<script>
+const [points,obs]=/*VALUES*/, el=id=>document.getElementById(id)
+const sample=el('sample'), surface=el('surface'), cell=el('cell')
+const fmt=v=>(v>0?'+':'')+v.toFixed(3)
+let data,idx
+function update(reset){
+  data=sample.selectedIndex?points.slice(185):points.slice(0,185)
+  if(reset){cell.replaceChildren(...data.map(d=>new Option('#'+d[0],d[0])));cell.value=sample.selectedIndex?'203':'147'}
+  idx=4+surface.selectedIndex
+  const errors=data.map(d=>100*(d[idx][0]/163048-d[3]))
+  const mean=errors.reduce((a,b)=>a+b,0)/data.length
+  const rms=Math.sqrt(errors.reduce((a,b)=>a+b*b,0)/data.length)
+  el('stats').innerHTML='<div>RMS error<b>'+rms.toFixed(3)+'</b></div><div>Signed bias<b>'+fmt(mean)+'</b></div><div>Against both limits<b>'+(rms<=3&&Math.abs(mean)<=1?'Within':'Outside')+'</b></div>'
+  const x=i=>53+i*789/(data.length-1),y=v=>158-2.93*v
+  let svg='<rect x="53" y="'+y(3)+'" width="789" height="17.58" fill="#273948"/>'
+  for(const v of [-40,-20,0,20,40])svg+='<line x1="53" x2="842" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#405061"/><text x="11" y="'+(y(v)+5)+'">'+v+'</text>'
+  svg+='<text x="53" y="21">Model minus NASA (pp)</text><text x="53" y="294">Cell '+data[0][0]+'</text><text text-anchor="end" x="842" y="294">Cell '+data.at(-1)[0]+'</text>'
+  data.forEach((d,i)=>{const active=d[0]===Number(cell.value);svg+='<circle data-id="'+d[0]+'" cx="'+x(i)+'" cy="'+y(errors[i])+'" r="'+(active?7:3.7)+'" fill="'+(d[idx][2]>81524?'#d4c2f8':'#8bdbd6')+'" stroke="'+(active?'white':'#263948')+'"><title>Cell '+d[0]+' · '+fmt(errors[i])+' pp</title></circle>'})
+  el('plot').innerHTML=svg
+  const d=points[Number(cell.value)]
+  el('readout').innerHTML='<b>Cell '+d[0]+'</b> &nbsp; Row '+d[1]+', column '+d[2]+' &nbsp; · &nbsp; NASA '+(d[3]*100).toFixed(3)+'% &nbsp; · &nbsp; Nearby horizon '+(100*d[idx][2]/163048).toFixed(1)+'% of hours'
+  el('detail').innerHTML=Array.from(surface.options,(o,i)=>{const r=d[i+4];return '<tr><td>'+o.text+'</td><td>'+(r[0]*100/163048).toFixed(3)+'%</td><td>'+fmt((r[0]/163048-d[3])*100)+'</td><td>'+r[1]+' m</td></tr>'}).join('')
+}
+el('plot').onclick=e=>{if(e.target.dataset.id){cell.value=e.target.dataset.id;update(false)}}
+sample.onchange=()=>update(true);cell.onchange=surface.onchange=()=>update(false)
+el('save').onclick=()=>{const csv='id,row,col,reference_fraction,atlas2_hours,crop2_hours,crop0_hours,fine2_hours,total_hours\n'+points.map(d=>[...d.slice(0,4),...d.slice(4).map(x=>x[0]),163048].join(',')).join('\n')
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='LUNAR-377-cells.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+let pix=12
+const stamp=el('date')
+obs.frames.forEach((f,i)=>stamp.add(new Option(f.utc.slice(0,19).replace('T',' ')+' · '+f.source,i)))
+stamp.value='4'
+function patch(){
+ const f=obs.frames[+stamp.value]
+ for(const name of ['camera','sun']){
+  el(name).replaceChildren(...(name==='camera'?f.raw:f.visible).map((v,i)=>{
+   const b=document.createElement('button'),n=name==='camera'?Math.min(1,Math.max(0,Math.asinh(v/obs.cutoff)/Math.asinh(32))):v
+   b.style.background='color-mix(in srgb, '+(name==='camera'?'#c8c9ff':'#a8efe8')+' '+100*n+'%, #233043)'
+   b.setAttribute('aria-label',name+' cell '+(i+1));b.setAttribute('aria-pressed',i===pix);b.innerText=i===12?'+':''
+   b.onclick=()=>{pix=i;patch();el(name).children[i].focus({preventScroll:true})};return b
+  }))
+ }
+ el('pixel').innerHTML='<strong>Row '+(3098+Math.floor(pix/5))+' · Col '+(3010+pix%5)+'</strong><p><span class="value">'+f.raw[pix].toFixed(6)+'</span>'+['Ambiguous','Shadow-like','Bright-like'][1+f.contrastClass[pix]]+' contrast</p><p><span class="value">'+(f.visible[pix]*100).toFixed(1)+'%</span>'+f.votes[pix]+'/9 half-Sun votes</p>'
+ el('caption').textContent=f.frame+' · '+f.filterNm+' nm · '+f.agreement+'/25 cells agree under the original cutoff of '+obs.cutoff.toFixed(6)+'.'
+}
+stamp.onchange=patch;patch();update(true)
+</script></body></html>

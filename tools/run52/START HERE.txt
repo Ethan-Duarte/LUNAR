@@ -1,0 +1,37 @@
+LUNAR   /   Camera terrain   /   Run 52
+
+For the extracted LUNAR-Global-Run51 kit. Keep this update outside public-site.
+No new elevation files, conversion, npm, Git or publication are needed for local use.
+
+1. Stop 02-Preview with Ctrl+C and close its browser tab.
+2. Extract this update to its OWN folder. Double-click Update.bat.
+3. Select your EXISTING LUNAR-Global-Run51 folder containing 02-Preview.bat.
+   Selecting its public-site folder also works. The folder keeps its old name.
+4. Wait for "Viewer Run 52 verified". Launch the original 02-Preview.bat.
+   Open its normal URL without any ?lola option. Press Ctrl+F5.
+5. Select Globe. Drag to a sunlit area outside the south polar region and zoom
+   close to the ground. Do not place a marker. After the first blocks arrive the
+   lower-left status reads "LOLA 256 px/degree" (degree symbol) and "Following
+   camera". Rotate the globe or pan in Surface. Allow detail to fill in.
+   No need to repeat 01-Prepare on a previously prepared site.
+
+The overview stays light. The 3D viewer streams the area around the camera.
+Distant terrain can remain softer, especially toward the horizon. The south
+pole's finer 80 m grid and local charts take precedence. The observation point
+and its calculations do not move when you pan. A terrain comparison still
+requires an observer. The flat map and offline HTML use their existing data.
+
+Restore.bat puts back the original viewer. Select the same folder with the
+preview stopped. The updater checks known file hashes before changing viewer
+assets and ignores the raw data. Leave the 51 and 52 subfolders together.
+If the folder has custom edits, keep them and use a clean kit or the source.
+If Python's launcher or the picker is unavailable, use PowerShell here with the
+same interpreter you used to prepare Run 51.
+
+  $root = Read-Host 'Existing folder containing 02-Preview.bat'
+  python -B .\update.py --root "$root"
+
+Append --restore for rollback. To verify all data from the existing kit folder
+use python -B .\tools\public_setup.py verify. The preview uses localhost.
+To update an already hosted site, publish only the verified public-site again
+to the same project when ready. This update does not publish anything.

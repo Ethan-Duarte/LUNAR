@@ -1,12 +1,20 @@
-# Working with GitHub Desktop
+# GitHub Pages · Run 57
 
-The repository root contains frontend, engine, qa, tools and the .github folder. Keep the existing Git checkout and preserve all private edits. The source archive excludes the .git directory.
+Use [the GitHub edition guide](GITHUB_RUN57.md) for this archive. It includes the prepacked Pages terrain. The following older instructions refer only to the original full-viewer source.
 
-For this release, start from a clean copy of main at fcd2ca21d15139508def92629033a7b39a76c09a. Create a branch named review/run49. Apply the supplied binary patch from the repository root, or copy the contents of the LUNAR source folder including dotfiles into that clean branch. Use one method only. The patch handles these four retired paths. With a manual copy remove them explicitly.
+# Review Run 57 in GitHub Desktop
 
-- `frontend/public/data/globe/moon_dem_4k.png`
-- `frontend/public/data/patches/crest_reference.json`
-- `frontend/public/data/patches/patch_testvectors.json`
-- `frontend/public/data/terrain/horizon_testvectors.json`
+The [public site kit](PUBLIC_LOLA.md) works separately. No Git change is required to use the public Cloudflare link.
 
-Review the diff, including retired files, before committing. Run the checks in TESTING.md. Push the review branch only when ready. Pushes to main and next can deploy GitHub Pages. The next branch publishes a preview alongside the main build. Opening a pull request runs tests and a build. A separate manual workflow runs the Earth comparison.
+1. In History check your current baseline. The observed [GitHub main](https://github.com/Ethan-Duarte/LUNAR/commit/b28654ff5edd2c15a253e7ca24b0d056e282fcd5) is Run 49. Runs 50, 51, 52, 53, 54, 55 and 56 are also supported. Save newer edits separately. Use a clean review branch such as review/run57.
+2. Extract LUNAR-Source-Run57.zip **elsewhere**. Copy the contents inside LUNAR including .github and other dotfiles over the checkout root only if your baseline matches. The overlay includes Runs 50 through 57. It only adds and updates files. Preserve .git and all local data. If the branch has advanced, reconcile changes in a separate review copy before updating your branch.
+3. Alternatively, for a clean Run 56 checkout only (Git tree 3772a06399d376fa420ee79a18fe015a56f60d08), use the smaller patch beside the repository. Apply one method only.
+
+~~~powershell
+git apply --check --index ..\LUNAR-Run56-to-57.patch
+if ($LASTEXITCODE -ne 0) { throw 'Check the baseline and local edits.' }
+git apply --index ..\LUNAR-Run56-to-57.patch
+~~~
+
+4. Review changes and [test the build](TESTING.md). Keep the public-site output, generated kit, original IMG files and private checkpoint outside Git. Follow [optional GitHub configuration](PUBLIC_LOLA.md) if you want the GitHub-hosted viewer to use the same terrain.
+5. Review before publication. Pushes to main and next can publish through the existing workflow.

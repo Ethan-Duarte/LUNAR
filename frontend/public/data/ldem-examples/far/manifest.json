@@ -1,0 +1,42 @@
+{
+  "format": "lunar-lola-v1",
+  "ppd": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "size": 256,
+  "gutter": 1,
+  "scale": 0.5,
+  "radius": 1737400,
+  "encoding": "int16-le",
+  "frame": "Mean Earth/Polar Axis of DE421",
+  "origin": "0E,90N",
+  "registration": "pixel centres. eastward columns and southward rows",
+  "downsample": "uniform native DN block mean, nearest integer ties to even",
+  "source": "NASA PDS / LRO LOLA LDEM_256 V4.0 (2019-06-03)",
+  "verification": "sha256-md5-controls",
+  "imageSha256": {
+    "LDEM_256_00N_90N_000_180": "8822ac3e638c2444a4fe2eb1bb9333f1590c06faffff29072eb9cc8c228dcbe5",
+    "LDEM_256_00N_90N_180_360": "eff75fbb6bd02d9e1c5ac0737f584ce7816665cdac32c609fbeec925aa352c95",
+    "LDEM_256_90S_00S_000_180": "cfd0209ec4a4ae53e5b43fc74fcab5d9538fe1f0b33268dca58b4d8f725b7998",
+    "LDEM_256_90S_00S_180_360": "3d73bceea5897d484b44133294ae98787a6250da860cb760e15eca581badc188"
+  },
+  "tiles": {
+    "32/22/9": "631bdec5c949e1de40ef32c3a19dbb416d82f3d74e34841fa6ecbc74d807f178",
+    "32/22/10": "d5994175763f9d647bad64dac4d949cf6b252313c9393c67c5e7b304d3ef830e",
+    "64/44/19": "a87eb86d3e0dd70a10788a4498f3a10d9025aa74e8fa1b5d98d5f263480ac76c",
+    "64/45/19": "9cefa02f15af3a274ce79f61da0960ca5da26d4ec98d1f24fb24f5f161bd3b09",
+    "64/44/20": "de085c4c0ddee421ad1838199052d590c64960c6d2ea215fcae05abb8d3a5476",
+    "64/45/20": "259889c59c2c0e8077e1aeb7d8d5c2864aaec5119dbcc5ad60e7de2db83be991",
+    "128/89/39": "5d257a1b45b77e4d5633af292c6a6c2f0bae55754042aa7fa404dbbec279e0ea",
+    "128/90/39": "1d4df6a1d9b74370cdd09ab8684b8fe43b247e07cec29afc8b932561a07bdc63",
+    "128/89/40": "23d8cc3c730b60ceb81911ecbb7dc72412c7ce9e9804ea307d9339ccfb8df826",
+    "128/90/40": "b2ca2dc4ff9a34c63e486a07586cc8ad4d0a1773f2336b810de7e83cf7bb8088",
+    "256/179/79": "c090ff764b8e550eb29d83e34ff6467fd56b1a99f874a08fb352947d082541df",
+    "256/180/79": "1940ceb26b8903bc86ab6fecc38e6895f5a9b455465f38ad3a573b1ccca353b2",
+    "256/179/80": "4628d80612205ceced36d4f0a87183577754a6e7725ef12f1e542eee0c63119c",
+    "256/180/80": "3a7c110bf0966259496fa37e3b3855f3093738ba3caeae1b3d719dba94225190"
+  }
+}

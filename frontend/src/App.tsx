@@ -1,3 +1,5 @@
+import {Migration} from './ui/Migration'
+import {GITHUB_EDITION,PPD} from './world/identity'
 import {readAsset} from './lib/assets'
 // LUNAR interface. Rendering and browser-calculation replacements: V1.8–V1.9.
 // Current data and development provenance: NOTICE.
@@ -25,10 +27,12 @@ import {
   type PatchIndex,
 } from "./lib/terrain";
 import { globalHeightAt } from "./lib/globalDem";
+import {publicBase} from "./world/reader";
+import { GridComparison } from "./ui/GridComparison";
 import { NearbyTerrain } from "./ui/NearbyTerrain";
 import { ANY_EARTH_EPS } from "./lib/windows";
 import { ObserverHorizon } from "./lunar/ObserverHorizon";
-import { unit } from "./lib/geo";
+import { unit,upVector } from "./lib/geo";
 import { computeSeries, eclipseFactor } from "./lib/windows";
 import { SUN_RULES } from "./lib/assumptions";
 import { Availability, ObservationMetrics } from "./ui/ObservationMetrics";
@@ -37,9 +41,16 @@ import { rankWindows, windowStats } from "./lib/landing";
 import { loadFinderGrid, runFinder, type FinderGrid } from "./lib/finder";
 import { Globe } from "./scene/Globe";
 import { MoonTerrain } from "./scene/MoonTerrain";
+import {northHeight} from './scene/north'
+import {WatchView,usePlanet} from "./scene/usePlanet";
+import {ViewportGlobe,bestSurvey,enhancements,surfaceMetres} from "./scene/ViewportGlobe";
+import {ROAM, polarDistance, POLAR_KEEP, inChart} from "./scene/roaming";
+import { exampleGrid, localEnabled, useLolaSurface } from "./scene/useLolaSurface";
 import { FlatAtlas } from "./scene/FlatAtlas";
 import { MoonCanvas } from "./scene/MoonCanvas";
 import { LunarCamera as Rig } from "./scene/LunarCamera";
+import {SiteCamera,PhotoTools,type Frame as Exposure,type PhotoMode} from "./scene/ApolloPhoto";
+import {MeasureButton,MeasureOverlay,MeasureInput} from "./scene/Measure";
 import { MovingDetail } from "./scene/MovingDetail";
 import { SkyBodies } from "./scene/SkyBodies";
 import { useGlobeMap, useGlobeRelief, type Cut } from "./scene/shading";
@@ -74,6 +85,9 @@ const cut = (t: Terrain): Cut => ({
   halfKm: t.levels[0].xMax / 1000,
 });
 const MissionScene=lazy(()=>import("./lunar/MissionScene").then(m=>({default:m.MissionScene})));
+function entry(frame:Exposure):PhotoMode{
+  return {frame,step:frame==='5961'?0:100,texture:null,failed:false}
+}
 export default function App() {
   const [ephem, setEphem] = useState<Ephem | null>(null),
     [terrain, setTerrain] = useState<Terrain | null>(null),
@@ -82,11 +96,18 @@ export default function App() {
     [missions, setMissions] = useState<Mission[]>([]),
     [error, setError] = useState("");
   const [pendingDaylight,setPendingDaylight]=useState<string|null>(null);
+  const [tilted,setTilted]=useState(false);
+  useEffect(()=>{
+    const onAngle=(e:Event)=>setTilted((e as CustomEvent<number>).detail>.001)
+    window.addEventListener('lunar-angle',onAngle)
+    return ()=>window.removeEventListener('lunar-angle',onAngle)
+  },[])
   const [missionInfoOpen,setMissionInfoOpen]=useState(true);
   const [sceneMissionId,setSceneMissionId]=useState<string|null>(null);
   const [guideHost,setGuideHost]=useState<HTMLDivElement|null>(null);
   const educationRef=useRef<HTMLDivElement>(null);
   const [daylightNote,setDaylightNote]=useState("");
+  const [daylightShownAt,setDaylightShownAt]=useState<number|null>(null);
   const [educationId,setEducationId]=useState<string|null>(null);
   const [tab, setTab] = useState("analyze"),
     [advanced, setAdvanced] = useState(false),
@@ -97,6 +118,14 @@ export default function App() {
     [finderGrid, setFinderGrid] = useState<FinderGrid | null>(null),
     [finderError, setFinderError] = useState("");
   const [flat,setFlat] = useState(()=>new URLSearchParams(window.location.search).get("map")==="1");
+  const [photoMode,setPhotoMode]=useState<PhotoMode|null>(()=>{
+    const requested=new URLSearchParams(window.location.search).get('apollo')
+    return requested==='5961'||requested==='5962'?entry(requested):null
+  })
+  function openPhoto(){
+    setSceneMissionId(null)
+    setPhotoMode(entry('5961'))
+  }
   const [clearView,setClearView] = useState(false);
   const [tracksOpen,setTracksOpen] = useState(false);
   const [baseReport,setBaseReport] = useState<HeightReport|null>(null);
@@ -282,11 +311,51 @@ export default function App() {
   const sceneSource=useMemo(()=>sceneMission?sourceOf(sceneMission.lat,sceneMission.lon):null,[sceneMission,sourceOf]);
   useEffect(()=>{if(tab!=="sites")setSceneMissionId(null)},[tab]);
   useEffect(()=>setDaylightNote(""),[active?.pin.id]);
-  function findObserverDaylight(){if(!active||!ephem)return;const next=findDaylight(ephem,active.horizon,active.hM,t);if(next===null){setDaylightNote("No fully clear solar-disc sample found in the next 60 days within the ephemerides.");return}useStore.getState().setPlaying(false);useStore.getState().setTime(next);setDaylightNote(active.pin.label+" daylight sample: "+date(next).replace("T"," ")+" UTC. Hourly search; study dates unchanged.")}
+  function findObserverDaylight(){if(!active||!ephem)return;const next=findDaylight(ephem,active.horizon,active.hM,t);setDaylightShownAt(next??t);if(next===null){setDaylightNote("No fully clear solar-disc sample found in the next 60 days within the ephemerides.");return}useStore.getState().setPlaying(false);useStore.getState().setTime(next);setDaylightNote(active.pin.label+" daylight sample: "+date(next).replace("T"," ")+" UTC. Hourly search; study dates unchanged.")}
   useEffect(()=>{if(!pendingDaylight||!active||!ephem)return;const m=missions.find(m=>m.id===pendingDaylight);if(m&&Math.abs(active.pin.lat-m.lat)<1e-6&&Math.abs(((active.pin.lon-m.lon+540)%360)-180)<1e-6){setPendingDaylight(null);findObserverDaylight()}},[pendingDaylight,active,ephem]);
   const bodies = ephem ? bodyVectors(ephem, t) : null;
-  const shown = wanted.map(id=>patches[id]).filter((v):v is Terrain=>!!v&&v.render!==false);
+  const charts=useMemo(()=>wanted.map(id=>patches[id]).filter((v):v is Terrain=>!!v&&v.render!==false),[wanted,patches]);
   const surfaceFocus = active && (view === "site" || view === "approach") ? {lat:active.pin.lat,lon:active.pin.lon} : undefined;
+  const endpoint=publicBase()
+  const localMode = !!endpoint || localEnabled(window.location,!!window.lunarArchive)
+  const example = !localMode && active ? exampleGrid(active.pin.lat,active.pin.lon):""
+  const enabled=endpoint&&!flat&&!sceneMission&&["natural","slope","elevation"].includes(layer)?endpoint:""
+  const building=enabled
+  const rulerHost=useRef<HTMLDivElement>(null)
+  const rulerButton=useRef<HTMLButtonElement>(null)
+  const planet=usePlanet(building)
+  const [photoLabel,setPhotoLabel]=useState("")
+  const frame=building&&relief?planet.frame:undefined
+  const extra=useMemo(()=>enhancements(terrain,charts),[terrain,charts])
+  const best=frame?bestSurvey(frame.view,extra,frame.surface.ppd):-1
+  const local = useLolaSurface(
+    endpoint || flat || sceneMission || tab === "base" ? undefined : surfaceFocus,
+    relief?.dem ?? null, detail.globe, active?.tier !== "global", terrain, charts,
+  );
+  const localTile = local?.tile;
+  // The existing polar renderer owns its whole chart, including the
+  // shadow rays that travel beyond the finer patch in its foreground.
+  const polarSpan=localTile?.kind===ROAM?polarDistance(...localTile.frame.up):Infinity
+  const reach=(localTile?.levels[0].xMax??0)*1.55
+  const polarEdge=terrain?.levels[0].xMax??0
+  const inset=polarSpan-reach<polarEdge?localTile:undefined
+  const outside=localTile&&(!inset||polarSpan+reach>=polarEdge-1500)
+  const shown = outside ? [...charts,localTile] : charts;
+  // Keep the numerical source, saved pin heights and planner separate.
+  const displayElevation = useCallback((a:number,b:number) => {
+    if(frame&&relief){
+      const live=planet.active.current
+      const k=live?bestSurvey(planet.live.current,extra,live.surface.ppd):-1
+      return surfaceMetres(live?.surface??null,k<0?[]:[extra[k]],relief.dem,a,b,relief.cap)
+    }
+    if(building&&relief)return northHeight(relief.cap,a,b,globalHeightAt(relief.dem,a,b))
+    if(localTile?.kind===ROAM){
+      const d=upVector(a,b)
+      if(polarDistance(...d)<=POLAR_KEEP||inChart(charts,...d))return elevation(a,b)
+    }
+    const height = localTile ? heightAt(localTile,a,b) : NaN;
+    return Number.isFinite(height) ? height : northHeight(relief?.cap,a,b,elevation(a,b));
+  }, [building,localTile,elevation,charts,planet.active,planet.live,frame,extra,relief]);
   useEffect(() => {
     invalidate();
   });
@@ -406,6 +475,7 @@ export default function App() {
           <span className="brand-orbit" />
           LUNAR <small>Field Atlas</small>
         </a>
+        {GITHUB_EDITION && <Migration />}
         <div className="v1-header-right">
           <span className="v1-live">
             {ready
@@ -499,6 +569,14 @@ export default function App() {
                 >
                   Place an observer
                 </button>
+                {advanced && <details className="v1-detail sample-choice">
+                  <summary>Global terrain examples</summary>
+                  <p className="v1-note">{endpoint?"Zoom or pan to load terrain automatically.":"Choose a point to see the terrain refine."} Use Find daylight if it is dark. Compare native global terrain below lets you jump to the highest clear Sun.{!localMode && " The two archived profiles use a 2 m observer."}</p>
+                  <div className="v1-actions">{[0,180].map(x=>
+                    <button key={x} disabled={!ready} onClick={()=>{setLat(10);setLon(x);locate(10,x,x?"Far side · 10° N":"Near side · 10° N")}}>
+                      {x?"Far side · 180°":"Near side · 0°"}
+                    </button>)}</div>
+                </details>}
                 {!pins.length && <div className="observing-sites">
                   <button disabled={!ready} onClick={()=>locate(-89.4399,222.8524,"Connecting Ridge")}>
                     Connecting Ridge<span>South pole · 89.44° S</span>
@@ -556,6 +634,7 @@ export default function App() {
                     </div>
                     <ObservationMetrics summary={active.summary} criteria={criteria} stepMs={active.series.stepMs} />
                     <Availability series={active.series} criteria={criteria} intervalCount={active.summary.intervalCount} />
+                    {(localMode || !!example) && <GridComparison example={example} key={[active.pin.id,active.pin.lat,active.pin.lon,observer].join("/")} site={active} />}
                     <NearbyTerrain key={active.pin.id} site={active} sourceOf={sourceOf} criteria={criteria} />
                     <details className="v1-detail">
                       <summary>Inspect horizon and mast height</summary>
@@ -879,6 +958,7 @@ export default function App() {
             {tab === "sites" && (
               <>
                 <h1>Mission catalogue</h1>
+                {!flat&&<div className="v1-actions"><button onClick={openPhoto}>Apollo 11 · Match photographs</button></div>}
                 <p>
                   Historical coordinates and announced target regions. Proposed
                   locations are approximate and reflect the supplied catalog,
@@ -910,7 +990,7 @@ export default function App() {
                           <div>
                             <button
                               disabled={!ready}
-                              onClick={() => {setEducationId(m.id);setMissionInfoOpen(true);setSceneMissionId(!flat && m.status==="landed"?m.id:null);locate(m.lat, m.lon, m.name);requestAnimationFrame(()=>educationRef.current?.scrollIntoView?.({behavior:"smooth",block:"start"}))}}
+                              onClick={() => {setEducationId(m.id);setMissionInfoOpen(true);setSceneMissionId(!flat && m.status==="landed"&&m.id!=='apollo-11'?m.id:null);if(!flat&&m.id==='apollo-11')openPhoto();else setPhotoMode(null);locate(m.lat, m.lon, m.name);requestAnimationFrame(()=>educationRef.current?.scrollIntoView?.({behavior:"smooth",block:"start"}))}}
                             >
                               Study this location ↗
                             </button>
@@ -930,7 +1010,7 @@ export default function App() {
             )}
           </div>
         </aside>
-        <section className="v1-scene" data-mission-info={tab==="sites"&&educationId&&missionInfoOpen?"open":"closed"} aria-label="Lunar terrain observatory">
+        <section className="v1-scene" data-photo={!!photoMode&&!flat&&!sceneMission} data-mission-info={tab==="sites"&&educationId&&missionInfoOpen?"open":"closed"} aria-label="Lunar terrain observatory">
           {clearView && <button className="restore-view" onClick={()=>setClearView(false)}>Show controls · H</button>}
           <div className="v1-scene-tools">
             <div className="v1-segment">
@@ -960,15 +1040,17 @@ export default function App() {
                   Surface
                 </button>
               )}
+              {!flat&&!sceneMission&&view==='globe'&&<button title="Shift + drag up or down to tilt" onClick={()=>window.dispatchEvent(new Event('lunar-tilt'))}>{tilted?'Overhead':'Horizon'}</button>}
+              {!flat&&!sceneMission&&<MeasureButton button={rulerButton}/>}
             </div>
             <button onClick={() => setHidden(!hidden)}>
               {hidden ? "Show analysis" : "Hide analysis"}
             </button>
           </div>
           {sceneMission&&sceneSource&&<InterfaceBoundary label="Mission scene"><Suspense fallback={<div className="mission-scene">Loading expedition scene…</div>}><MissionScene key={sceneMission.id} mission={sceneMission} source={sceneSource} dataBase={BASE} quality={quality} sunDirection={bodies?unit(bodies.sun):undefined} map={map} relief={relief} horizon={active&&Math.abs(active.pin.lat-sceneMission.lat)<1e-6&&Math.abs(((active.pin.lon-sceneMission.lon+540)%360)-180)<1e-6?active.horizon:undefined} eclipse={ephem?eclipseFactor(skyAt(ephem,t,sceneMission.lat,sceneMission.lon,elevation(sceneMission.lat,sceneMission.lon))):1} sun={ephem?skyAt(ephem,t,sceneMission.lat,sceneMission.lon,elevation(sceneMission.lat,sceneMission.lon)).sun:undefined} onClose={()=>setSceneMissionId(null)}/></Suspense></InterfaceBoundary>}
-          {tab==="sites"&&missions.find(m=>m.id===educationId)&&<MissionInfoPanel mission={missions.find(m=>m.id===educationId)!} open={missionInfoOpen} onToggle={()=>setMissionInfoOpen(v=>!v)} onBrowse={()=>{setHidden(false);requestAnimationFrame(()=>educationRef.current?.scrollIntoView?.({behavior:"smooth",block:"start"}))}} onDaylight={()=>{const m=missions.find(m=>m.id===educationId)!;if(!active||Math.abs(active.pin.lat-m.lat)>1e-6||Math.abs(((active.pin.lon-m.lon+540)%360)-180)>1e-6){locate(m.lat,m.lon,m.name);setPendingDaylight(m.id);return}findObserverDaylight()}}><MissionEducation key={educationId} mission={missions.find(m=>m.id===educationId)!} terrainLabel={sceneSource?sceneTerrainLabel(sceneSource,missions.find(m=>m.id===educationId)!.lat,missions.find(m=>m.id===educationId)!.lon):undefined} timeLabel={date(t).replace('T',' ')} onScene={flat ? undefined : ()=>{const m=missions.find(m=>m.id===educationId)!;locate(m.lat,m.lon,m.name);setSceneMissionId(educationId)}} onStudy={()=>{setSceneMissionId(null);const m=missions.find(m=>m.id===educationId)!;locate(m.lat,m.lon,m.name)}} onSurface={()=>{setSceneMissionId(null);const m=missions.find(m=>m.id===educationId)!;locate(m.lat,m.lon,m.name);useStore.getState().goTo({kind:'approach',lat:m.lat,lon:m.lon,hM:elevation(m.lat,m.lon)})}}/></MissionInfoPanel>}
+          {tab==="sites"&&missions.find(m=>m.id===educationId)&&<MissionInfoPanel mission={missions.find(m=>m.id===educationId)!} open={missionInfoOpen} onToggle={()=>setMissionInfoOpen(v=>!v)} onBrowse={()=>{setHidden(false);requestAnimationFrame(()=>educationRef.current?.scrollIntoView?.({behavior:"smooth",block:"start"}))}} onDaylight={()=>{const m=missions.find(m=>m.id===educationId)!;if(!active||Math.abs(active.pin.lat-m.lat)>1e-6||Math.abs(((active.pin.lon-m.lon+540)%360)-180)>1e-6){locate(m.lat,m.lon,m.name);setPendingDaylight(m.id);return}findObserverDaylight()}}><MissionEducation key={educationId} mission={missions.find(m=>m.id===educationId)!} terrainLabel={sceneSource?sceneTerrainLabel(sceneSource,missions.find(m=>m.id===educationId)!.lat,missions.find(m=>m.id===educationId)!.lon):undefined} timeLabel={date(t).replace('T',' ')} onScene={flat ? undefined : ()=>{const m=missions.find(m=>m.id===educationId)!;locate(m.lat,m.lon,m.name);if(m.id==="apollo-11")openPhoto();else setSceneMissionId(educationId)}} onStudy={()=>{setSceneMissionId(null);const m=missions.find(m=>m.id===educationId)!;locate(m.lat,m.lon,m.name)}} onSurface={()=>{setSceneMissionId(null);const m=missions.find(m=>m.id===educationId)!;locate(m.lat,m.lon,m.name);useStore.getState().goTo({kind:'approach',lat:m.lat,lon:m.lon,hM:elevation(m.lat,m.lon)})}}/></MissionInfoPanel>}
           <div className="viewer-guide-host" ref={setGuideHost}/>
-          <div className="viewer-daylight"><button id="find-observer-daylight" disabled={!active||!ephem} onClick={findObserverDaylight}>Find daylight</button>{daylightNote&&<p role="status">{daylightNote}</p>}</div>
+          <div className="viewer-daylight"><button id="find-observer-daylight" disabled={!active||!ephem} onClick={findObserverDaylight}>Find daylight</button>{daylightNote&&daylightShownAt===t&&<p role="status">{daylightNote}</p>}</div>
           <div className="v1-bearings" style={{display:sceneMission?"none":undefined}}>
             {["sun", "earth"].map((name) => (
               <span
@@ -985,15 +1067,23 @@ export default function App() {
             ))}
           </div>
           <div className="v1-canvas">
+            {!flat&&!sceneMission&&photoMode&&<PhotoTools mode={photoMode} change={setPhotoMode}/>}
+            {!flat&&!sceneMission&&<MeasureOverlay host={rulerHost}/>}
             {flat && <FlatAtlas map={map} sky={bodies}
               onPick={(a,b)=>tab==="base" ? basePick.current?.(a,b) : pin(a,b)} />}
-            {!flat && !sceneMission&&<InterfaceBoundary label="3D view"><MoonCanvas quality={quality} onUnavailable={()=>setFlat(true)}>
+            {!flat && !sceneMission&&<InterfaceBoundary label="3D view"><MoonCanvas stable={!!building} quality={quality} onUnavailable={()=>setFlat(true)}>
               <color attach="background" args={["#03060b"]} />
+              {photoMode?.texture&&<SiteCamera data={photoMode.texture} step={photoMode.step}/>}
+              <group visible={!photoMode?.texture}>
+              {frame&&relief?<ViewportGlobe signalPhoto={setPhotoLabel} frame={frame} active={planet.active} live={planet.live} extra={extra}
+                relief={relief} map={map} layer={layer} sun={unit(bodies?.sun??[1,0,0])}
+                sunRad={Math.asin(695700/(bodies?Math.hypot(...bodies.sun):149600000))}
+                onPick={(a,b)=>tab==="base"?basePick.current?.(a,b):pin(a,b)}/>:<>
               <Globe
                 sunDir={unit(bodies?.sun ?? [1, 0, 0])}
                 cuts={[
-                  ...(terrain ? [cut(terrain)] : []),
-                  ...shown.map(cut),
+                  ...(terrain&&!building ? [cut(terrain)] : []),
+                  ...(building?[]:shown.map(cut)),
                 ]}
                 map={map}
                 relief={relief}
@@ -1002,7 +1092,7 @@ export default function App() {
                   tab === "base" ? basePick.current?.(a, b) : pin(a, b)
                 }
               />
-              {terrain && (
+              {!building && terrain && (
                 <MoonTerrain
                   terrain={terrain}
                   sunDir={unit(bodies?.sun ?? [1, 0, 0])}
@@ -1016,15 +1106,17 @@ export default function App() {
                   overlays
                   focus={surfaceFocus}
                   detail={detail}
-                  cuts={shown.map(cut)}
+                  inset={inset}
+                  cuts={(inset?charts:shown).map(cut)}
                   onPick={(a, b) =>
                     tab === "base" ? basePick.current?.(a, b) : pin(a, b)
                   }
                 />
               )}{" "}
-              {shown.map((tile) => (
+              {!building && shown.map((tile) => (
                 <MoonTerrain
                   key={tile.id}
+                  cuts={tile.kind===ROAM?(inset&&terrain?[cut(terrain),...charts.map(cut)]:charts.map(cut)):undefined}
                   terrain={tile}
                   sunDir={unit(bodies?.sun ?? [1, 0, 0])}
                   sunRad={0.0047}
@@ -1040,6 +1132,7 @@ export default function App() {
                   }
                 />
               ))}
+              </>}
               {bodies && (
                 <SkyBodies sun={bodies.sun} earth={bodies.earth} tMs={t} />
               )}
@@ -1047,18 +1140,21 @@ export default function App() {
                 <BaseOverlay
                   facilities={baseFacilities}
                   links={baseLinks}
-                  elevation={elevation}
+                  elevation={displayElevation}
                   onSelect={(id) => basePick.current?.(0, 0, id)}
                 />
               )}
-              <Markers pins={pins} elevation={elevation} />
-              <Rig elevation={elevation} />
+              <Markers pins={pins} elevation={displayElevation} />
+              <Rig elevation={displayElevation} />
+              {building&&<WatchView cache={planet.cache} onView={planet.onView}/>}
+              <MeasureInput host={rulerHost} button={rulerButton} elevation={displayElevation}/>
               <MovingDetail />
               {bodies && <LunarCompass sun={bodies.sun} earth={bodies.earth} />}
+              </group>
             </MoonCanvas></InterfaceBoundary>}
           </div>
           <div className="v1-scene-bottom" style={{display:sceneMission?"none":undefined}}>
-            <span>
+            <span style={local||building ? {display:"block"} : undefined}>
               {active
                 ? active.pin.label +
                   " · " +
@@ -1071,6 +1167,19 @@ export default function App() {
                     none: "no detailed data",
                   }[active.tier]
                 : "Choose a point on the measured surface"}
+              {building&&<small role="status" data-lola={planet.error?"fallback":planet.loading||planet.refreshing||!frame?"loading":"ready"}
+                data-ppd={planet.active.current?.surface.ppd??16} data-camera-lat={planet.focus?.lat} data-camera-lon={planet.focus?.lon}
+                title={planet.error??("One display level across the view. The finest north polar grid uses "+(30720/PPD)+" m pixels. Observer analysis uses separate terrain.")}>
+                R57 · {planet.error?"Atlas · LOLA streaming unavailable":planet.loading||!frame?"Loading terrain for full view…":
+                  frame.surface.south?"South pole · Resident LOLA":best>=0?"Full view · "+extra[best].level.pixel+" m chart":"Full view · LOLA "+frame.surface.ppd+" px/°"+((planet.focus?.lat??0)>84?" · North "+(30720/frame.surface.ppd)+" m":"")}
+                {frame&&!planet.loading&&layer==="natural"&&photoLabel}
+              </small>}
+              {local && <small role="status" data-lola={local.state} data-ppd={local.ppd ?? 0}>
+                {local.ppd
+                  ? "LOLA " + local.ppd + " px/°" + " · Atlas uses 1.90 km DEM"
+                  : local.state === "fallback" ? "Atlas · LOLA unavailable" : ""}
+                {local.message && (local.ppd || local.state === "fallback" ? " · " : "") + local.message}
+              </small>}
               <small>DISPLAY SKY SIZES ENLARGED · TIMELINE AT OBSERVER</small>
             </span>
             <div className="v1-display">
@@ -1117,6 +1226,9 @@ export default function App() {
                   </option>
                 ))}
               </select>
+              {building&&<button type="button" title="Keep more terrain in memory and prefetch a wider border" aria-pressed={planet.cache} onClick={planet.flip}>
+                {planet.cache?"Large cache":"Normal cache"}
+              </button>}
             </div>
           </div>
         </section>
@@ -1165,7 +1277,7 @@ export default function App() {
           {!sceneMission && <button onClick={()=>{setHelp(false);setClearView(true)}}>Hide controls · H</button>}
           <p>Press H in the viewer to toggle controls. Escape restores them. Open Tracks to scrub sunlight, Earth visibility and evaluated base results in UTC.</p>
           {!sceneMission && <button onClick={()=>{setFlat(current=>!current);setHelp(false)}}>{flat?"Try 3D terrain":"Use 2D map"}</button>}
-          <h2>Viewer controls</h2><p>Space: play/pause · ←/→: 10 minutes · Shift + arrows: 1 hour · Home/End: scrub-range boundaries · Escape: close/cancel · ?: help. Shortcuts leave forms and focused controls alone.</p>
+          <h2>Viewer controls</h2><p>Left-drag to rotate. Shift-drag up in Globe to tilt toward the horizon, or press Horizon. Shift-drag down or press Overhead to reset. Use the wheel or pinch to zoom. Right-drag to measure, or select Measure and drag or tap two points. Click to extend. Select the first point to close a polygon and see its area on the reference sphere. Backspace undoes. Escape clears the line. Distances follow a great circle on the 1,737.4 km reference sphere and exclude slopes. Alt + right-drag pans in Surface view. Space: play/pause · ←/→: 10 minutes · Shift + arrows: 1 hour · Home/End: scrub-range boundaries · Escape: close/cancel · ?: help. Shortcuts leave forms and focused controls alone.</p>
           {[
             [
               "Observe",
