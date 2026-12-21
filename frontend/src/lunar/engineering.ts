@@ -2,7 +2,7 @@ import type {IlluminationMetrics} from './illuminationMetrics';
 import type {SkylineEvidence} from './skylineEvidence';
 // Original LUNAR preliminary engineering model. Explicit ideal shared electrical bus; not flight design.
 import { radioBudget, type RadioAssumptions } from "./radio";
-import { distanceKm, lineOfSight, validateFacilityIds, type Facility } from "./network";
+import { distanceKm, lineOfSight, facilityOrder, validateFacilityIds, type Facility, type ClearanceSampling } from "./network";
 import type { HeightSource } from "../lib/terrain";
 import { studyTimeGrid } from "./studyTime";
 export interface EngineeringSettings extends RadioAssumptions {
@@ -119,7 +119,14 @@ export function simulatePower(
     EngineeringSettings,
     "batteryKWh" | "initialSoc" | "chargeEfficiency" | "dischargeEfficiency"
   >,
+  pulse?: {startIndex: number; endExclusiveIndex: number; powerKW: number},
 ): PowerRun {
+  if (pulse && (
+    !Number.isSafeInteger(pulse.startIndex) || !Number.isSafeInteger(pulse.endExclusiveIndex) ||
+    pulse.startIndex < 0 || pulse.endExclusiveIndex > generationKW.length ||
+    pulse.startIndex >= pulse.endExclusiveIndex || pulse.powerKW < 0 ||
+    !Number.isFinite((pulse.powerKW + loadKW) * generationKW.length * stepHours)
+  )) throw Error("Invalid task interval or extra demand");
   if (
     !Number.isFinite(
       loadKW +
@@ -152,8 +159,9 @@ export function simulatePower(
   const initialKWh = energy,
     socKWh = [energy],
     unmetKW: number[] = [];
-  for (const g of generationKW) {
-    const net = (g - loadKW) * stepHours;
+  for (let i = 0; i < generationKW.length; i++) {
+    const extra = pulse && i >= pulse.startIndex && i < pulse.endExclusiveIndex ? pulse.powerKW : 0;
+    const net = (generationKW[i] - (loadKW + extra)) * stepHours;
     if (net >= 0) {
       const accepted = Math.min(
         net,
@@ -185,7 +193,8 @@ export function simulatePower(
     finalKWh: energy,
     minSoc: s.batteryKWh ? min / s.batteryKWh : unmetKWh > 1e-8 ? 0 : 1,
     generatedKWh: generationKW.reduce((a, b) => a + b, 0) * stepHours,
-    loadKWh: loadKW * generationKW.length * stepHours,
+    loadKWh: loadKW * generationKW.length * stepHours +
+      (pulse ? pulse.powerKW * (pulse.endExclusiveIndex - pulse.startIndex) * stepHours : 0),
     unmetKWh,
     curtailedKWh,
     chargeLossKWh,
@@ -262,6 +271,7 @@ export interface Link {
   km: number;
   status: "clear" | "blocked" | "unknown";
   minClearanceM: number | null;
+  sampling?: ClearanceSampling;
   /** Exact coincident endpoints: local geometry, no interior clearance samples. */
   pathKind?: "coincident";
   rfMarginDb?: number;
@@ -336,6 +346,9 @@ export function evaluateDesign(
     throw Error("Each facility must have exactly one profile with a matching ID.");
   if (links.some((e) => e.a === e.b || !by.has(e.a) || !by.has(e.b)))
     throw Error("Each link must join two distinct facility IDs in this design.");
+  // A list reordering must not move the cable-loss reference or alter sums.
+  // Keep the editor's order intact and choose the lowest canonical habitat ID.
+  f = [...f].sort(facilityOrder);
   const habitats = f.filter((x) => x.role === "habitat"),
     arrays = f.filter((x) => x.role === "power"),
     n = p[0]?.sun.length ?? 0,
@@ -481,6 +494,11 @@ export function evaluateDesign(
     feasible: failures.length === 0,
     failures,
     electricalConnected,
+    networkModel: {
+      sampling: "nested-chord-1",
+      cableRootId: habitats[0]?.id ?? null,
+      cableRouting: "shortest clear paths to lowest trimmed NFC habitat ID in UTF-16 order",
+    },
     disconnectedIds,
     power,
     requiredBatteryKWh,

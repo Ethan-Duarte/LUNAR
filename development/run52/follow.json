@@ -1,0 +1,86 @@
+{
+  "events": [
+    {
+      "name": "initial",
+      "terrain": [],
+      "unique": 0,
+      "pins": 0
+    },
+    {
+      "name": "orbital",
+      "terrain": [],
+      "unique": 0,
+      "pins": 0
+    },
+    {
+      "name": "no-marker",
+      "terrain": [
+        {
+          "lola": "ready",
+          "ppd": "256",
+          "cameraLat": "-21.930360264617363",
+          "cameraLon": "-5.008588497181675",
+          "text": "LOLA 256 px/\u00b0 \u00b7 Following camera"
+        }
+      ],
+      "unique": 21,
+      "pins": 0
+    },
+    {
+      "name": "at-site",
+      "terrain": [
+        {
+          "lola": "ready",
+          "ppd": "256",
+          "cameraLat": "14.999999999999998",
+          "cameraLon": "180",
+          "text": "LOLA 256 px/\u00b0 \u00b7 Following camera"
+        }
+      ],
+      "unique": 33,
+      "pins": 1
+    },
+    {
+      "name": "panned",
+      "terrain": [
+        {
+          "lola": "ready",
+          "ppd": "256",
+          "cameraLat": "15.515715435738912",
+          "cameraLon": "-179.4221947852479",
+          "text": "LOLA 256 px/\u00b0 \u00b7 Following camera"
+        }
+      ],
+      "unique": 33,
+      "pins": 1
+    },
+    {
+      "name": "base",
+      "terrain": [
+        {
+          "lola": "ready",
+          "ppd": "256",
+          "cameraLat": "15.515715435738912",
+          "cameraLon": "-179.4221947852479",
+          "text": "LOLA 256 px/\u00b0 \u00b7 Following camera"
+        }
+      ],
+      "unique": 33,
+      "pins": 0
+    },
+    {
+      "name": "pole",
+      "terrain": [
+        {
+          "lola": "regional",
+          "ppd": "0",
+          "text": "South pole \u00b7 80 m chart"
+        }
+      ],
+      "unique": 33,
+      "pins": 0
+    }
+  ],
+  "errors": [],
+  "version": "158.0.8127.0"
+}

@@ -1,4 +1,5 @@
 # Runtime / local data
+/public-site/
 frontend/node_modules/
 frontend/dist/
 __pycache__/
@@ -47,3 +48,4 @@ engine/data/direct_sources/
 LUNAR-receipts-*
 .env
 .env.local
+/site/

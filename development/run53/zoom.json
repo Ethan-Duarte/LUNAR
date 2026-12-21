@@ -1,0 +1,412 @@
+{
+  "events": [
+    {
+      "name": "middle-pole",
+      "terrain": [
+        {
+          "lola": "ready",
+          "ppd": "128",
+          "cameraLat": "-90",
+          "cameraLon": "135",
+          "text": "Full view \u00b7 LOLA 128 px/\u00b0"
+        }
+      ],
+      "unique": 46,
+      "pins": 0,
+      "coverage": {
+        "width": 720,
+        "height": 670,
+        "survey": -1,
+        "ppd": 128,
+        "pages": 84,
+        "required": 57,
+        "view": {
+          "eye": [
+            115.90979327596877,
+            -80.2452414987472,
+            -1884.5162760810365
+          ],
+          "forward": [
+            -0.5688583378318595,
+            0.3938250031143623,
+            0.7220125057096634
+          ],
+          "up": [
+            -0.5936330444636454,
+            0.4109767230902137,
+            -0.6918800052023858
+          ],
+          "right": [
+            -0.5692099788303064,
+            -0.8221921916437801,
+            5.551115123125783e-17
+          ],
+          "tx": 0.39113219204726224,
+          "ty": 0.36397023426620234,
+          "width": 720,
+          "height": 670,
+          "quality": "low",
+          "cache": false
+        },
+        "leaves": 420,
+        "bins": [
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 19296,
+            "finer": 0,
+            "sky": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "inner-pole",
+      "terrain": [
+        {
+          "lola": "ready",
+          "ppd": "256",
+          "cameraLat": "-90",
+          "cameraLon": "90",
+          "text": "Full view \u00b7 80 m chart"
+        }
+      ],
+      "unique": 54,
+      "pins": 0,
+      "coverage": {
+        "width": 720,
+        "height": 670,
+        "survey": 1,
+        "ppd": 256,
+        "pages": 26,
+        "required": 21,
+        "view": {
+          "eye": [
+            8.152986157645277,
+            -5.644375032215842,
+            -1747.7480208923957
+          ],
+          "forward": [
+            -0.5688583378318669,
+            0.3938250031143611,
+            0.7220125057096578
+          ],
+          "up": [
+            -0.593633044463644,
+            0.4109767230902065,
+            -0.6918800052023912
+          ],
+          "right": [
+            -0.5692099788303,
+            -0.8221921916437842,
+            0
+          ],
+          "tx": 0.3911321920472623,
+          "ty": 0.3639702342662024,
+          "width": 720,
+          "height": 670,
+          "quality": "low",
+          "cache": false
+        },
+        "leaves": 420,
+        "bins": [
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          },
+          {
+            "missing": 0,
+            "level": 0,
+            "finer": 19296,
+            "sky": 0
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "version": "158.0.8127.0"
+}

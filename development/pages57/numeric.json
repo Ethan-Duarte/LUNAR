@@ -1,0 +1,13 @@
+{
+  "latitude": 15,
+  "east_longitude": -180,
+  "mast_m": 2,
+  "source_sha256": "1c4958699d4cffd7e777d51421b6044bba300aa0bef286a544309efb082cdbd6",
+  "grid": "LDEM_64 V3.1",
+  "ground_m": 2370.375,
+  "bearings": 720,
+  "samples": 1585440,
+  "browser_skipped": 301987,
+  "max_elevation_difference_deg": 5.550838955148407e-11,
+  "max_range_difference_m": 0.0
+}

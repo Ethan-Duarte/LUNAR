@@ -1,0 +1,48 @@
+{
+  "crop_sha256": "5cfb3f5ec58dd29b453b82e02c5334fcbad0b5169006e2d0f171b55cf4ae820c",
+  "lm_sample_m": -1927.3739928836292,
+  "station_sample_m": -1928.5075654945929,
+  "rings": [
+    {
+      "inner_m": 6,
+      "outer_m": 12,
+      "n": 84,
+      "center_m": -1927.8873517898285,
+      "slope_deg": 3.033766658781977,
+      "rms_m": 0.24888705080803541,
+      "lm_center_minus_plane_m": 0.5133589061993007,
+      "station_minus_plane_m": -0.6202137047644101
+    },
+    {
+      "inner_m": 8,
+      "outer_m": 16,
+      "n": 149,
+      "center_m": -1928.0401727976728,
+      "slope_deg": 3.220767552027509,
+      "rms_m": 0.2275418053312711,
+      "lm_center_minus_plane_m": 0.666179914043596,
+      "station_minus_plane_m": -0.46739269692011476
+    },
+    {
+      "inner_m": 10,
+      "outer_m": 20,
+      "n": 234,
+      "center_m": -1928.1121693277894,
+      "slope_deg": 3.158662587095242,
+      "rms_m": 0.23415480523200607,
+      "lm_center_minus_plane_m": 0.7381764441602172,
+      "station_minus_plane_m": -0.39539616680349354
+    },
+    {
+      "inner_m": 12,
+      "outer_m": 24,
+      "n": 341,
+      "center_m": -1928.1201201483696,
+      "slope_deg": 3.115368966465196,
+      "rms_m": 0.23919475133091814,
+      "lm_center_minus_plane_m": 0.7461272647403803,
+      "station_minus_plane_m": -0.3874453462233305
+    }
+  ],
+  "interpretation": "Local plane sensitivity only. No terrain edits or inferred footpad heights."
+}

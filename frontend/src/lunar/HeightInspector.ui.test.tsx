@@ -2,7 +2,7 @@
 import {afterEach,it,expect} from 'vitest';
 import {cleanup,render,screen,fireEvent} from '@testing-library/react';
 import {readFileSync} from 'node:fs';
-import {HeightInspector} from './HeightInspector';
+import {HeightInspector} from './HeightInspector.tsx';
 const load=(h:number)=>JSON.parse(readFileSync(`../development/evidence/run38/height-${h}m-report.json`,'utf8'));
 afterEach(cleanup);
 it('renders current real-report metrics, source/time identity and cautions without mutating reports',()=>{

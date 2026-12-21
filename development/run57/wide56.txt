@@ -1,0 +1,8 @@
+Run 56 preliminary baseline captured through final drag. Stopped during GPU readback.
+release initial ppd pages photoActive
+dx dy longitude jobs layers bigBufferBytes draws atBase withoutWAC
+56 initial 32 37 False
+210 0 77.24 9 13 4142364 108 72 108
+-210 0 -34.663 14 3 53904984 359 25 359
+0 68 -34.695 8 8 33018792 386 0 386
+0 -68 -34.695 5 0 20738652 329 0 329

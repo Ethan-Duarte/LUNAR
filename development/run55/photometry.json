@@ -1,0 +1,18 @@
+{
+  "all": {
+    "count": 43200,
+    "mean_absolute_DN": 1.769074074074074,
+    "p95_absolute_DN": 5.0,
+    "flipped_mean_absolute_DN": 39.65976851851852,
+    "correlation": 0.9985248680747338,
+    "base_correlation": 0.9546855486822028
+  },
+  "mare_6N_to_12N_30E_to_36E": {
+    "count": 36,
+    "mean_absolute_DN": 1.1944444444444444,
+    "p95_absolute_DN": 3.0,
+    "flipped_mean_absolute_DN": 63.77777777777778,
+    "correlation": 0.9937185234247229,
+    "base_correlation": 0.9423439518157279
+  }
+}

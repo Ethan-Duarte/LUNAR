@@ -1,0 +1,385 @@
+{
+  "corrupt": [
+    "1580.bin"
+  ],
+  "reason": "Error: LOLA integrity check failed. Check the terrain release.",
+  "cache": {
+    "width": 690,
+    "height": 525,
+    "survey": -1,
+    "ppd": 32,
+    "pages": 39,
+    "required": 29,
+    "view": {
+      "eye": [
+        259.99999999999983,
+        -179.99999999999983,
+        -2067.4
+      ],
+      "forward": [
+        -0.568858337831857,
+        0.3938250031143624,
+        0.7220125057096651
+      ],
+      "up": [
+        -0.5936330444636458,
+        0.41097672309021616,
+        -0.6918800052023839
+      ],
+      "right": [
+        -0.569209978830308,
+        -0.8221921916437788,
+        5.551115123125783e-17
+      ],
+      "tx": 0.47836087932129445,
+      "ty": 0.36397023426620234,
+      "width": 690,
+      "height": 525,
+      "quality": "low",
+      "cache": true
+    },
+    "leaves": 420,
+    "bins": [
+      {
+        "missing": 0,
+        "level": 11728,
+        "finer": 0,
+        "sky": 2762
+      },
+      {
+        "missing": 0,
+        "level": 14465,
+        "finer": 0,
+        "sky": 25
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14360,
+        "finer": 0,
+        "sky": 130
+      },
+      {
+        "missing": 0,
+        "level": 11229,
+        "finer": 0,
+        "sky": 3261
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 14490,
+        "finer": 0,
+        "sky": 0
+      }
+    ]
+  },
+  "resize": {
+    "width": 1116,
+    "height": 520,
+    "survey": -1,
+    "ppd": 64,
+    "pages": 92,
+    "required": 79,
+    "view": {
+      "eye": [
+        259.99999999999983,
+        -179.99999999999983,
+        -2067.4
+      ],
+      "forward": [
+        -0.568858337831857,
+        0.3938250031143624,
+        0.7220125057096651
+      ],
+      "up": [
+        -0.5936330444636458,
+        0.41097672309021616,
+        -0.6918800052023839
+      ],
+      "right": [
+        -0.569209978830308,
+        -0.8221921916437788,
+        5.551115123125783e-17
+      ],
+      "tx": 0.7817704412805491,
+      "ty": 0.36397023426620234,
+      "width": 1116,
+      "height": 520,
+      "quality": "medium",
+      "cache": true
+    },
+    "leaves": 879,
+    "bins": [
+      {
+        "missing": 0,
+        "level": 6204,
+        "finer": 0,
+        "sky": 17092
+      },
+      {
+        "missing": 0,
+        "level": 20743,
+        "finer": 0,
+        "sky": 2449
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 20136,
+        "finer": 0,
+        "sky": 3056
+      },
+      {
+        "missing": 0,
+        "level": 5432,
+        "finer": 0,
+        "sky": 17760
+      },
+      {
+        "missing": 0,
+        "level": 22622,
+        "finer": 0,
+        "sky": 674
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 22231,
+        "finer": 0,
+        "sky": 961
+      },
+      {
+        "missing": 0,
+        "level": 23296,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23296,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23296,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      },
+      {
+        "missing": 0,
+        "level": 23192,
+        "finer": 0,
+        "sky": 0
+      }
+    ]
+  },
+  "errors": []
+}

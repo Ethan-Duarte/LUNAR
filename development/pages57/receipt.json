@@ -1,0 +1,33 @@
+{
+  "verified_utc": "2026-12-21T15:58:21.269677+00:00",
+  "ppd": 64,
+  "archive_checksums": {
+    "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx_261215.md5",
+    "sha256": "d4b290b10eb34f06b285413ceedd39626d122368ce0f286a442133968c3c5d71",
+    "checked": "2026-12-16"
+  },
+  "horizontal_frame": "Mean Earth/Polar Axis of DE421",
+  "warning": null,
+  "height_m": "0.5 * little-endian int16 relative to 1737400 m",
+  "products": [
+    {
+      "id": "LDEM_64",
+      "image_url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_64.img",
+      "label_url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_64.lbl",
+      "version": "V3.1",
+      "created": "2019-03-15",
+      "rows": 11520,
+      "columns": 23040,
+      "south": -90,
+      "north": 90,
+      "west": 0,
+      "east": 360,
+      "label_sha256": "4e7a94c76c716a147b21ccf07669d004246b0d1b017b7d63d50befaa1a34142d",
+      "label_bytes": 5128,
+      "label_md5": "283b33abbc9463c2ef56f26bbbbb778f",
+      "image_md5": "178a603a317307f8aa14ad8f03da45a9",
+      "image_bytes": 530841600,
+      "image_sha256": "1c4958699d4cffd7e777d51421b6044bba300aa0bef286a544309efb082cdbd6"
+    }
+  ]
+}

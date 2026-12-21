@@ -1,0 +1,49 @@
+LUNAR   /   PUBLIC GLOBAL LOLA   /   RUN 57
+
+Extract to a NEW folder outside your old kit and repository. Keep 5 GB free
+after extraction. Use the same 64-bit Python with NumPy as before.
+
+1. If you already have a prepared Run 51, 52, 53, 54, 55 or 56 site, stop its preview.
+   Run Upgrade.bat here and select the old public-site folder.
+   The verified terrain is copied into the new kit. No raw downloads.
+   If starting from the four LDEM_256 files, use 01-Prepare.bat instead.
+   Wait for Verified public site and Ready. The result is about 4.74 GB.
+2. Run 02-Preview.bat here. Hard-refresh with Ctrl+F5. Rotate and zoom on
+   the Globe. Confirm R57 at bottom left and http://127.0.0.1:8857/?run=57
+   in the address bar. A tab saying Following camera is running older code.
+   Left-drag to rotate. Right-drag between two places to measure the
+   shortest arc on the 1737.4 km sphere. Press Esc to clear. You can also
+   choose Measure and tap two points. Left-click to extend and click
+   the first point for area. Backspace undoes. Alt + right pans locally.
+   In Globe try Horizon, Shift-drag up or down, then Overhead.
+   In South pole wait for Resident LOLA. Rotate without placing a pin.
+   Open Sites > Apollo 11 > Match photographs to compare the two
+   views of Eagle. Move the Station slider or change the photo blend.
+   North terrain and all 1,200 WAC image tiles are included in this kit.
+   Try Sunlight now over Mare Tranquillitatis in daylight. Zoom in to see
+   WAC 100 m beside R57. A short drag reuses the terrain already in memory.
+   Use Large cache if you have GPU memory to spare. No extra download.
+   For the optional numerical check and troubleshooting see PUBLIC_LOLA.md.
+   To stop the preview press Ctrl+C.
+
+Only continue if you want to publish. If you have a project, skip creation.
+3. Open PowerShell in this folder. Use Node 24 (https://nodejs.org/) and a Cloudflare
+   account. Sign in, then create ONE new Pages project. Choose production branch main.
+
+   npx.cmd wrangler@4 login
+   npx.cmd wrangler@4 pages project create
+
+4. These commands verify the upload folder and then publish it to the project you type.
+   Run them only when ready to make the site public. Only public-site is for upload.
+
+   $project = Read-Host "Cloudflare Pages project name"
+   py -3.12 -B .\tools\public_setup.py verify
+   if ($LASTEXITCODE -ne 0) { throw "Check failed. Stop here." }
+   npx.cmd wrangler@4 pages deploy .\public-site --project-name $project --branch main
+
+5. Double-click 03-Check-Live.bat and paste the production https://...pages.dev URL.
+   Confirm PASS. Try step 2 in a fresh browser on another device. Share the production URL.
+   The site stays online without the computer running.
+
+No need to put this folder in GitHub. For an existing GitHub Pages address,
+see the optional section of PUBLIC_LOLA.md. For updates reuse the same project.

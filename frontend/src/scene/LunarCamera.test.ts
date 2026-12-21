@@ -1,6 +1,6 @@
 import {it,expect} from 'vitest'
 import {Ray,Vector3} from 'three'
-import {flightPath,lunarCameraPose} from './LunarCamera'
+import {flightPath,lunarCameraPose,settleHeight} from './LunarCamera'
 import {sitePosKm,upVector} from '../lib/geo'
 it('keeps site and approach targets registered to measured elevation, with positive clearance',()=>{
  for(const [lat,lon] of [[0,179.99],[-89.4399,222.8524],[60,-120]]){
@@ -63,4 +63,20 @@ it('keeps the Moon in frame when flying between oblique and global views',()=>{
    expect(ray.distanceToPoint(new Vector3())).toBeLessThan(1737.4)
   }
  }
+})
+
+it('settles overlapping terrain revisions at the same speed across refresh rates',()=>{
+ function sample(rate:number){
+  const left=new Vector3(.5,0,0),moved=new Vector3()
+  for(let i=0;i<rate/2;i++){
+   if(i===rate/4)left.x-=.32
+   moved.add(settleHeight(left,1/rate,false))
+  }
+  expect(moved.x+left.x).toBeCloseTo(.18,10)
+  return moved.x
+ }
+ expect(sample(24)).toBeCloseTo(sample(120),8)
+ const lift=new Vector3(0,.8,0)
+ expect(settleHeight(lift,.01,true).y).toBe(.8)
+ expect(lift.lengthSq()).toBe(0)
 })

@@ -1,5 +1,6 @@
 /** LUNAR globe experiment: radial displacement, tangent-plane height gradients and
  * an independent photographic response. This does not replace the terrain renderer. */
+import {northHeight,northShader} from './north'
 import { useEffect, useMemo } from 'react'
 import * as T from 'three'
 import type { ThreeEvent } from '@react-three/fiber'
@@ -11,10 +12,12 @@ import {globalHeightAt, type GlobalDem} from '../lib/globalDem'
 import {latLonOf} from '../lib/geo'
 
 const radius = 1737.4
-const capacity = 5
-const coordinates = `
+const capacity = 6
+const coordinates = northShader+`
 vec2 chart(vec3 p, float origin) {
-  return vec2(fract((atan(p.y,p.x)-origin)/6.28318530718),0.5+asin(clamp(p.z,-1.0,1.0))/3.14159265359);
+  float rho=length(p.xy);
+  float longitude=rho<1.e-9?0.:atan(p.y,p.x);
+  return vec2(fract((longitude-origin)/6.28318530718),1.-atan(rho,p.z)/3.14159265359);
 }`
 const vertex = `
 uniform sampler2D elevation;
@@ -23,7 +26,7 @@ varying vec3 direction;
 ${coordinates}
 void main(){
  direction=normalize(position);
- float altitude=hasElevation*texture2D(elevation,chart(direction,-3.14159265359)).r;
+ float altitude=hasElevation*capHeight(direction,texture2D(elevation,chart(direction,-3.14159265359)).r);
  gl_Position=projectionMatrix*modelViewMatrix*vec4(direction*(1737.4+altitude),1.0);
 }`
 const fragment = `
@@ -33,17 +36,17 @@ uniform float hasElevation,hasPhoto,photoOrigin,gain,fill;
 uniform vec2 pixel;
 uniform vec3 sunlight;
 uniform int regionCount;
-uniform vec3 regionEast[5],regionNorth[5],regionUp[5];
-uniform float regionSize[5];
+uniform vec3 regionEast[6],regionNorth[6],regionUp[6];
+uniform float regionSize[6];
 varying vec3 direction;
 ${coordinates}
 vec3 ground(vec3 p){
  vec3 d=normalize(p);
- return d*(1737.4+texture2D(elevation,chart(d,-3.14159265359)).r);
+ return d*(1737.4+capHeight(d,texture2D(elevation,chart(d,-3.14159265359)).r));
 }
 void main(){
  vec3 d=normalize(direction);
- for(int j=0;j<5;j++){
+ for(int j=0;j<6;j++){
   if(j>=regionCount)break;
   float facing=dot(d,regionUp[j]);
   vec2 projected=3474.8*vec2(dot(d,regionEast[j]),dot(d,regionNorth[j]))/(1.0+facing);
@@ -60,7 +63,7 @@ void main(){
   normal=normalize(cross(de,dn));
  }
  float incidence=max(0.0,dot(normal,sunlight));
- vec3 reflectance=mix(vec3(0.4),pow(texture2D(photograph,chart(d,photoOrigin)).rgb,vec3(2.2)),hasPhoto);
+ vec3 reflectance=mix(vec3(0.4),pow(texture2D(photograph,chart(d,photoOrigin)).rgb,vec3(2.2)),hasPhoto*photoWeight(d));
  // Bounded exponential film response, followed by display gamma.
  // Exposure applies to sunlight; the display-only dark fill remains bounded.
  float ambient=fill>0.01?fill*gain:fill;
@@ -82,28 +85,29 @@ function inRegion(p:T.Vector3,regions:Cut[]){
 }
 // A camera can be above the local ground yet inside the reference sphere.
 // Use the same DEM as the displaced globe to keep picks on the visible side.
-export function globePickDistance(ray: T.Ray, dem: GlobalDem | null) {
+export function globePickDistance(ray: T.Ray, dem: GlobalDem | null, cap?:Int16Array) {
   if (!dem) return sphereHit(ray.origin, ray.direction, radius)
   return heightfieldHit(ray.origin, ray.direction, radius, (x, y, z) => {
     const {lat, lon} = latLonOf([x, y, z])
-    return globalHeightAt(dem, lat, lon) * .001
+    return northHeight(cap,lat,lon,globalHeightAt(dem, lat, lon)) * .001
   })
 }
 export function LunarGlobe(props:LunarGlobeProps){
  const shader=useMemo(()=>new T.ShaderMaterial({vertexShader:vertex,fragmentShader:fragment,uniforms:{
-  elevation:{value:null},photograph:{value:null},hasElevation:{value:0},hasPhoto:{value:0},photoOrigin:{value:-Math.PI},
+  polarNorth:{value:null},useNorth:{value:false},elevation:{value:null},photograph:{value:null},hasElevation:{value:0},hasPhoto:{value:0},photoOrigin:{value:-Math.PI},
   gain:{value:1.32},fill:{value:.0015},pixel:{value:new T.Vector2(1/4096,1/2048)},sunlight:{value:new T.Vector3()},regionCount:{value:0},
   regionEast:{value:Array.from({length:capacity},()=>new T.Vector3())},regionNorth:{value:Array.from({length:capacity},()=>new T.Vector3())},regionUp:{value:Array.from({length:capacity},()=>new T.Vector3())},regionSize:{value:Array(capacity).fill(0)}
  }}),[])
  useEffect(()=>()=>shader.dispose(),[shader])
  const u=shader.uniforms
  u.sunlight.value.set(...props.sunDir);u.photograph.value=props.map?.tex??null;u.hasPhoto.value=Number(!!props.map);u.photoOrigin.value=props.map?.lonLeftRad??-Math.PI
+ u.polarNorth.value=props.relief?.polar??null;u.useNorth.value=!!props.relief?.polar
  u.elevation.value=props.relief?.tex??null;u.hasElevation.value=Number(!!props.relief)
  if(props.relief)u.pixel.value.set(1/props.relief.dem.width,1/props.relief.dem.height)
  u.regionCount.value=Math.min(capacity,props.cuts.length)
  props.cuts.slice(0,capacity).forEach((c,i)=>{u.regionEast.value[i].set(...c.frame.ax);u.regionNorth.value[i].set(...c.frame.ay);u.regionUp.value[i].set(...c.frame.up);u.regionSize.value[i]=Math.max(0,c.halfKm-1.5)})
  const cast=useMemo(()=>function(this:T.Mesh,raycaster:T.Raycaster,hits:T.Intersection[]){
-  const distance=globePickDistance(raycaster.ray, props.relief?.dem ?? null)
+  const distance=globePickDistance(raycaster.ray, props.relief?.dem ?? null,props.relief?.cap)
   if(distance===null||distance<raycaster.near||distance>raycaster.far)return
   const point=raycaster.ray.at(distance,new T.Vector3())
   if(inRegion(point.clone().normalize(),props.cuts))return

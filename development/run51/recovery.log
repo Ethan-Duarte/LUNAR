@@ -1,0 +1,35 @@
+Checking all 16,848 compressed files against the pinned index...
+Existing pack needs repair. Rechecking the original four quadrants.
+Verifying LDEM_256_00N_90N_000_180.IMG (SHA-256 and PDS MD5)...
+Verifying LDEM_256_00N_90N_180_360.IMG (SHA-256 and PDS MD5)...
+Verifying LDEM_256_90S_00S_000_180.IMG (SHA-256 and PDS MD5)...
+Verifying LDEM_256_90S_00S_180_360.IMG (SHA-256 and PDS MD5)...
+Confirmed all four LDEM_256 quadrants. Keep this window open.
+180 / 16,200 native regions verified. 0.02 GB
+900 / 16,200 native regions verified. 0.12 GB
+1,800 / 16,200 native regions verified. 0.24 GB
+2,700 / 16,200 native regions verified. 0.38 GB
+3,600 / 16,200 native regions verified. 0.52 GB
+4,500 / 16,200 native regions verified. 0.66 GB
+5,400 / 16,200 native regions verified. 0.81 GB
+6,300 / 16,200 native regions verified. 0.96 GB
+7,200 / 16,200 native regions verified. 1.12 GB
+8,100 / 16,200 native regions verified. 1.28 GB
+9,000 / 16,200 native regions verified. 1.45 GB
+9,900 / 16,200 native regions verified. 1.62 GB
+10,800 / 16,200 native regions verified. 1.80 GB
+11,700 / 16,200 native regions verified. 1.97 GB
+12,600 / 16,200 native regions verified. 2.14 GB
+13,500 / 16,200 native regions verified. 2.30 GB
+14,400 / 16,200 native regions verified. 2.45 GB
+15,300 / 16,200 native regions verified. 2.59 GB
+16,200 / 16,200 native regions verified. 2.73 GB
+Checking all 16,848 compressed files against the pinned index...
+Verified 4,000 regions
+Verified 8,000 regions
+Verified 12,000 regions
+Verified 16,000 regions
+{"files": 17032, "bytes": 2980279934, "largest": 25349431}
+Verified public site.
+Ready. Only publish this folder: public-site
+restored-identical

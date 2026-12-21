@@ -1,0 +1,48 @@
+{
+  "mode": "combined",
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "display": "LOLA 256 px/\u00b0 \u00b7 Atlas uses 1.90 km DEM \u00b7 Verified global grid",
+  "table": "Same window\tAtlas\t256 px/\u00b0\nElevation\t2324.8 m\t2375.5 m\nSun disc now\t100.00%\t100.00%\nEarth disc now\t0.00%\t0.00%\nSun above threshold\t48.17%\t48.80%\nAny Earth\t0.00%\t0.00%\nCentre above mask\t0.00%\t0.00%\nLongest fully dark\t364.3 h\t359.7 h",
+  "grid": {
+    "verification": "SHA-256 verified index and decoded regions",
+    "frame": "Mean Earth/Polar Axis of DE421",
+    "indexSha256": "4ae3bbe867cf34e1aac803484e8aa5c329d0d17bbc5af23f5e47910ac34fef10",
+    "product": "LDEM_256 V4.0",
+    "exactSamples": 525519,
+    "culled": 1059921,
+    "regions": 7,
+    "boundRegions": 8
+  },
+  "firstRequests": 16,
+  "link": {
+    "a": "demo-hab",
+    "b": "demo-array",
+    "km": 0.1516167521208162,
+    "rfMarginDb": 104.90647427085688,
+    "status": "clear",
+    "minClearanceM": 2.025230678384105,
+    "samples": 79,
+    "sampling": {
+      "method": "nested-chord-1",
+      "coarseStepM": 18.979374665396396,
+      "stepM": 1.8979374665396396,
+      "coarseMinM": 2.2523999982677196,
+      "refinedMinM": 2.025230678384105,
+      "issue": null
+    }
+  },
+  "powerKWh": 2014.6361911271676,
+  "profile": {
+    "lat": 15,
+    "lon": -180,
+    "observerHeightM": 2,
+    "groundHeightM": 2375.5
+  },
+  "atlasProfile": {
+    "lat": 15,
+    "lon": -180,
+    "observerHeightM": 2,
+    "groundHeightM": 2324.75
+  }
+}

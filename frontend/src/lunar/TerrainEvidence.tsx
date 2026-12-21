@@ -4,7 +4,7 @@ import './terrainEvidence.css';
 type Identity = Awaited<ReturnType<typeof terrainInputIdentity>>;
 export interface TerrainEvidenceReport { terrainInputIdentity?: unknown }
 export type FingerprintSummary = { state: 'computed' | 'unknown'; schema: string | null; hash: string | null; reason: string };
-const schemas = new Set(['lunar-runtime-height-source-1', 'lunar-python-terrain-stack-1']);
+const schemas = new Set(['lunar-runtime-height-source-1', 'lunar-python-terrain-stack-1','lunar-world-256-1','lunar-world-64-1']);
 function record(value: unknown): Record<string, unknown> | null {
   return value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : null;
 }
@@ -50,6 +50,13 @@ function browserManifest(value: unknown): Extract<Identity, { status: 'computed'
 /** Read-only report evidence. Never recomputes terrain, metrics or a validation verdict. */
 export function TerrainEvidence({ report, baseline }: { report: TerrainEvidenceReport; baseline?: TerrainEvidenceReport | null }) {
   const value = report.terrainInputIdentity, identity = fingerprintSummary(value), manifest = browserManifest(value);
+  if(identity.schema==='lunar-world-256-1'||identity.schema==='lunar-world-64-1')return <details className="v1-detail terrain-evidence">
+    <summary>Terrain input evidence</summary>
+    <p>NASA PDS · LRO LOLA {identity.schema==='lunar-world-64-1'?'LDEM_64 V3.1 · 64':'LDEM_256 V4.0 · 256'} px/° · east-positive Mean Earth/Polar Axis of DE421. Heights reference a 1,737,400 m sphere. The last half-cell tapers to its pole ring mean.</p>
+    <p>SHA-256 of the verified terrain index</p><code>{identity.hash}</code>
+    <p>Sampling uses bilinear interpolation. A verified file can still contain interpolated terrain and measurement error.</p>
+    {baseline&&<p>Baseline · {compareFingerprints(baseline.terrainInputIdentity,value)}</p>}
+  </details>
   return <details className="v1-detail terrain-evidence">
     <summary>Terrain input evidence</summary>
     <p>Inputs recorded for this calculation. A fingerprint identifies a representation; it does not certify terrain accuracy.</p>

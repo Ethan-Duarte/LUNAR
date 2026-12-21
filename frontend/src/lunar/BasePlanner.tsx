@@ -1,3 +1,5 @@
+import {PPD,PRODUCT,PRODUCT_VERSION} from '../world/identity'
+import {publicBase} from '../world/reader'
 import {readAsset} from '../lib/assets'
 // Original LUNAR connected-base engineering workspace. NASA-derived terrain, explicit model limits.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -15,15 +17,16 @@ import {RechargePowerView} from "./RechargePowerView";
 import {rechargeReport} from "./rechargeReport";
 import {CoverageEvidence} from './CoverageEvidence';
 import {TerrainEvidence} from "./TerrainEvidence";
-import {HeightInspector} from "./HeightInspector";
+import {HeightInspector} from "./HeightInspector.tsx";
 import {clearanceLabel} from "./heightInspector";
+import {PoweredTaskPreview} from "./PoweredTaskPreview";
 import {Readiness} from "./Readiness";
 import {BaseComparison,failureIntervals,outageDurationLabel} from "./BaseComparison";
 import {BASE_LESSON,lessonCanAdvance} from "./baseLesson";
 import {Help} from "./Help";
 import {ProjectFileInput} from "./ProjectFileInput";
 import { exportFile } from "./science";
-import { distanceKm, validateFacilityIds, type Facility, type Role } from "./network";
+import { distanceKm, primaryHabitat, facilityOrder, validateFacilityIds, type Facility, type Role } from "./network";
 import { baseProjectCriteria } from "./project";
 import {
   DEFAULT_ENGINEERING,
@@ -146,6 +149,8 @@ export function BasePlanner({
   onLinks?: (links: Link[]) => void;
   onPlaceReady?: (fn: (lat: number, lon: number, id?: string) => void) => void;
 }) {
+  const endpoint=publicBase()
+  const [native,setNative]=useState(false)
   const [dsn,setDsn]=useState<DsnTable|undefined>(undefined);
   const [dsnError,setDsnError]=useState("");
   useEffect(()=>{if(!advanced||dsn)return;let live=true;loadDsn().then(t=>{if(live)setDsn(t)},e=>{if(live)setDsnError(e.message)});return()=>{live=false}},[advanced,dsn]);
@@ -187,10 +192,10 @@ export function BasePlanner({
     jobStart = useRef(0),
     criteria = useStore((s) => s.criteria),
     mast = useStore((s) => s.observerM);
-  const anchor = facilities.find((f) => f.role === "habitat") ??
+  const anchor = primaryHabitat(facilities) ??
     active?.pin ?? { lat: -89.4399, lon: 222.8524 };
   const source = useMemo(() => {
-    const points = [anchor, ...facilities],
+    const points = [anchor, ...facilities.slice().sort(facilityOrder)],
       pool = points.flatMap((f) => sourceOf(f.lat, f.lon).terrains);
     return {
       terrains: [...new Set(pool)].sort(
@@ -206,7 +211,7 @@ export function BasePlanner({
     settings,
     windowStart,
     criteria.earthMaskDeg,
-    !!dsn,
+    !!dsn, native,
   ]);
   const recoveryError = facilities === boot.facilities && settings === boot.settings
     ? boot.recoveryError : undefined;
@@ -235,7 +240,7 @@ export function BasePlanner({
     if (!report) return;
     const error = inspectRecordedTime(time);
     if (error) { setStatus(error); return; }
-    const habitat = facilityId ? report.facilities.find(f => f.id === facilityId) : report.facilities.find(f => f.role === 'habitat');
+    const habitat = facilityId ? report.facilities.find(f => f.id === facilityId) : primaryHabitat(report.facilities);
     if (habitat) onLocate(habitat.lat, habitat.lon, habitat.name);
     setStatus(`Viewing sampled interval: ${new Date(time).toISOString()}. Study period unchanged.${habitat ? (facilityId ? ' Selected array inspection requested.' : ' Habitat inspection requested.') : ''}`);
   }
@@ -295,6 +300,7 @@ export function BasePlanner({
     return {
       schema: "lunar-base-2",
       version: "2.0.0-rc.1",
+      useGlobalLola: native,
       facilities,
       settings,
       start: windowStart,
@@ -318,6 +324,8 @@ export function BasePlanner({
     const assumptions = j.schema === "lunar-base-2" ? baseProjectCriteria(j.criteria) : null;
     if (assumptions && (!Number.isFinite(j.start) || !Number.isFinite(new Date(j.start).getTime())))
       throw Error("Invalid project time or criteria");
+    if(j.useGlobalLola===true&&!endpoint)throw Error("This design requires the global LOLA site. Open it there to keep the terrain settings.")
+    setNative(j.useGlobalLola===true)
     setFacilities(f);
     setSettings(s);
     if (assumptions) {
@@ -381,7 +389,7 @@ export function BasePlanner({
           setDuration((performance.now() - jobStart.current) / 1000);
           setStatus(
             j.report
-              ? "Analysis complete. Review assumptions and failures below."
+              ? (native?"Global LOLA evaluation complete · "+PPD+" px/°. Review constraints below.":"Analysis complete. Review assumptions and failures below.")
               : "Search complete. Inspect alternatives before applying.",
           );
           setBusy(false);
@@ -398,7 +406,8 @@ export function BasePlanner({
       w.postMessage({
         kind,
         facilities,
-        source,
+        source:native?{terrains:[],global:null}:source,
+        worldBase:native?endpoint:undefined,
         ephem,
         dsn,
         start: windowStart,
@@ -934,6 +943,10 @@ export function BasePlanner({
         move. Resource, habitat and other fixed anchors stay put. This is
         geometric Earth access, not DSN scheduling or an RF link budget.
       </p>
+      {endpoint&&<div className="world-option">
+        <label><input type="checkbox" checked={native} disabled={busy} onChange={e=>setNative(e.target.checked)}/> Use global LOLA for this design</label>
+        <p className="v1-note">{native?PRODUCT+' replaces Atlas for slopes, links, skylines, power and contact. The placement preview stays on Atlas. Polar sites can use tens of MB per trace.'+(PPD===64?' Spacing is about 474 m north to south. Local slopes and short paths are uncertain.':''):'Atlas retains detailed regional charts. Compare with the '+PPD+' px/° grid by enabling this option.'}</p>
+      </div>}
       <div className="v1-actions" data-guide="evaluate">
         <button
           className="v1-primary"
@@ -1014,6 +1027,7 @@ export function BasePlanner({
             </div>
           </div>
           {r.totalArrayM2===0&&<p className="v1-alert">This design has zero solar collection area. Any supplied demand relies on its initial stored energy; it cannot replenish that energy. A finite-mission pass is not sustainable solar operation.</p>}
+          {advanced&&<PoweredTaskPreview report={report} onInspect={inspectInterval}/>}
           <Readiness result={r} settings={report.settings} start={report.start} onInspect={inspectInterval}/>
           {r.dsnShare!=null&&<p>DSN geometric access: {(r.dsnShare*100).toFixed(1)}%; longest sampled loss {r.longestDsnLossHours?.toFixed(2)} h. Station scheduling is not modeled.</p>}
           {r.dsnShare==null&&<p className="v1-note">Station-specific DSN access is unassessed for this study until a covering geometry table is loaded. Unknown is not a blackout or a pass.</p>}
@@ -1021,6 +1035,7 @@ export function BasePlanner({
           {report.settings.requireEarth&&r.longestContactLossHours>report.settings.maxOutageHours&&<p className="v1-alert">Longest observed Earth outage exceeds the selected limit by {(r.longestContactLossHours-report.settings.maxOutageHours).toFixed(2)} h.</p>}
           <p className="v1-note">Outages touching a study boundary may continue outside it. Their total duration is a lower bound, not a complete event measurement.</p>
           {advanced&&<CoverageEvidence report={report}/>}
+          {native&&<p className="v1-note">Calculated with global {PRODUCT_VERSION} · 720 bearings per facility</p>}
           <TerrainEvidence report={report} baseline={comparison} />
           {advanced&&<HeightInspector report={report} baseline={comparison} onInspect={inspectInterval}/>}
           <RechargePowerView report={report} advanced={advanced} onInspect={time=>{const error=inspectRecordedTime(time);setStatus(error??`Viewing recorded boundary: ${new Date(time).toISOString()}. Study period unchanged.`)}} />
@@ -1105,11 +1120,16 @@ export function BasePlanner({
             </p>
           ))}
           <h2>Geometric connections</h2>
+          {r.networkModel && <p className="v1-note">
+            Sample spacing checks the same terrain more closely. It cannot reveal smaller obstacles missing from the elevation grid.
+            {r.networkModel.cableRootId && facilities.filter(f=>f.role==="habitat").length>1 &&
+              <> Cable losses use shortest clear paths to <strong>{facilities.find(f=>f.id===r.networkModel.cableRootId)?.name}</strong> ({r.networkModel.cableRootId}), the habitat with the lowest normalized ID. Reordering the list keeps this reference.</>}
+          </p>}
           <table className="v1-table">
             <thead>
               <tr>
-                <th>Link</th>
-                <th>km</th>
+                <th style={{ width: "24%" }}>Link</th>
+                <th style={{ whiteSpace: "nowrap" }}>km</th>
                 <th>Clearance</th>
               </tr>
             </thead>
@@ -1120,8 +1140,8 @@ export function BasePlanner({
                     {facilities.find((f) => f.id === e.a)?.name} →{" "}
                     {facilities.find((f) => f.id === e.b)?.name}
                   </td>
-                  <td>{e.km.toFixed(2)}</td>
-                  <td>
+                  <td style={{ whiteSpace: "nowrap" }}>{e.km.toFixed(2)}</td>
+                  <td style={{ font: "inherit" }}>
                     {e.km > settings.maxLinkKm ? "over limit · " : ""}{clearanceLabel(e)}
                     {settings.rfEnabled && (
                       <small> RF {e.rfMarginDb?.toFixed(1)} dB margin</small>

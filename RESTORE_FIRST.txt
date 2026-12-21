@@ -1,4 +1,4 @@
 Field Atlas 2.0 RC1 · 18 December 2026
 This is a complete Git source tree. Start with START_HERE.md.
-See GITHUB_DESKTOP_START.md for branches, Pages and the four retired files.
+See GITHUB_DESKTOP_START.md for branches, Pages and overlay instructions.
 Historical development receipts and the host cache are kept separately.

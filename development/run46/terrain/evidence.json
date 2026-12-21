@@ -1,0 +1,527 @@
+{
+  "checked": "2026-12-16",
+  "environment": "Linux CPython 3.12.16",
+  "base": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/",
+  "archive_checksums": {
+    "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx_261215.md5",
+    "sha256": "d4b290b10eb34f06b285413ceedd39626d122368ce0f286a442133968c3c5d71",
+    "checked": "2026-12-16"
+  },
+  "labels": {
+    "4": {
+      "verified_label_count": 1,
+      "versions": {
+        "V3.0 2017-09-15": 1
+      },
+      "image_bytes": 2073600
+    },
+    "16": {
+      "verified_label_count": 1,
+      "versions": {
+        "V3.1 2019-03-15": 1
+      },
+      "image_bytes": 33177600
+    },
+    "64": {
+      "verified_label_count": 1,
+      "versions": {
+        "V3.1 2019-03-15": 1
+      },
+      "image_bytes": 530841600
+    },
+    "128": {
+      "verified_label_count": 1,
+      "versions": {
+        "V3.0 2017-09-15": 1
+      },
+      "image_bytes": 2123366400
+    },
+    "256": {
+      "verified_label_count": 4,
+      "versions": {
+        "V4.0 2019-06-03": 4
+      },
+      "image_bytes": 8493465600
+    },
+    "512": {
+      "verified_label_count": 16,
+      "versions": {
+        "V3.0 2017-09-15": 16
+      },
+      "image_bytes": 33973862400
+    },
+    "1024": {
+      "verified_label_count": 144,
+      "versions": {
+        "V1.05 2011-03-15T00:00:00": 143,
+        "V1.07 2012-03-15T00:00:00": 1
+      },
+      "image_bytes": 135895449600
+    }
+  },
+  "early_bytes": {
+    "LDEM_4": {
+      "pds_sha256": "91026e62a56e3dfa02b7d12e6b0d01a17507e32c9144b4d4f3ced5532b7ce714",
+      "mit_sha256": "400017258017d03914fa9f13c6f9be86d5364ab84b3a581437e31601279e2231",
+      "different_bytes": 3820,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_16": {
+      "pds_sha256": "04f81ed9298f3c375dfeea36d32f6793a6d6662a9a0f3c1bcdb95a1cfdea9434",
+      "mit_sha256": "04f81ed9298f3c375dfeea36d32f6793a6d6662a9a0f3c1bcdb95a1cfdea9434",
+      "different_bytes": 0,
+      "difference_bounds": [],
+      "pds_bytes_56_through_4095_all_zero": false,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_64": {
+      "pds_sha256": "1079d680a9c5265b3d083002db227853da27bb7a67edbaa82ef73086f243faf9",
+      "mit_sha256": "1079d680a9c5265b3d083002db227853da27bb7a67edbaa82ef73086f243faf9",
+      "different_bytes": 0,
+      "difference_bounds": [],
+      "pds_bytes_56_through_4095_all_zero": false,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_128": {
+      "pds_sha256": "95f41b2d5118d22c884951d8a5cfe8e75cf7392277357b018552b93db1723802",
+      "mit_sha256": "ccea23373692ca9f904421328ccdd244050254a49957b7b3883753e287e0a3a0",
+      "different_bytes": 2020,
+      "difference_bounds": [
+        56,
+        4094
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_256_00N_90N_000_180": {
+      "pds_sha256": "9417f68e669431a48ecf5d8064d7e45eeb00a528665eccd391f278fdbd1330b6",
+      "mit_sha256": "9417f68e669431a48ecf5d8064d7e45eeb00a528665eccd391f278fdbd1330b6",
+      "different_bytes": 0,
+      "difference_bounds": [],
+      "pds_bytes_56_through_4095_all_zero": false,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_256_00N_90N_180_360": {
+      "pds_sha256": "71dcbd17d7e59bcc021cd33e3f85484cf528703a9cc376ff2eab580091355daa",
+      "mit_sha256": "71dcbd17d7e59bcc021cd33e3f85484cf528703a9cc376ff2eab580091355daa",
+      "different_bytes": 0,
+      "difference_bounds": [],
+      "pds_bytes_56_through_4095_all_zero": false,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_256_90S_00S_000_180": {
+      "pds_sha256": "df3cf748f26c84b31441e4f91df16fb98edc3e256d6ef52845c474c3197d120e",
+      "mit_sha256": "df3cf748f26c84b31441e4f91df16fb98edc3e256d6ef52845c474c3197d120e",
+      "different_bytes": 0,
+      "difference_bounds": [],
+      "pds_bytes_56_through_4095_all_zero": false,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_256_90S_00S_180_360": {
+      "pds_sha256": "794244e6ccd111e045266d76a38ac7cf301663d2d6deaf184ccb35e9ae4ba5ea",
+      "mit_sha256": "794244e6ccd111e045266d76a38ac7cf301663d2d6deaf184ccb35e9ae4ba5ea",
+      "different_bytes": 0,
+      "difference_bounds": [],
+      "pds_bytes_56_through_4095_all_zero": false,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_45N_90N_000_090": {
+      "pds_sha256": "65197b77785a1390cb269fc8366b5da7f79cc5d14efb4ffe8b22447fa969ce16",
+      "mit_sha256": "f7f039b2e94930f827c23c3d4d4179219d83b42ece8180f07e43a5dcd81485db",
+      "different_bytes": 2020,
+      "difference_bounds": [
+        56,
+        4094
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_45N_90N_090_180": {
+      "pds_sha256": "51f498b856c4caa331ce63ac61d48da85f93320a51723a3a201816de0171ab0a",
+      "mit_sha256": "2dc5883a7cd61ecd6c80a611d93335684b23b7eccb3cf6cacbb804bdd97eafc1",
+      "different_bytes": 4030,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_45N_90N_180_270": {
+      "pds_sha256": "7b9ede027bc957542d2622652d9fbd1279af871f9c17e8acaf8aa2b120902b39",
+      "mit_sha256": "af20b3c740a7ff01e0bd219d9cc6deee86499971c187e29410659a084787e780",
+      "different_bytes": 4040,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_45N_90N_270_360": {
+      "pds_sha256": "a0845c15f531338722e94ffa7bf16e55f46258f4284372e9b9034136926174cd",
+      "mit_sha256": "c64f228943dc642aed232b5ad8f99d2276cbf0fd8cc9d1b961a4e95b9b70665b",
+      "different_bytes": 3817,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_00N_45N_000_090": {
+      "pds_sha256": "32659b2f7f09a7f0bbd36e09672da2ef09d25f8ec976606bb3cfc0a8db87f592",
+      "mit_sha256": "bab292b96d53f28b2d737f08c10ecd1436f7f42d715eb6a9269aeebf7fe52f81",
+      "different_bytes": 4032,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_00N_45N_090_180": {
+      "pds_sha256": "6019360a84eb2c58b02f56710c318deca2ba5b20999176e356a1462754e86e0d",
+      "mit_sha256": "54b4d3a9904d29117dbb8bc0ff53cf2ab1b1659d79de6541b22eda353fb09a6f",
+      "different_bytes": 3750,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_00N_45N_180_270": {
+      "pds_sha256": "b69d46e53de4f84f2e618571e1f64e8a5ccd175c5fb8c1be512913ca9f5d257b",
+      "mit_sha256": "fc2852e5b86253b608e0cdd627519f4abe23d3e50557ffd484a97c1a8e7083e9",
+      "different_bytes": 3974,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_00N_45N_270_360": {
+      "pds_sha256": "cc245416a2893439ab8678f024425072b0c01e54ad39b95456a6fa3cd9476d03",
+      "mit_sha256": "aff6793e66505e50c88b81b8f7e8eb4e07265094c50f7ac2def2aeaa0e68cac5",
+      "different_bytes": 3992,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_45S_00S_000_090": {
+      "pds_sha256": "3d9bffc5e56b28bbb54a7216f57db2db939623097a621b7d3ac5f5e9311e90b5",
+      "mit_sha256": "a5eb1cc361c7529898479acc92a9565eb46001fdaba118aef8e52c440c787541",
+      "different_bytes": 3910,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_45S_00S_090_180": {
+      "pds_sha256": "c036e53d3f928bbeb3af2241d043d27678ac6ab74edb942367413e2e37cb28fb",
+      "mit_sha256": "a96df1ed830c4f5935bdd13fb41937491d4f397e4cb79dfe44695eeab24dc999",
+      "different_bytes": 4035,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_45S_00S_180_270": {
+      "pds_sha256": "e3432864c6e3e4a9b49775069427c0fac6c11afd8d78315467d88993fcc3349f",
+      "mit_sha256": "82a1ef4fb00613374ab8ba794c0725c021ad33df83471c7bae778098739f3093",
+      "different_bytes": 4029,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_45S_00S_270_360": {
+      "pds_sha256": "658fc66fdfe72d2dd06550638fc26b8b8695d2dc9f355e1e305485ed986271d1",
+      "mit_sha256": "4671e1ff0257f14a511ee327115a2f45b3dd4047f973d97b9c94a62a0e3f7e50",
+      "different_bytes": 4017,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_90S_45S_000_090": {
+      "pds_sha256": "e2b701583eb8006e2660b6f70541c49fccc5a3d8b0bebd977006283af98311ce",
+      "mit_sha256": "312efed9968932ec027d094d03836b018052f8f390298a5ab848de8fe5221757",
+      "different_bytes": 4035,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_90S_45S_090_180": {
+      "pds_sha256": "bbcbc8d583f1bcdedded048762959a06aa561f0d13a3c73187be0a8d565b2f2a",
+      "mit_sha256": "d01e01fee69d665002a8e8fa00eb45909e1a81291fd887cec71ec71d640a565b",
+      "different_bytes": 4032,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_90S_45S_180_270": {
+      "pds_sha256": "e681914e1e7b3821ab9a07ada8caf071b1f581a6d7d68e984f7448b3596f929e",
+      "mit_sha256": "81ed058c5958cb9553cf03920b1bee4d21b6c0a31fd1b969f13156dd5e9c2c38",
+      "different_bytes": 4035,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    },
+    "LDEM_512_90S_45S_270_360": {
+      "pds_sha256": "ebf88231ef9bfb96b9f5244de6d4ebbda64d4f27fed1317fe6153f864421211f",
+      "mit_sha256": "338b501a190fa2ca21f4314f9a4add3dad1b355158e2c2961b11f52ee7bb580d",
+      "different_bytes": 4037,
+      "difference_bounds": [
+        56,
+        4095
+      ],
+      "pds_bytes_56_through_4095_all_zero": true,
+      "mit_bytes_56_through_4095_all_zero": false
+    }
+  },
+  "http_range_probes": {
+    "LDEM_4": {
+      "range": "bytes 0-255/2073600",
+      "etag": "\"b6596fe62627d31:0\"",
+      "sha256": "51d6bdee7fea0fda8bde879b74e38b55211cb7df648b8210a6b96899bbb7f456"
+    },
+    "LDEM_16": {
+      "range": "bytes 0-255/33177600",
+      "etag": "\"76a9f37accd2d41:0\"",
+      "sha256": "ade6e5564a4110004075a688e1d57ba811979823f135790fadb80277b50c9f8e"
+    },
+    "LDEM_64": {
+      "range": "bytes 0-255/530841600",
+      "etag": "\"b7a1127fccd2d41:0\"",
+      "sha256": "970b3b91ba953a9945a71dd8b955b2dbc91d24f473e5ade52f9c0c9e1b54188c"
+    },
+    "LDEM_128": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"fd324c812827d31:0\"",
+      "sha256": "fea1bb8610a5ec4eee2094673205a084de9d0e394e573615936845ba9da6d36f"
+    },
+    "LDEM_256_00N_90N_000_180": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"0e8ded85f1ad51:0\"",
+      "sha256": "b4bd9281bc0179b9d5673c82a640f12ad2eef09dcf555308063073fcfa317f1e"
+    },
+    "LDEM_256_00N_90N_180_360": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"809a1c8e761ad51:0\"",
+      "sha256": "c83b454a5f8ad845c48a207ed63b0c04131f610e48076257fb1e77bb4429ee1c"
+    },
+    "LDEM_256_90S_00S_000_180": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"8011e430951ad51:0\"",
+      "sha256": "797579dbeae0670d039c136c96a63dd51c474aed38c5ef33bfc65e8fc8f8124d"
+    },
+    "LDEM_256_90S_00S_180_360": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"80acd8fea01ad51:0\"",
+      "sha256": "d1bafee9f0fb9276864e3f92cd948db917bbfad2f8c0cab377fd2a758f526dce"
+    },
+    "LDEM_512_45N_90N_000_090": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"6e4227df2727d31:0\"",
+      "sha256": "b9a958e406a172b8407a9a9a2f75c1c0bb8b087499fb7eca3f22e99a7add38b2"
+    },
+    "LDEM_512_45N_90N_090_180": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"4e1cada12827d31:0\"",
+      "sha256": "f08fc80338c78963a9ca72857901a267d1dcf70c3ff869373aea2a12b26a2c29"
+    },
+    "LDEM_512_45N_90N_180_270": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"c6ab35312827d31:0\"",
+      "sha256": "1e5ee30cc5126712aaf96b9b3110cbe225e4fef3c1ecbad0d3ced6a715713630"
+    },
+    "LDEM_512_45N_90N_270_360": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"6b3c82bf2727d31:0\"",
+      "sha256": "4d5c5659c42c92f3c480962140e129e64a02a4abdb4dbcff3d47fcad4adc46b4"
+    },
+    "LDEM_512_00N_45N_000_090": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"2bb1b9ca2827d31:0\"",
+      "sha256": "6318b240d1c28189ed3c671bb17a35f12b938cb9f8279c0e296ebf10f042f446"
+    },
+    "LDEM_512_00N_45N_090_180": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"55ce655f2827d31:0\"",
+      "sha256": "f2b049a10a4bf1ae8412c64b4c4b926faaac7ed82bb52383bbb1b008612efd89"
+    },
+    "LDEM_512_00N_45N_180_270": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"6b28b212827d31:0\"",
+      "sha256": "d47ba9376244628ffa210ce0ca6f0d9f4d72113b2679c4968ee85a66220f02c9"
+    },
+    "LDEM_512_00N_45N_270_360": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"784f25ba2827d31:0\"",
+      "sha256": "3983ddead837592413c380b71b4b9c19b25cf845514c8082ebed7a0e1a3208fc"
+    },
+    "LDEM_512_45S_00S_000_090": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"2287f8432727d31:0\"",
+      "sha256": "aceb341cf714594c5389303e33500d8cb838b1c8b04a76543064f1f613ef3445"
+    },
+    "LDEM_512_45S_00S_090_180": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"b88bc5ff2627d31:0\"",
+      "sha256": "7cba6543902b1e21a25039670ffaa6d640bea4ef4ff4a6afdbac23d6cbe8dd3a"
+    },
+    "LDEM_512_45S_00S_180_270": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"163d3402827d31:0\"",
+      "sha256": "6872e5640fdde47a0a9e2d6f6ce122525e76922eb7d847a1e4c9e6b5b13c9c0a"
+    },
+    "LDEM_512_45S_00S_270_360": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"aef4e6fc2827d31:0\"",
+      "sha256": "dcc5157520b89006e47a9f1ec32e08a55e091c991b88183dd949ddefa59690b8"
+    },
+    "LDEM_512_90S_45S_000_090": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"f6710292727d31:0\"",
+      "sha256": "3de7dc1d931b3445b86d669adf8ab8c7a9879511afbd5fc26b72faecbb858535"
+    },
+    "LDEM_512_90S_45S_090_180": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"89658e32827d31:0\"",
+      "sha256": "67e9f89860bd5715fddf7c8b483434fcf85c659aa945657de30d61963f7a37b2"
+    },
+    "LDEM_512_90S_45S_180_270": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"8734ccce2727d31:0\"",
+      "sha256": "85a513faa84210d48d9ee0b1584800645a3f6ab98fffb9644876663e6403eabc"
+    },
+    "LDEM_512_90S_45S_270_360": {
+      "range": "bytes 0-255/2123366400",
+      "etag": "\"a6a97f642727d31:0\"",
+      "sha256": "f1a2a2b8716d68fcd49353b4aa2858c5f3953b18b48ecae2e8e881cfae01a9c5"
+    },
+    "LDEM_1024_00N_15N_000_030": {
+      "range": "bytes 0-255/943718400",
+      "etag": "\"08559846d8cb1:0\"",
+      "sha256": "d510fbb858b14df60b5532cdd84d3f9c17715ac7c050588a2c30eb8c08cfe09a"
+    },
+    "LDEM_1024_90S_75S_330_360": {
+      "range": "bytes 0-255/943718400",
+      "etag": "\"80f73f28adacb1:0\"",
+      "sha256": "31fafa243a23f12d28ae941c6cc85842e8f0a6ffe1599116105f943d10461d27"
+    }
+  },
+  "full_grid_downloads": {
+    "4": {
+      "verified_utc": "2026-12-16T14:11:47.604228+00:00",
+      "ppd": 4,
+      "archive_checksums": {
+        "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx_261215.md5",
+        "sha256": "d4b290b10eb34f06b285413ceedd39626d122368ce0f286a442133968c3c5d71",
+        "checked": "2026-12-16"
+      },
+      "horizontal_frame": "Mean Earth/Polar Axis of DE421",
+      "warning": "PDS bytes 56-4095 of every selected image were zero in our probes and differed from MIT. Inspect before use or choose 64/256.",
+      "height_m": "0.5 * little-endian int16 relative to 1737400 m",
+      "products": [
+        {
+          "id": "LDEM_4",
+          "image_url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.img",
+          "label_url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl",
+          "version": "V3.0",
+          "created": "2017-09-15",
+          "rows": 720,
+          "columns": 1440,
+          "south": -90,
+          "north": 90,
+          "west": 0,
+          "east": 360,
+          "label_sha256": "b5a197b4d417e3b5e0e84f8fe15f9a1d2203b8eb5d7213236c0ffbc86e940cc6",
+          "label_bytes": 5107,
+          "label_md5": "5ded6f7cff83d2539efc6fff887526de",
+          "image_md5": "ffca328bcd1ce43ab419d7c403294fb5",
+          "image_bytes": 2073600,
+          "image_sha256": "c04632eba6449af49e3108ed7c25b3b1c450600abd3690df4fc815853a1af476"
+        }
+      ]
+    },
+    "16": {
+      "verified_utc": "2026-12-16T14:11:05.406773+00:00",
+      "ppd": 16,
+      "archive_checksums": {
+        "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx_261215.md5",
+        "sha256": "d4b290b10eb34f06b285413ceedd39626d122368ce0f286a442133968c3c5d71",
+        "checked": "2026-12-16"
+      },
+      "horizontal_frame": "Mean Earth/Polar Axis of DE421",
+      "warning": null,
+      "height_m": "0.5 * little-endian int16 relative to 1737400 m",
+      "products": [
+        {
+          "id": "LDEM_16",
+          "image_url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_16.img",
+          "label_url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_16.lbl",
+          "version": "V3.1",
+          "created": "2019-03-15",
+          "rows": 2880,
+          "columns": 5760,
+          "south": -90,
+          "north": 90,
+          "west": 0,
+          "east": 360,
+          "label_sha256": "9aef29463ccc6ed3a3fbe0df3ecd830a99c69e16b564f455507dee2697096579",
+          "label_bytes": 5121,
+          "label_md5": "550f6cd73ec11543709faf1226e0a7d2",
+          "image_md5": "87d937cf968462a61043e1e5b3166d65",
+          "image_bytes": 33177600,
+          "image_sha256": "a511e40d7a3ea3275945b4da2a1df377133264fab0be94b7434b1cf8907254cb"
+        }
+      ]
+    }
+  },
+  "early_bytes_note": "First 8192 bytes per IMG only, zero-based offsets. WUSTL PDS lowercase files vs https://imbrium.mit.edu/DATA/LOLA_GDR/CYLINDRICAL/IMG/ uppercase. No claim for unsampled regions of large products.",
+  "four_ppd_crosscheck": {
+    "pds": "c04632eba6449af49e3108ed7c25b3b1c450600abd3690df4fc815853a1af476",
+    "mit": "972d66d7f330abca62abc21aae270661516c00dd1a881ec102b94df9563656b5",
+    "difference_bounds": [
+      56,
+      4095
+    ],
+    "different_bytes": 3820
+  },
+  "default_chunk_probe": {
+    "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_256_90s_00s_180_360.img",
+    "first_byte": 33554432,
+    "last_byte": 41943039,
+    "source_total": 2123366400,
+    "sha256": "390a7f4461c2e9136efea19d8fec6dfca5401785997694466eb5093750ecfa5b"
+  }
+}

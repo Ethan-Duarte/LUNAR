@@ -1,0 +1,47 @@
+{
+  "product": "LDEM_75N_120M",
+  "version": "2.1",
+  "date": "2016-09-15",
+  "author": "NASA GSFC / LRO LOLA Team, David E. Smith",
+  "label": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/polar/img/ldem_75n_120m.lbl",
+  "image": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/polar/img/ldem_75n_120m.img",
+  "sha256": {
+    "lbl": "58ff3ddda471f707bc7536f394554e39fa631d93643c5f230a39acf4ef1d0e20",
+    "img": "75c4f50576e763761dbcc73638d1eb65a3c3c73a54127fc8b5e1672829cf7fb1"
+  },
+  "halfWidthKm": 184.32,
+  "referenceRadiusKm": 1737.4,
+  "notes": "North stereographic. Columns increase toward 90 E, rows toward 0 E. Cell centers, 0.5 m/DN. Display only.",
+  "levels": {
+    "256": {
+      "name": "north-256.bin",
+      "side": 3072,
+      "pitch_m": 120,
+      "wire_sha256": "fa9d27ba82fae73409dae3aae6f6593eddc4c6df754d5e6cd426c5b3dab10416"
+    },
+    "128": {
+      "name": "north-128.bin",
+      "side": 1536,
+      "pitch_m": 240,
+      "wire_sha256": "2b82e98255c38a369e85129e31a63ff8e2beb9de214acf368c93b1dc2552b174"
+    },
+    "64": {
+      "name": "north-64.bin",
+      "side": 768,
+      "pitch_m": 480,
+      "wire_sha256": "731456abcfe29081947413bb355df90c2fc0273109c45f51f845135d046e0d39"
+    },
+    "32": {
+      "name": "north-32.bin",
+      "side": 384,
+      "pitch_m": 960,
+      "wire_sha256": "69c9656d8a221d5a064362b1b1df8372f7405c3c362fa1fe716e9bc22bb90f4f"
+    },
+    "16": {
+      "name": "north-16.bin",
+      "side": 192,
+      "pitch_m": 1920,
+      "wire_sha256": "a405431fa94685164b103c981c789e5ebe68696ad7e850c0d81bef9d75d60d1a"
+    }
+  }
+}

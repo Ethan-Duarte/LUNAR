@@ -1,0 +1,6 @@
+.grid-compare table,.checks table {width:100%;border-collapse:collapse;font-size:12px;line-height:1.45;font-variant-numeric:tabular-nums;}
+.grid-compare :is(th,td),.checks :is(th,td) {padding:7px 2px;border-bottom:1px solid var(--line);text-align:right}
+.grid-compare th,.checks th {font-weight:500;color:var(--muted)}
+.grid-compare th:first-child,.checks th:first-child {text-align:left}
+.grid-compare td:last-child,.checks td:last-child {color:var(--blue)}
+.grid-compare [role=status] {font-size:12px;display:block;margin:5px 0}

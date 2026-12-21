@@ -1,0 +1,224 @@
+{
+  "fallback": {
+    "photography": {
+      "active": false,
+      "pending": false,
+      "uploaded": 0,
+      "resident": 0,
+      "keys": [
+        484,
+        485,
+        544,
+        545,
+        426,
+        486,
+        546
+      ],
+      "capacity": 12,
+      "strength": 1,
+      "error": "Error: Incomplete terrain response"
+    },
+    "terrain": 256,
+    "photo_pixels": 0,
+    "label": "R55 \u00b7 Full view \u00b7 LOLA 256 px/\u00b0 \u00b7 Base color"
+  },
+  "mare": {
+    "photography": {
+      "active": true,
+      "pending": false,
+      "uploaded": 9,
+      "resident": 9,
+      "keys": [
+        484,
+        485,
+        544,
+        545,
+        424,
+        425,
+        426,
+        486,
+        546
+      ],
+      "capacity": 20,
+      "strength": 1,
+      "error": ""
+    },
+    "terrain": 256,
+    "photo_pixels": 282210,
+    "label": "R55 \u00b7 Full view \u00b7 LOLA 256 px/\u00b0 \u00b7 WAC 100 m"
+  },
+  "slope": {
+    "photography": {
+      "active": false,
+      "pending": false,
+      "uploaded": 9,
+      "resident": 9,
+      "keys": [],
+      "capacity": 20,
+      "strength": 1,
+      "error": ""
+    },
+    "terrain": 256,
+    "photo_pixels": 0,
+    "label": "R55 \u00b7 Full view \u00b7 LOLA 256 px/\u00b0"
+  },
+  "again": {
+    "photography": {
+      "active": true,
+      "pending": false,
+      "uploaded": 9,
+      "resident": 9,
+      "keys": [
+        484,
+        485,
+        544,
+        545,
+        424,
+        425,
+        426,
+        486,
+        546
+      ],
+      "capacity": 20,
+      "strength": 1,
+      "error": ""
+    },
+    "terrain": 256,
+    "photo_pixels": 282210,
+    "label": "R55 \u00b7 Full view \u00b7 LOLA 256 px/\u00b0 \u00b7 WAC 100 m"
+  },
+  "cross": {
+    "photography": {
+      "active": true,
+      "pending": false,
+      "uploaded": 13,
+      "resident": 13,
+      "keys": [
+        540,
+        599,
+        600,
+        659
+      ],
+      "capacity": 20,
+      "strength": 1,
+      "error": ""
+    },
+    "terrain": 256,
+    "photo_pixels": 282210,
+    "label": "R55 \u00b7 Full view \u00b7 LOLA 256 px/\u00b0 \u00b7 WAC 100 m"
+  },
+  "89.97": {
+    "photography": {
+      "active": true,
+      "pending": false,
+      "uploaded": 21,
+      "resident": 20,
+      "keys": [
+        314,
+        315,
+        374,
+        375,
+        313,
+        316,
+        373,
+        376
+      ],
+      "capacity": 20,
+      "strength": 1,
+      "error": ""
+    },
+    "terrain": 256,
+    "photo_pixels": 282210,
+    "label": "R55 \u00b7 Full view \u00b7 LOLA 256 px/\u00b0 \u00b7 WAC 100 m"
+  },
+  "178": {
+    "photography": {
+      "active": true,
+      "pending": false,
+      "uploaded": 27,
+      "resident": 20,
+      "keys": [
+        928,
+        929,
+        930,
+        988,
+        989,
+        990
+      ],
+      "capacity": 20,
+      "strength": 1,
+      "error": ""
+    },
+    "terrain": 256,
+    "photo_pixels": 282210,
+    "label": "R55 \u00b7 Full view \u00b7 LOLA 256 px/\u00b0 \u00b7 WAC 100 m"
+  },
+  "275": {
+    "photography": {
+      "active": true,
+      "pending": false,
+      "uploaded": 39,
+      "resident": 20,
+      "keys": [
+        165,
+        166,
+        225,
+        226,
+        164,
+        167,
+        224,
+        227,
+        284,
+        285,
+        286,
+        287
+      ],
+      "capacity": 20,
+      "strength": 1,
+      "error": ""
+    },
+    "terrain": 256,
+    "photo_pixels": 282210,
+    "label": "R55 \u00b7 Full view \u00b7 LOLA 256 px/\u00b0 \u00b7 WAC 100 m"
+  },
+  "returned": {
+    "photography": {
+      "active": true,
+      "pending": false,
+      "uploaded": 48,
+      "resident": 20,
+      "keys": [
+        484,
+        485,
+        544,
+        545,
+        424,
+        425,
+        426,
+        486,
+        546
+      ],
+      "capacity": 20,
+      "strength": 1,
+      "error": ""
+    },
+    "terrain": 256,
+    "photo_pixels": 282210,
+    "label": "R55 \u00b7 Full view \u00b7 LOLA 256 px/\u00b0 \u00b7 WAC 100 m"
+  },
+  "polar": {
+    "photography": {
+      "active": false,
+      "pending": false,
+      "uploaded": 48,
+      "resident": 20,
+      "keys": [],
+      "capacity": 20,
+      "strength": 1,
+      "error": ""
+    },
+    "terrain": 256,
+    "photo_pixels": 0,
+    "label": "R55 \u00b7 Full view \u00b7 LOLA 256 px/\u00b0 \u00b7 North 120 m"
+  }
+}

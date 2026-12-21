@@ -1,3 +1,7 @@
+import {PRODUCT_VERSION,PPD} from '../world/identity'
+import {World} from '../world/reader'
+import {nativeGround,terrainRecord} from '../world/plan'
+import {trace} from '../world/trace'
 import {illuminationMetrics} from './illuminationMetrics';
 import {recordSkyline} from './skylineEvidence';
 /// <reference lib="webworker" />
@@ -7,7 +11,7 @@ import { skyAt, ephemEndMs, type Ephem } from "../lib/ephem";
 import { upVector, localFrame, R_KM } from "../lib/geo";
 import { sourceHeight, slopeAt, type HeightSource } from "../lib/terrain";
 import { computeSeries } from "../lib/windows";
-import { validateFacilityIds, type Facility } from "./network";
+import { primaryHabitat, validateFacilityIds, type Facility } from "./network";
 import { studyTimeGrid } from "./studyTime";
 import {ephemerisCoverage} from './ephemerisCoverage';
 import { browserModelAssumptions } from "./modelAssumptions";
@@ -26,6 +30,7 @@ export interface PlannerRequest {
   kind: "evaluate" | "search" | "height" | "robustness";
   facilities: Facility[];
   source: HeightSource;
+  worldBase?:string;
   ephem: Ephem;
   dsn?:DsnTable;
   start: number;
@@ -79,15 +84,19 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
     const dsnAvailable=q.dsn&&dsnCovers(q.dsn,q.start,timeGrid.endExclusiveMs);
     if(s.requireDsn&&!dsnAvailable)throw Error('DSN geometry covers 2026-11-01 through 2027-01-01 UTC only. Choose a covered study or disable the DSN requirement.');
     const cache = new Map<string, FacilityProfile>();
-    function profile(f: Facility, azStep = 0.5) {
+    const world=q.worldBase?new World(q.worldBase):null
+    async function profile(f: Facility, azStep = 0.5, nativeSlope?:number) {
       const key = [f.lat, f.lon, f.mast, azStep].join(":");
       const old = cache.get(key);
       if (old) return { ...old, id: f.id };
+      const native=world?await trace(world,f.lat,f.lon,f.mast,
+        progress=>self.postMessage({progress:f.name+' · '+progress}),azStep):null
       const u = upVector(f.lat, f.lon),
-        ground = sourceHeight(q.source, ...u);
+        ground = native ? native.hM : sourceHeight(q.source, ...u);
       if (!Number.isFinite(ground))
         throw Error("Terrain is missing at " + f.name);
-      const h = computeHorizon(q.source, f.lat, f.lon, {
+      const h = native ? {lat:f.lat,lon:f.lon,observerHeightM:f.mast,azStepDeg:azStep,
+        elevDeg:Float32Array.from(native.elevDeg),distKm:Float32Array.from(native.distKm)} : computeHorizon(q.source, f.lat, f.lon, {
         observerHeightM: f.mast,
         azStepDeg: azStep,
         maxRangeKm: 300,
@@ -104,7 +113,11 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
         throw Error("Study profile does not match the requested time grid");
       let slope: number | null = null,
         terrain = "Global elevation grid";
-      for (const t of q.source.terrains) {
+      if(native){
+        if(!Number.isFinite(nativeSlope))throw Error("Missing global slope")
+        slope=nativeSlope!
+        terrain=PRODUCT_VERSION
+      } else for (const t of q.source.terrains) {
         const v = slopeAt(t, f.lat, f.lon);
         if (Number.isFinite(v)) {
           slope = v;
@@ -172,9 +185,11 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
       cache.set(key, p);
       return p;
     }
-    function assess(f: Facility[], az = 0.5, sizing = true) {
-      const profiles = f.map((x) => profile(x, az)),
-        links = assessLinks(f, q.source, s),
+    async function assess(f: Facility[], az = 0.5, sizing = true) {
+      const native=world?await nativeGround(world,f,s):null
+      const profiles:FacilityProfile[]=[]
+      for(let i=0;i<f.length;i++)profiles.push(await profile(f[i],az,native?.slopes[i]))
+      const links = native?.links ?? assessLinks(f, q.source, s),
         result = evaluateDesign(f, profiles, links, s, sizing);
       return { profiles, links, result };
     }
@@ -182,7 +197,7 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
       self.postMessage({
         progress: "Tracing measured horizons and eclipse-aware power…",
       });
-      const a = assess(q.facilities);
+      const a = await assess(q.facilities);
       const arrayScale = recommendArrayScale(
         q.facilities,
         a.profiles,
@@ -199,7 +214,7 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
           timeGrid,
           ephemerisCoverage: ephemerisCoverage(q.ephem),
           modelAssumptions: browserModelAssumptions(q.ephem),
-          terrainInputIdentity: await terrainInputIdentity(q.source),
+          terrainInputIdentity: world ? terrainRecord : await terrainInputIdentity(q.source),
           batterySizing: {
             scope: "finite-mission power-only",
             initialSoc: s.initialSoc,
@@ -220,12 +235,12 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
               stepSeconds: q.ephem.stepS,
               kernels: q.ephem.kernels,
             },
-            terrain: q.source.terrains.map((t) => ({
+            terrain: world ? [] : q.source.terrains.map((t) => ({
               id: t.id ?? "polar",
               radiusM: t.radiusM,
               levels: t.levels.map((l) => ({ pixelM: l.pixel, size: l.size })),
             })),
-            global: q.source.global
+            global: world ? {width:360*PPD,height:180*PPD,...terrainRecord} : q.source.global
               ? { width: q.source.global.width, height: q.source.global.height }
               : null,
           },
@@ -234,7 +249,7 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
       return;
     }
     const anchor =
-        q.facilities.find((f) => f.role === "habitat") ?? q.facilities[0],
+        primaryHabitat(q.facilities) ?? q.facilities[0],
       movable = q.facilities.filter((f) => !f.fixed);
     if (q.kind === "search" && (!movable.length || movable.length > 3))
       throw Error(
@@ -329,7 +344,7 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
         await yieldTask();
       }
       const f = variants[i],
-        a = assess(f, q.kind === "search" ? 2 : 0.5, false),
+        a = await assess(f, q.kind === "search" ? 2 : 0.5, false),
         r = a.result;
       rows.push({
         facilities: f,
@@ -357,7 +372,7 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
       return;
     }
     // Re-evaluate the shortlist at the normal .5° horizon; never carry a coarse pass forward as a final pass.
-    const shortlist = (
+    const leaders = (
       q.kind === "height"
         ? [...rows].sort(
             (a, b) =>
@@ -366,8 +381,9 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
         : rankDesigns(rows)
     )
       .slice(0, 3)
-      .map((row) => {
-        const checked = assess(row.facilities, 0.5, false),
+    const shortlist:RankedDesign[]=[]
+    for(const row of leaders){
+        const checked = await assess(row.facilities, 0.5, false),
           scale = recommendArrayScale(
             row.facilities,
             checked.profiles,
@@ -385,8 +401,8 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
                     }
                   : f,
               );
-        const r = assess(facilities).result;
-        return {
+        const r = (await assess(facilities)).result;
+        shortlist.push({
           ...row,
           facilities,
           arrayM2: r.totalArrayM2,
@@ -395,8 +411,8 @@ self.onmessage = async (e: MessageEvent<PlannerRequest>) => {
           contactShare: r.contactShare,
           batteryKWh: r.requiredBatteryKWh,
           failures: r.failures,
-        };
-      });
+        });
+    }
     self.postMessage({
       done: true,
       alternatives:
